@@ -21,6 +21,8 @@ export const UndMoreMenu = defineComponent({
     open: { type: Boolean as PropType<UndMoreMenuElement['open']>, default: undefined },
     /** Accessible name of the menu. Defaults to the trigger's name. */
     label: { type: String as PropType<UndMoreMenuElement['label']>, default: undefined },
+    /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+    presentation: { type: String as PropType<UndMoreMenuElement['presentation']>, default: undefined },
   },
   emits: {
     'und-open-change': (_event: CustomEvent<{ open: boolean }>) => true,

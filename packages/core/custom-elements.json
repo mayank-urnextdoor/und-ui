@@ -18438,6 +18438,14 @@
             {
               "description": "The error message (created from the `error` property).",
               "name": "error"
+            },
+            {
+              "description": "A note above the list in the popup (a heading such as \"Filter by\").",
+              "name": "popup-header"
+            },
+            {
+              "description": "A note below the list in the popup (a key hint such as \"Arrow keys move, Enter picks\").",
+              "name": "popup-footer"
             }
           ],
           "members": [
@@ -22013,6 +22021,22 @@
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
               }
+            },
+            {
+              "description": "The bottom sheet that holds the menu (`presentation=\"bottom-sheet\"`).",
+              "name": "sheet",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "description": "The sheet's visible title (the menu's name).",
+              "name": "sheet-title",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
             }
           ],
           "slots": [
@@ -22253,6 +22277,22 @@
             },
             {
               "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'popover' | 'bottom-sheet' | 'adaptive'"
+              },
+              "description": "Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet\nfrom the bottom edge, titled with the menu's name) or `adaptive` (a sheet\non a narrow screen with a coarse pointer). Submenus always open beside\ntheir item.",
+              "attribute": "presentation",
+              "default": "'popover'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "default": "new LocaleDirController(this)",
@@ -22308,6 +22348,34 @@
                 "text": "Element | null"
               },
               "default": "null",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheet",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open menu is shown as a bottom sheet (decided when it opens).",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The surface is shown (popover open or sheet requested).",
               "inheritedFrom": {
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
@@ -22474,6 +22542,88 @@
                   }
                 }
               ],
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetElement",
+              "privacy": "private",
+              "type": {
+                "text": "(HTMLElement & { updateComplete?: Promise<unknown> }) | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "FocusTarget"
+                  }
+                }
+              ],
+              "description": "Loads the sheet element if needed, then moves focus into the menu.",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#refocusAfterSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "back",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The modal sheet keeps the page inert until it has closed: focus the trigger after that.",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetOpenChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetTitle",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The sheet's title: the menu's name.",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
@@ -22741,6 +22891,21 @@
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "#renderSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "The sheet that holds the menu in the sheet presentation.",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
             }
           ],
           "events": [
@@ -22823,6 +22988,20 @@
               "description": "Accessible name of the menu. Defaults to the trigger's name.",
               "fieldName": "label",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "'popover' | 'bottom-sheet' | 'adaptive'"
+              },
+              "description": "Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet\nfrom the bottom edge, titled with the menu's name) or `adaptive` (a sheet\non a narrow screen with a coarse pointer). Submenus always open beside\ntheir item.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'popover'",
               "inheritedFrom": {
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
@@ -40330,43 +40509,6 @@
       "declarations": [
         {
           "kind": "variable",
-          "name": "sheetSupport",
-          "type": {
-            "text": "{ load: (() => Promise<unknown>) | undefined }"
-          },
-          "default": "{ load: undefined }",
-          "description": "Loads `und-bottom-sheet` for the sheet presentation. The element entries\n(`select.js`, `multi-select.js`, `complex-select.js`) set it to a dynamic\nimport, so the sheet loads only when a sheet first opens."
-        },
-        {
-          "kind": "function",
-          "name": "usesSheet",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "presentation",
-              "type": {
-                "text": "SelectPresentation | undefined"
-              }
-            }
-          ],
-          "description": "True when `presentation` resolves to a bottom sheet right now."
-        },
-        {
-          "kind": "function",
-          "name": "ensureSheet",
-          "return": {
-            "type": {
-              "text": "Promise<void>"
-            }
-          },
-          "description": "Makes sure `und-bottom-sheet` is defined before a sheet renders."
-        },
-        {
-          "kind": "variable",
           "name": "fieldExtraProperties",
           "type": {
             "text": "{\n  variant: { reflect: true },\n  labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },\n  optional: { type: Boolean, reflect: true },\n  status: { reflect: true },\n  statusMessage: { attribute: 'status-message' },\n  statusVariant: { attribute: 'status-variant', reflect: true },\n}"
@@ -40522,10 +40664,18 @@
       "exports": [
         {
           "kind": "js",
+          "name": "ensureSheet",
+          "declaration": {
+            "name": "ensureSheet",
+            "module": "./sheet-support.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "sheetSupport",
           "declaration": {
             "name": "sheetSupport",
-            "module": "src/components/listbox/field-extras.ts"
+            "module": "./sheet-support.js"
           }
         },
         {
@@ -40533,15 +40683,15 @@
           "name": "usesSheet",
           "declaration": {
             "name": "usesSheet",
-            "module": "src/components/listbox/field-extras.ts"
+            "module": "./sheet-support.js"
           }
         },
         {
           "kind": "js",
-          "name": "ensureSheet",
+          "name": "SelectPresentation",
           "declaration": {
-            "name": "ensureSheet",
-            "module": "src/components/listbox/field-extras.ts"
+            "name": "SelectPresentation",
+            "module": "./sheet-support.js"
           }
         },
         {
@@ -40934,6 +41084,92 @@
           "declaration": {
             "name": "labelsText",
             "module": "src/components/listbox/listbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/listbox/sheet-support.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "sheetSupport",
+          "type": {
+            "text": "{ load: (() => Promise<unknown>) | undefined }"
+          },
+          "default": "{ load: undefined }",
+          "description": "Loads `und-bottom-sheet` for the sheet presentation. The element entries\n(`select.js`, `multi-select.js`, `complex-select.js`, `menu.js`) set it to\na dynamic import, so the sheet loads only when a sheet first opens."
+        },
+        {
+          "kind": "variable",
+          "name": "SHEET_QUERY",
+          "type": {
+            "text": "string"
+          },
+          "default": "'(pointer: coarse) and (max-width: 40rem)'",
+          "description": "The media query of the `adaptive` presentation."
+        },
+        {
+          "kind": "function",
+          "name": "usesSheet",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "presentation",
+              "type": {
+                "text": "SelectPresentation | undefined"
+              }
+            }
+          ],
+          "description": "True when `presentation` resolves to a bottom sheet right now."
+        },
+        {
+          "kind": "function",
+          "name": "ensureSheet",
+          "return": {
+            "type": {
+              "text": "Promise<void>"
+            }
+          },
+          "description": "Makes sure `und-bottom-sheet` is defined before a sheet renders."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "sheetSupport",
+          "declaration": {
+            "name": "sheetSupport",
+            "module": "src/components/listbox/sheet-support.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SHEET_QUERY",
+          "declaration": {
+            "name": "SHEET_QUERY",
+            "module": "src/components/listbox/sheet-support.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "usesSheet",
+          "declaration": {
+            "name": "usesSheet",
+            "module": "src/components/listbox/sheet-support.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ensureSheet",
+          "declaration": {
+            "name": "ensureSheet",
+            "module": "src/components/listbox/sheet-support.ts"
           }
         }
       ]
@@ -41837,7 +42073,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A menu button: a trigger that opens a list of commands (WAI-ARIA APG menu\nbutton pattern). Arrow keys move between items, typing jumps to an item,\nEnter or Space chooses it, Escape closes the menu and returns focus to the\ntrigger, and Tab closes it and moves on. Items can be checkboxes, radios or\nopen a submenu (Right Arrow; Left Arrow in right-to-left pages).\n\nUse it for actions and settings, not for site navigation (use links).",
+          "description": "A menu button: a trigger that opens a list of commands (WAI-ARIA APG menu\nbutton pattern). Arrow keys move between items, typing jumps to an item,\nEnter or Space chooses it, Escape closes the menu and returns focus to the\ntrigger, and Tab closes it and moves on. Items can be checkboxes, radios or\nopen a submenu (Right Arrow; Left Arrow in right-to-left pages).\n\nUse it for actions and settings, not for site navigation (use links).\n\nWith `presentation=\"bottom-sheet\"` (or `adaptive` on small touch screens)\nthe menu opens in a modal bottom sheet titled with its name, with taller\nrows; the keyboard model is the same, Escape or a press on the backdrop\ncloses it and focus returns to the trigger. Submenus still open beside\ntheir item.",
           "name": "UndMenu",
           "cssProperties": [
             {
@@ -41853,6 +42089,14 @@
             {
               "description": "The menu surface (`role=\"menu\"`).",
               "name": "menu"
+            },
+            {
+              "description": "The bottom sheet that holds the menu (`presentation=\"bottom-sheet\"`).",
+              "name": "sheet"
+            },
+            {
+              "description": "The sheet's visible title (the menu's name).",
+              "name": "sheet-title"
             }
           ],
           "slots": [
@@ -41911,6 +42155,18 @@
             },
             {
               "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'popover' | 'bottom-sheet' | 'adaptive'"
+              },
+              "description": "Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet\nfrom the bottom edge, titled with the menu's name) or `adaptive` (a sheet\non a narrow screen with a coarse pointer). Submenus always open beside\ntheir item.",
+              "attribute": "presentation",
+              "default": "'popover'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "default": "new LocaleDirController(this)"
@@ -41950,6 +42206,26 @@
                 "text": "Element | null"
               },
               "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#sheet",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open menu is shown as a bottom sheet (decided when it opens)."
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The surface is shown (popover open or sheet requested)."
             },
             {
               "kind": "field",
@@ -42068,6 +42344,68 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "#sheetElement",
+              "privacy": "private",
+              "type": {
+                "text": "(HTMLElement & { updateComplete?: Promise<unknown> }) | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#openSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "FocusTarget"
+                  }
+                }
+              ],
+              "description": "Loads the sheet element if needed, then moves focus into the menu."
+            },
+            {
+              "kind": "method",
+              "name": "#refocusAfterSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "back",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The modal sheet keeps the page inert until it has closed: focus the trigger after that."
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetOpenChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#sheetTitle",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The sheet's title: the menu's name.",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -42280,6 +42618,17 @@
               "kind": "field",
               "name": "#onFocusOut",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "The sheet that holds the menu in the sheet presentation."
             }
           ],
           "events": [
@@ -42327,6 +42676,16 @@
               "description": "Accessible name of the menu. Defaults to the trigger's name.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "'popover' | 'bottom-sheet' | 'adaptive'"
+              },
+              "description": "Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet\nfrom the bottom edge, titled with the menu's name) or `adaptive` (a sheet\non a narrow screen with a coarse pointer). Submenus always open beside\ntheir item.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'popover'"
             }
           ],
           "cssStates": [
@@ -42972,7 +43331,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "An icon button (\"More actions\", three dots) that opens a menu. It is an\n`und-menu` with a built-in trigger, so the keyboard, focus, submenu and\ncheckbox behaviour is the menu's own. Put `und-menu-item`s inside it.\n\nThe trigger needs an accessible name: it defaults to \"More actions\"; set\n`trigger-label` to say more (\"More actions for Asha Rao\").",
+          "description": "An icon button (\"More actions\", three dots) that opens a menu. It is an\n`und-menu` with a built-in trigger, so the keyboard, focus, submenu and\ncheckbox behaviour is the menu's own. Put `und-menu-item`s inside it.\n\nThe trigger needs an accessible name: it defaults to \"More actions\"; set\n`trigger-label` to say more (\"More actions for Asha Rao\").\n\nOn small touch screens, `presentation=\"bottom-sheet\"` (or `adaptive`) opens\nthe actions in a bottom sheet titled with the menu's `label`.",
           "name": "UndMoreMenu",
           "cssProperties": [
             {
@@ -43012,6 +43371,22 @@
             {
               "description": "The menu surface (`role=\"menu\"`).",
               "name": "menu",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "description": "The bottom sheet that holds the menu (`presentation=\"bottom-sheet\"`).",
+              "name": "sheet",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "description": "The sheet's visible title (the menu's name).",
+              "name": "sheet-title",
               "inheritedFrom": {
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
@@ -43141,6 +43516,22 @@
             },
             {
               "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'popover' | 'bottom-sheet' | 'adaptive'"
+              },
+              "description": "Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet\nfrom the bottom edge, titled with the menu's name) or `adaptive` (a sheet\non a narrow screen with a coarse pointer). Submenus always open beside\ntheir item.",
+              "attribute": "presentation",
+              "default": "'popover'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "default": "new LocaleDirController(this)",
@@ -43196,6 +43587,34 @@
                 "text": "Element | null"
               },
               "default": "null",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheet",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open menu is shown as a bottom sheet (decided when it opens).",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The surface is shown (popover open or sheet requested).",
               "inheritedFrom": {
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
@@ -43362,6 +43781,88 @@
                   }
                 }
               ],
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetElement",
+              "privacy": "private",
+              "type": {
+                "text": "(HTMLElement & { updateComplete?: Promise<unknown> }) | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "FocusTarget"
+                  }
+                }
+              ],
+              "description": "Loads the sheet element if needed, then moves focus into the menu.",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#refocusAfterSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "back",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The modal sheet keeps the page inert until it has closed: focus the trigger after that.",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetOpenChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetTitle",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The sheet's title: the menu's name.",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
@@ -43638,6 +44139,21 @@
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "#renderSheet",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "The sheet that holds the menu in the sheet presentation.",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
             }
           ],
           "events": [
@@ -43721,6 +44237,20 @@
               "description": "Accessible name of the menu. Defaults to the trigger's name.",
               "fieldName": "label",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndMenu",
+                "module": "src/components/menu/menu.ts"
+              }
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "'popover' | 'bottom-sheet' | 'adaptive'"
+              },
+              "description": "Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet\nfrom the bottom edge, titled with the menu's name) or `adaptive` (a sheet\non a narrow screen with a coarse pointer). Submenus always open beside\ntheir item.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'popover'",
               "inheritedFrom": {
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
@@ -43831,6 +44361,10 @@
             {
               "description": "The search field (with `search`).",
               "name": "search"
+            },
+            {
+              "description": "The scrolling box that holds the listbox.",
+              "name": "list"
             },
             {
               "description": "The listbox.",
@@ -81625,6 +82159,22 @@
             {
               "description": "The error message (created from the `error` property).",
               "name": "error",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "A note above the list in the popup (a heading such as \"Filter by\").",
+              "name": "popup-header",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "A note below the list in the popup (a key hint such as \"Arrow keys move, Enter picks\").",
+              "name": "popup-footer",
               "inheritedFrom": {
                 "name": "UndCombobox",
                 "module": "src/components/combobox/combobox.ts"

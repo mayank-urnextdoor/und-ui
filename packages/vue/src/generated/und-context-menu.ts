@@ -21,6 +21,8 @@ export const UndContextMenu = defineComponent({
     open: { type: Boolean as PropType<UndContextMenuElement['open']>, default: undefined },
     /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
     placement: { type: String as PropType<UndContextMenuElement['placement']>, default: undefined },
+    /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+    presentation: { type: String as PropType<UndContextMenuElement['presentation']>, default: undefined },
   },
   emits: {
     'und-open-change': (_event: CustomEvent<{ open: boolean }>) => true,

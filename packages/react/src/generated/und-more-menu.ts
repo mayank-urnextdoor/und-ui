@@ -8,7 +8,7 @@ import type { UndMoreMenu as UndMoreMenuElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndMoreMenuProps
-  extends Omit<HTMLAttributes<UndMoreMenuElement>, 'variant' | 'triggerLabel' | 'placement' | 'open' | 'label' | 'onUndOpenChange' | 'onUndSelect'> {
+  extends Omit<HTMLAttributes<UndMoreMenuElement>, 'variant' | 'triggerLabel' | 'placement' | 'open' | 'label' | 'presentation' | 'onUndOpenChange' | 'onUndSelect'> {
   /** Trigger style: `ghost` (default, no fill) or `secondary` (a muted fill, like a secondary button). */
   variant?: UndMoreMenuElement['variant'];
   /** Accessible name of the icon button. */
@@ -19,6 +19,8 @@ export interface UndMoreMenuProps
   open?: UndMoreMenuElement['open'];
   /** Accessible name of the menu. Defaults to the trigger's name. */
   label?: UndMoreMenuElement['label'];
+  /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+  presentation?: UndMoreMenuElement['presentation'];
   /** The menu opened or closed. */
   onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndMoreMenuElement>) => void;
   /** An item was chosen (dispatched on the item, bubbles). Cancelable. */

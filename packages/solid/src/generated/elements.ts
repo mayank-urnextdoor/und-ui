@@ -1385,6 +1385,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
         placement?: UndContextMenuElement['placement'];
         'prop:placement'?: UndContextMenuElement['placement'];
+        /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+        presentation?: UndContextMenuElement['presentation'];
+        'prop:presentation'?: UndContextMenuElement['presentation'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
         'onUnd-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
       };
@@ -2479,6 +2482,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the menu. Defaults to the trigger's name. */
         label?: UndMenuElement['label'];
         'prop:label'?: UndMenuElement['label'];
+        /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+        presentation?: UndMenuElement['presentation'];
+        'prop:presentation'?: UndMenuElement['presentation'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
         'onUnd-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
       };
@@ -2577,6 +2583,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the menu. Defaults to the trigger's name. */
         label?: UndMoreMenuElement['label'];
         'prop:label'?: UndMoreMenuElement['label'];
+        /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+        presentation?: UndMoreMenuElement['presentation'];
+        'prop:presentation'?: UndMoreMenuElement['presentation'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
         'onUnd-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
       };

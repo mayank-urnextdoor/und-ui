@@ -1075,7 +1075,7 @@ declare module 'svelte/elements' {
       'status-variant'?: UndComplexSelectElement['statusVariant'];
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-context-menu': Omit<SvelteHTMLAttributes<UndContextMenuElement>, 'htmlFor' | 'for' | 'disabled' | 'label' | 'open' | 'placement'> & {
+    'und-context-menu': Omit<SvelteHTMLAttributes<UndContextMenuElement>, 'htmlFor' | 'for' | 'disabled' | 'label' | 'open' | 'placement' | 'presentation'> & {
       /** Id of the element that opens the menu, in the same tree. Defaults to the parent element. */
       htmlFor?: UndContextMenuElement['htmlFor'];
       /** Leaves the browser's own context menu alone. */
@@ -1086,6 +1086,8 @@ declare module 'svelte/elements' {
       open?: UndContextMenuElement['open'];
       /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
       placement?: UndContextMenuElement['placement'];
+      /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+      presentation?: UndContextMenuElement['presentation'];
       for?: UndContextMenuElement['htmlFor'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
       'onund-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
@@ -1940,13 +1942,15 @@ declare module 'svelte/elements' {
       'code-label'?: UndMarkdownElement['codeLabel'];
       'table-label'?: UndMarkdownElement['tableLabel'];
     };
-    'und-menu': Omit<SvelteHTMLAttributes<UndMenuElement>, 'open' | 'placement' | 'label'> & {
+    'und-menu': Omit<SvelteHTMLAttributes<UndMenuElement>, 'open' | 'placement' | 'label' | 'presentation'> & {
       /** Whether the menu is open. */
       open?: UndMenuElement['open'];
       /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
       placement?: UndMenuElement['placement'];
       /** Accessible name of the menu. Defaults to the trigger's name. */
       label?: UndMenuElement['label'];
+      /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+      presentation?: UndMenuElement['presentation'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
       'onund-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
     };
@@ -2013,7 +2017,7 @@ declare module 'svelte/elements' {
       'close-label'?: UndMobileNavElement['closeLabel'];
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-more-menu': Omit<SvelteHTMLAttributes<UndMoreMenuElement>, 'variant' | 'triggerLabel' | 'trigger-label' | 'placement' | 'open' | 'label'> & {
+    'und-more-menu': Omit<SvelteHTMLAttributes<UndMoreMenuElement>, 'variant' | 'triggerLabel' | 'trigger-label' | 'placement' | 'open' | 'label' | 'presentation'> & {
       /** Trigger style: `ghost` (default, no fill) or `secondary` (a muted fill, like a secondary button). */
       variant?: UndMoreMenuElement['variant'];
       /** Accessible name of the icon button. */
@@ -2024,6 +2028,8 @@ declare module 'svelte/elements' {
       open?: UndMoreMenuElement['open'];
       /** Accessible name of the menu. Defaults to the trigger's name. */
       label?: UndMoreMenuElement['label'];
+      /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+      presentation?: UndMoreMenuElement['presentation'];
       'trigger-label'?: UndMoreMenuElement['triggerLabel'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
       'onund-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;

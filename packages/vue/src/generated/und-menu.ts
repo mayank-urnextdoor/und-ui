@@ -17,6 +17,8 @@ export const UndMenu = defineComponent({
     placement: { type: String as PropType<UndMenuElement['placement']>, default: undefined },
     /** Accessible name of the menu. Defaults to the trigger's name. */
     label: { type: String as PropType<UndMenuElement['label']>, default: undefined },
+    /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+    presentation: { type: String as PropType<UndMenuElement['presentation']>, default: undefined },
   },
   emits: {
     'und-open-change': (_event: CustomEvent<{ open: boolean }>) => true,

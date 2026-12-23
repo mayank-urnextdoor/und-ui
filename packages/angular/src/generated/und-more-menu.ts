@@ -59,6 +59,15 @@ export class UndMoreMenu {
     return this.#el.label;
   }
 
+  /** Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge, titled with the menu's name) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus always open beside their item. */
+  @Input()
+  set presentation(value: UndMoreMenuElement['presentation']) {
+    this.#el.presentation = value;
+  }
+  get presentation(): UndMoreMenuElement['presentation'] {
+    return this.#el.presentation;
+  }
+
   /** The menu opened or closed. */
   @Output() readonly undOpenChange = new EventEmitter<CustomEvent<{ open: boolean }>>();
   /** An item was chosen (dispatched on the item, bubbles). Cancelable. */
