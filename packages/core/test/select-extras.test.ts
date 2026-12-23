@@ -124,6 +124,27 @@ describe('und-multi-select extras', () => {
     expect(el.value).toEqual(['jp']);
   });
 
+  it('scrolls the list in a box under the search row; the listbox keeps its full height', async () => {
+    const el = await fixture<UndMultiSelect>(
+      html`<und-multi-select label="Countries" select-all search>
+        ${Array.from({ length: 12 }, (_, i) => html`<option value=${'c' + i}>Country ${i}</option>`)}
+      </und-multi-select>`,
+    );
+    el.open = true;
+    await el.updateComplete;
+    const scroller = el.shadowRoot!.querySelector<HTMLElement>('[part="list"]')!;
+    const box = el.shadowRoot!.querySelector<HTMLElement>('#listbox')!;
+    expect(box.parentElement).toBe(scroller);
+    expect(box.getAttribute('role')).toBe('listbox');
+    expect(scroller.getBoundingClientRect().height).toBeLessThanOrEqual(300);
+    expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight);
+    expect(box.getBoundingClientRect().height).toBeGreaterThan(300);
+    const search = el.shadowRoot!.querySelector<HTMLElement>('[part="search"]')!;
+    expect(search.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      scroller.getBoundingClientRect().top,
+    );
+  });
+
   it('shows the count with trigger-display="count"', async () => {
     const el = await fixture<UndMultiSelect>(
       html`<und-multi-select label="Cols" trigger-display="count">

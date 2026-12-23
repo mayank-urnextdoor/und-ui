@@ -25,10 +25,14 @@ export const multiSelectStyles = [
         max-inline-size: 100%;
       }
 
+      /* The list scrolls; the listbox inside it keeps its full height. */
       .list {
         min-block-size: 0;
         overflow: auto;
         overscroll-behavior: contain;
+      }
+
+      .listbox {
         outline: none;
       }
 

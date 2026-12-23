@@ -83,6 +83,7 @@ export interface MultiSelectOpenChangeDetail {
  * @csspart token - Each `und-token`.
  * @csspart popup - The popup (search field and listbox).
  * @csspart search - The search field (with `search`).
+ * @csspart list - The scrolling box that holds the listbox.
  * @csspart listbox - The listbox.
  * @csspart select-all - The "Select all" option (with `select-all`).
  * @csspart badge - Each chosen label in the trigger (`trigger-display="badges"`).
@@ -934,42 +935,44 @@ export class UndMultiSelect extends UndElement {
             </div>`
           : nothing
       }
-      <div
-        id="listbox"
-        part="listbox"
-        class="list"
-        role="listbox"
-        tabindex=${this.#sheet && !this.search ? '0' : '-1'}
-        aria-multiselectable="true"
-        aria-activedescendant=${(this.#sheet && !this.search && this.#activeId()) || nothing}
-        @keydown=${this.#sheet && !this.search ? this.#onKeydown : nothing}
-        aria-label=${name || nothing}
-        @mousedown=${this.#onListboxMouseDown}
-        @pointermove=${this.#onListboxPointerMove}
-        @click=${this.#onListboxClick}
-      >
-        ${
-          this.selectAll && !this.#query.trim()
-            ? html`<div
-                id="option-all"
-                part="option select-all"
-                class="option select-all"
-                role="option"
-                data-index=${ALL}
-                aria-selected=${allState === true ? 'true' : 'false'}
-                ?data-mixed=${allState === 'mixed'}
-                ?data-active=${this.active === ALL}
-              >
-                <span class="check" aria-hidden="true"></span
-                ><span class="label">${this.selectAllLabel}</span>
-              </div>`
-            : nothing
-        }
-        ${renderOptions(view, {
-          active: this.active,
-          isSelected: (option) => this.value.includes(option.value),
-        })}
-        ${empty ? html`<div class="message" role="presentation">${this.noResultsText}</div>` : nothing}
+      <div part="list" class="list">
+        <div
+          id="listbox"
+          part="listbox"
+          class="listbox"
+          role="listbox"
+          tabindex=${this.#sheet && !this.search ? '0' : '-1'}
+          aria-multiselectable="true"
+          aria-activedescendant=${(this.#sheet && !this.search && this.#activeId()) || nothing}
+          @keydown=${this.#sheet && !this.search ? this.#onKeydown : nothing}
+          aria-label=${name || nothing}
+          @mousedown=${this.#onListboxMouseDown}
+          @pointermove=${this.#onListboxPointerMove}
+          @click=${this.#onListboxClick}
+        >
+          ${
+            this.selectAll && !this.#query.trim()
+              ? html`<div
+                  id="option-all"
+                  part="option select-all"
+                  class="option select-all"
+                  role="option"
+                  data-index=${ALL}
+                  aria-selected=${allState === true ? 'true' : 'false'}
+                  ?data-mixed=${allState === 'mixed'}
+                  ?data-active=${this.active === ALL}
+                >
+                  <span class="check" aria-hidden="true"></span
+                  ><span class="label">${this.selectAllLabel}</span>
+                </div>`
+              : nothing
+          }
+          ${renderOptions(view, {
+            active: this.active,
+            isSelected: (option) => this.value.includes(option.value),
+          })}
+          ${empty ? html`<div class="message" role="presentation">${this.noResultsText}</div>` : nothing}
+        </div>
       </div>`;
     return html`<slot name="label"></slot><slot name="description"></slot>
       <div
