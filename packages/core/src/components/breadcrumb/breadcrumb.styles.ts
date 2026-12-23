@@ -50,6 +50,7 @@ export const breadcrumbItemStyles = css`
     }
 
     .link {
+      box-sizing: border-box;
       display: inline-flex;
       align-items: center;
       min-block-size: var(--und-target-min, 24px);
