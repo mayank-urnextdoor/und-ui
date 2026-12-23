@@ -13,10 +13,11 @@ const DEFAULT_MAX_LENGTH = 100_000;
 
 export type MarkdownDensity = 'default' | 'compact';
 
-/** `und-code-block` and `und-citation` load on first use: only when the text has them. */
+/** `und-code-block`, `und-citation` and `und-icon` load on first use: only when the text has them. */
 const upgrades: Record<string, () => Promise<unknown>> = {
   'und-code-block': () => import('../../code-block.js'),
   'und-citation': () => import('../../citation.js'),
+  'und-icon': () => import('../../icon.js'),
 };
 
 /**
@@ -63,6 +64,7 @@ export class UndMarkdown extends UndElement {
     value: {},
     linkTarget: { attribute: 'link-target' },
     headingOffset: { type: Number, attribute: 'heading-offset' },
+    headingScale: { attribute: 'heading-scale', reflect: true },
     maxLength: { type: Number, attribute: 'max-length' },
     streaming: { type: Boolean, reflect: true },
     sources: { attribute: false },
@@ -89,6 +91,14 @@ export class UndMarkdown extends UndElement {
    * @attr heading-offset
    */
   declare headingOffset: number;
+
+  /**
+   * What sets a heading's size: `markdown` (default) keeps the Markdown level
+   * (`#` is always the largest), `tag` follows the rendered tag, so with
+   * `heading-offset="2"` a `##` looks like the page's `h4`.
+   * @attr heading-scale
+   */
+  declare headingScale: 'markdown' | 'tag';
 
   /**
    * Longest input rendered, in UTF-16 code units. The rest is dropped.
@@ -138,6 +148,7 @@ export class UndMarkdown extends UndElement {
     this.value = '';
     this.linkTarget = '_blank';
     this.headingOffset = 2;
+    this.headingScale = 'markdown';
     this.maxLength = DEFAULT_MAX_LENGTH;
     this.streaming = false;
     this.density = 'default';
@@ -178,6 +189,7 @@ export class UndMarkdown extends UndElement {
     const key = [
       this.linkTarget,
       this.headingOffset,
+      this.headingScale,
       this.streaming,
       this.codeLabel,
       this.tableLabel,
@@ -192,6 +204,7 @@ export class UndMarkdown extends UndElement {
         {
           linkTarget: this.linkTarget,
           headingOffset: this.headingOffset,
+          headingScale: this.headingScale === 'tag' ? 'tag' : 'markdown',
           codeLabel: this.codeLabel,
           tableLabel: this.tableLabel,
           cursor: this.streaming,
