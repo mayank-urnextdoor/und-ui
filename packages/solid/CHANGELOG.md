@@ -1,5 +1,16 @@
 # @und-ui/solid
 
+## 0.5.1
+
+### Patch Changes
+
+- Updated dependencies [2bd12c3]
+- Updated dependencies [1af83e1]
+- Updated dependencies [bf9226d]
+  - @und-ui/core@0.5.1
+  - @und-ui/charts@0.5.1
+  - @und-ui/richtext@0.5.1
+
 ## 0.5.0
 
 ### Minor Changes

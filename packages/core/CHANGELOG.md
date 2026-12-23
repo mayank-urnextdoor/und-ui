@@ -1,5 +1,44 @@
 # @und-ui/core
 
+## 0.5.1
+
+### Patch Changes
+
+- 2bd12c3: Menus can open as a bottom sheet, and a few overlay layouts are tighter.
+  
+  - `und-menu`, `und-more-menu` and `und-context-menu` take `presentation="popover | bottom-sheet | adaptive"`.
+    `bottom-sheet` opens the menu in a modal bottom sheet titled with the menu's name, with spacious
+    rows (12px all round, a 24px label line); `adaptive` does so only on a narrow screen with a coarse
+    pointer. The keyboard model is unchanged (arrow keys, typeahead, Enter), Escape or the backdrop
+    closes the sheet and focus returns to the trigger. Submenus still open beside their item. New parts
+    `sheet` and `sheet-title`. The sheet element loads only when a sheet first opens.
+  - `und-combobox` and `und-typeahead` have `popup-header` and `popup-footer` slots: muted notes above
+    and below the list in the popup (a heading such as "Filter by", a key hint).
+  - `und-multi-select`: the list now scrolls in its own box (new part `list`) under the search row, and
+    the listbox inside keeps its full height.
+  - `und-command-palette`: the last group keeps a 4px inset under its rows, and `search-end` content
+    is laid out as a flex box, so a shortcut no longer makes the search row taller.
+- 1af83e1: Data, layout and content parity fixes.
+  
+  - `und-table`: new `selection-bar-hidden` attribute for tables whose bulk actions live in your own toolbar (rows still get `data-selected` and the count is still announced). Body numbers use the font's default figures.
+  - `und-pagination`: `justify-content` on the element (for example `center`) now places the controls.
+  - `und-layout`: inside a card it bleeds over the card border, so a full-bleed region meets the edge; with `content-width` the middle row sizes from its container (CSS twin: `und-layout--content-width`).
+  - `und-markdown`: new `heading-scale="tag"` sizes headings by the rendered tag; heading weights and line heights follow the theme's type tokens; `###` gets the section spacing; bullets are drawn dots, rings and squares; table columns get readable `ch` floors and column rules; block quotes have the 2px rule; `sources` entries accept `iconName` for an `und-icon` in the pill.
+  - `und-code-block`: a titled header is divided from the code only with line numbers; otherwise the code rises into it (CSS twin too).
+  - `und-code-diff`: the first hunk row keeps its top rule.
+  - `und-breadcrumb`: links are 28px tall (the 24px target floor now includes the padding).
+  - `und-accordion`: spacious open panels get 12px below the content (CSS twin too).
+  - `und-chat-composer-drawer`: the drawer uses the subtle background, opaque in dark mode.
+- bf9226d: Parity polish for the basics, forms, nav and dates groups.
+  
+  - `und-text[block]` no longer leaves a strut of the surrounding font behind its inner text, so a small label in a block host sits on the same baseline as plain text.
+  - Inline `und-code` uses the 6px (`--und-radius-md`) corner radius.
+  - `und-step` in an on-track stepper puts 2px between label and description, content slots get 8px above them (and no extra padding below), and the description line height is exactly 16px.
+  - `und-metadata-list[columns=multi]` keeps one full column of width when its parent shrink-wraps it.
+  - `und-tree-list` chevron cell is 16px wide, so labels and guide lines sit 4px closer to the chevron.
+  - `und-date-range-input` collapsed summary is as wide as its text (`field-sizing: content`), not a 20 character input.
+  - `und-card` variants without a border (`muted`, `filled`, `transparent`) no longer reserve a 1px edge, so bleeding content reaches the card edge; forced-colors mode keeps a hairline.
+
 ## 0.5.0
 
 ### Minor Changes
