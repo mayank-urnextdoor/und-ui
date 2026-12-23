@@ -13,6 +13,7 @@
   - `und-tabs` follows a tab list model: a strip without panels is a `<nav aria-label="Tabs">` of buttons marked `aria-current`, and activation is manual by default (arrows move focus; Enter, Space or a click selects). Strips with `und-tab-panel` children keep the WAI-ARIA tabs pattern; force either with `pattern="nav|tabs"`, and set `activation="automatic"` to keep the previous select-on-focus behaviour.
   - `und-app-shell` below 768px shows a mobile bar (side nav title + hamburger) and opens the panel in an end-edge drawer; `mobile-nav="inline"` keeps the previous inline toggle. `und-mobile-nav` now opens from the end edge by default (`placement="start"` for the old side).
   - Table header controls: unsorted arrows and small header icon buttons without `data-active` show at 35% until the header is hovered or focused. `und-spinner` keeps turning slowly under reduced motion instead of pulsing.
+  - `und-dialog` and its subclasses gain `label-hidden`: the title stays the accessible name but is hidden (CSS twin `.und-dialog--label-hidden`). The bottom-sheet grab zone stays 24px with several snap points; select, multi-select and complex-select popups and sheets get tighter geometry; power-search field suggestions show an icon by value type (or the field's `icon`).
 
 ## 0.4.0
 
