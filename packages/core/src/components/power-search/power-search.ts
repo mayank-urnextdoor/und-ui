@@ -17,6 +17,7 @@ import {
   parseTerm,
   type PowerSearchField,
   type PowerSearchFilter,
+  type PowerSearchValueType,
 } from './query.js';
 import { powerSearchStyles } from './power-search.styles.js';
 
@@ -79,6 +80,14 @@ type Suggestion =
   | { kind: 'field'; field: string }
   | { kind: 'operator'; operator: string }
   | { kind: 'filter'; filter: PowerSearchFilter };
+
+/** Field icon by value type in the suggestions (Astryx PowerSearch). */
+const FIELD_ICONS: Readonly<Record<PowerSearchValueType, string>> = {
+  text: 'search',
+  number: 'search',
+  enum: 'menu',
+  date: 'calendar',
+};
 
 const SEARCH_GLYPH = svg`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`;
 
@@ -433,8 +442,13 @@ export class UndPowerSearch extends UndElement {
     const text = this.inputValue.trim();
     const options: ListboxOption[] = [];
     const suggestions: Suggestion[] = [];
-    const push = (label: string, suggestion: Suggestion, group?: string): void => {
-      options.push({ value: String(options.length), label, ...(group ? { group } : {}) });
+    const push = (label: string, suggestion: Suggestion, group?: string, icon?: string): void => {
+      options.push({
+        value: String(options.length),
+        label,
+        ...(group ? { group } : {}),
+        ...(icon ? { icon } : {}),
+      });
       suggestions.push(suggestion);
     };
 
@@ -479,6 +493,7 @@ export class UndPowerSearch extends UndElement {
           field.label,
           { kind: 'field', field: field.key },
           field.group ?? (text ? s.fieldsGroup : undefined),
+          field.icon ?? FIELD_ICONS[field.type ?? 'text'],
         );
         count += 1;
       }

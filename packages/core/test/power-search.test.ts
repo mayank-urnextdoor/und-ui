@@ -17,6 +17,7 @@ import {
   type UndPowerSearch,
 } from '../src/power-search.js';
 import { destroyLiveRegions } from '../src/controllers/live-announcer.js';
+import { registerIcons } from '../src/icon.js';
 
 afterEach(async () => {
   cleanupFixtures();
@@ -108,6 +109,22 @@ describe('power search query syntax', () => {
 });
 
 describe('und-power-search', () => {
+  it('shows a registered icon by field type before each field suggestion', async () => {
+    registerIcons({ menu: 'M4 6h16M4 12h16M4 18h16', calendar: 'M3 4h18v18H3z' });
+    const { el } = await mount();
+    input(el).focus();
+    await keys(el, '{ArrowDown}');
+    const rows = [...el.shadowRoot!.querySelectorAll('[role="option"]')];
+    const status = rows.find((r) => r.textContent!.includes('Status'))!;
+    const due = rows.find((r) => r.textContent!.includes('Due'))!;
+    const priority = rows.find((r) => r.textContent!.includes('Priority'))!;
+    expect(status.querySelector('svg.icon')).not.toBeNull();
+    expect(due.querySelector('svg.icon')).not.toBeNull();
+    // `search` (text and number fields) is not registered here: no icon.
+    expect(priority.querySelector('svg.icon')).toBeNull();
+    expect(getComputedStyle(status.querySelector('svg.icon')!).display).not.toBe('none');
+  });
+
   it('builds a filter field, then operator, then value', async () => {
     const { el } = await mount();
     const changes: string[] = [];

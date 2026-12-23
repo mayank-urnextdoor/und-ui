@@ -44,6 +44,12 @@ export interface PowerSearchField {
   group?: string;
   /** Other words that find this field while typing. */
   aliases?: string[];
+  /**
+   * Registered icon shown before the field in the suggestions. Defaults by
+   * `type` (Astryx): `search` for text and number, `menu` for enum,
+   * `calendar` for date; nothing shows unless that icon is registered.
+   */
+  icon?: string;
 }
 
 /** One applied filter. Free-text filters use the field key `''` (or `content-field`). */

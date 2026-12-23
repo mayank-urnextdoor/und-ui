@@ -138,7 +138,7 @@ export const powerSearchStyles = [
         cursor: not-allowed;
       }
 
-      .icon,
+      span.icon,
       .clear {
         display: inline-flex;
         flex: none;
@@ -147,8 +147,9 @@ export const powerSearchStyles = [
         color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
       }
 
-      /* The Astryx field has no search glyph; show it with ::part(icon). */
-      .icon {
+      /* The Astryx field has no search glyph; show it with ::part(icon).
+         (Option icons are svg.icon, from the shared listbox styles.) */
+      span.icon {
         display: none;
       }
 
