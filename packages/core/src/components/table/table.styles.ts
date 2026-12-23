@@ -95,7 +95,6 @@ export const tableLightStyles = css`
       color: var(--und-fg-default, #1b1d21);
       font-size: var(--und-table-font-size, var(--und-text-body-sm-size, 0.875rem));
       line-height: var(--und-text-body-sm-lh, 1.45);
-      font-variant-numeric: tabular-nums;
     }
 
     :where(und-table) > table > caption {

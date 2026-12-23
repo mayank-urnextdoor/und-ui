@@ -105,6 +105,11 @@ props:
     type: string
     attribute: hidden-columns
     description: Zero-based indexes of columns to hide, comma separated. Build a column picker with the columns getter and setColumnHidden(); this stays headless.
+  selectionBarHidden:
+    type: boolean
+    default: false
+    attribute: selection-bar-hidden
+    description: Hides the built-in selection bar, for a table whose bulk actions live in your own toolbar. Rows still get data-selected and the count is still announced.
   framed:
     type: boolean
     default: false
