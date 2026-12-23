@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Tokens from `@und-ui/tokens` 0.5.0: the Neutral theme follows Astryx (translucent accent washes, #1b1b1b inverse surface, new track and data colours) and motion keeps the reference durations (hover 125 ms, press scale 0.98); version kept in step with the JS and Swift packages.
+
 ## 0.4.0
 
 - Tokens from `@und-ui/tokens` 0.4.0: Neutral (the Astryx look, Figtree) is now the default theme and Nabh is optional; version kept in step with the JS and Swift packages.
