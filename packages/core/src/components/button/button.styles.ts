@@ -88,10 +88,11 @@ export const buttonStyles = css`
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition:
-        background-color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
-        border-color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
-        color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
-        transform var(--und-motion-press, 90ms) var(--und-motion-ease-enter, ease);
+        background-color var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+        border-color var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+        color var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+        opacity var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+        transform var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease);
     }
 
     .button:not(:where(:disabled, [aria-disabled='true'])):hover {
@@ -116,7 +117,7 @@ export const buttonStyles = css`
 
     @media (pointer: fine) {
       .button:not(:where(:disabled, [aria-disabled='true'])):active {
-        transform: scale(var(--und-motion-press-scale, 0.97));
+        transform: scale(var(--und-motion-press-scale, 0.98));
       }
 
       .button:not(:where(:disabled, [aria-disabled='true'])):active::after {
@@ -198,7 +199,7 @@ export const buttonStyles = css`
       --_ghost-hover: transparent;
 
       opacity: 0.5;
-      cursor: not-allowed;
+      cursor: default;
     }
 
     /* Variants (secondary is the default above) */
@@ -318,7 +319,7 @@ export const buttonStyles = css`
     }
 
     .button[aria-busy='true'] {
-      cursor: progress;
+      cursor: default;
     }
 
     /* Loading (Astryx): the content keeps its space and its accessible name but is not

@@ -613,7 +613,7 @@
   --und-motion-tempo: 1;
   --und-motion-focus: var(--und-duration-instant);
   --und-motion-press: var(--und-duration-micro);
-  --und-motion-hover: var(--und-duration-fast-min);
+  --und-motion-hover: var(--und-duration-fast);
   --und-motion-hover-out: var(--und-duration-fast);
   --und-motion-tooltip-enter: var(--und-duration-fast);
   --und-motion-tooltip-exit: var(--und-duration-instant);
@@ -643,7 +643,7 @@
   --und-motion-ease-emphasized: var(--und-ease-emphasized);
   --und-motion-spatial: 1;
   --und-motion-loop: 1;
-  --und-motion-press-scale: 0.97;
+  --und-motion-press-scale: 0.98;
   --und-motion-press-scale-card: 0.98;
   --und-motion-drag-scale: 1.02;
   --und-color-accent: var(--und-scale-accent-11);

@@ -84,10 +84,11 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
-      border-color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
-      color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
-      transform var(--und-motion-press, 90ms) var(--und-motion-ease-enter, ease);
+      background-color var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+      border-color var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+      color var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+      opacity var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease),
+      transform var(--und-motion-hover, 125ms) var(--und-motion-ease-enter, ease);
   }
 
   .und-button:not(:where(:disabled, [aria-disabled='true'])):hover {
@@ -95,7 +96,7 @@
   }
 
   .und-button:not(:where(:disabled, [aria-disabled='true'])):active {
-    transform: scale(var(--und-motion-press-scale, 0.97));
+    transform: scale(var(--und-motion-press-scale, 0.98));
   }
 
   /* Press layer (Astryx): the pressed overlay paints while :active. */
@@ -189,7 +190,7 @@
     --_ghost-hover: transparent;
 
     opacity: 0.5;
-    cursor: not-allowed;
+    cursor: default;
   }
 
   /* Variants (secondary is the default above) */
@@ -298,7 +299,7 @@
   }
 
   .und-button[aria-busy='true'] {
-    cursor: progress;
+    cursor: default;
   }
 
   /* Loading (Astryx): the label keeps its space and accessible name but is not
