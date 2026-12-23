@@ -40,6 +40,13 @@ export const commandPaletteStyles = css`
       color: var(--und-fg-muted, #4b5060);
     }
 
+    /* End content is a flex box: an inline element (a shortcut) adds no
+       line-box height to the search row. */
+    ::slotted([slot='search-end']) {
+      display: flex;
+      align-items: center;
+    }
+
     .search svg {
       flex: none;
       inline-size: 1.125rem;
@@ -80,6 +87,11 @@ export const commandPaletteStyles = css`
       display: flex;
       flex-direction: column;
       gap: var(--und-space-0-5, 0.125rem);
+    }
+
+    /* The last group keeps its block inset below its rows. */
+    .list > [role='group']:last-child {
+      padding-block-end: var(--und-space-1, 0.25rem);
     }
 
     .list > [role='group'] + [role='group'] {

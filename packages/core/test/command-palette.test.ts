@@ -339,3 +339,28 @@ describe('und-command-palette inline', () => {
     expect(coarse).toMatch(/\.input,\s*\.option\s*\{\s*font-size: max\(1rem/);
   });
 });
+
+describe('und-command-palette layout details', () => {
+  it('lays out search-end content as a flex box, so a shortcut adds no height', async () => {
+    const plain = await fixture<HTMLElement>(
+      html`<und-command-palette inline label="Commands"
+        ><option>Home</option></und-command-palette
+      >`,
+    );
+    const withKbd = await fixture<HTMLElement>(
+      html`<und-command-palette inline label="Commands"
+        ><option>Home</option>
+        <span slot="search-end">Ctrl K</span></und-command-palette
+      >`,
+    );
+    const row = (el: HTMLElement) =>
+      el.shadowRoot!.querySelector('[part="search"]')!.getBoundingClientRect().height;
+    expect(getComputedStyle(withKbd.querySelector('[slot="search-end"]')!).display).toBe('flex');
+    expect(row(withKbd)).toBe(row(plain));
+  });
+
+  it('keeps a 4px inset under the last group', () => {
+    const css = [commandPaletteStyles].flat(3).map(String).join('\n');
+    expect(css).toMatch(/\[role='group'\]:last-child\s*\{\s*padding-block-end: var\(--und-space-1/);
+  });
+});
