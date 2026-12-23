@@ -836,8 +836,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 6.44 kB measured (wave 5 size pass), plus ~3%.
-    limit: '6.64 kB',
+    // 6.91 kB measured (0.5.1: heading-scale, list and table styling), plus ~3%.
+    limit: '7.12 kB',
   },
   {
     name: 'und-collapsible (excl. runtime)',
@@ -906,8 +906,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 11.85 kB measured (wave 5 size pass), plus ~3%.
-    limit: '12.21 kB',
+    // 12.30 kB measured (0.5.1: markdown styling), plus ~3%.
+    limit: '12.67 kB',
   },
   {
     name: 'und-mobile-nav (+ drawer, excl. runtime)',
@@ -1199,8 +1199,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 2.44 kB measured (wave 5 size pass), plus ~3%.
-    limit: '2.52 kB',
+    // 2.53 kB measured (0.5.1: content-width row), plus ~3%.
+    limit: '2.61 kB',
   },
   {
     name: 'und-nav-icon (excl. runtime)',
