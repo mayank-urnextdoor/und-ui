@@ -44,15 +44,6 @@ export class UndClickableCard extends UndCard {
           line-height: var(--und-type-heading-4-leading, 1.4286);
         }
 
-        /* Title and body sit 4px apart; the footer is a further 8px below. */
-        .card {
-          --_gap: var(--und-space-1, 0.25rem);
-        }
-
-        .footer {
-          margin-block-start: var(--und-space-2, 0.5rem);
-        }
-
         button.link {
           margin: 0;
           padding: 0;

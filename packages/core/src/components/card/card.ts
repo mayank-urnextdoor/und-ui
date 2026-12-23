@@ -133,6 +133,7 @@ export class UndCard extends UndElement {
         }
 
         :host(:is([variant='filled'], [variant='muted'])) .card {
+          --_bw: 0px;
           --_border: transparent;
           --_border-hover: transparent;
 
@@ -140,6 +141,7 @@ export class UndCard extends UndElement {
         }
 
         :host([variant='transparent']) .card {
+          --_bw: 0px;
           --_border: transparent;
           --_border-hover: transparent;
 
@@ -300,6 +302,11 @@ export class UndCard extends UndElement {
           .card {
             border-color: CanvasText;
             transition: none;
+          }
+
+          /* Borderless variants keep a hairline in forced colours so the card edge stays visible. */
+          :host(:is([variant='filled'], [variant='muted'], [variant='transparent'])) .card {
+            --_bw: var(--und-border-width-thin, 1px);
           }
 
           .interactive:has(.link:focus-visible) {
