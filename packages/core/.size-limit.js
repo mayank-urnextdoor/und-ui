@@ -735,7 +735,8 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     // 1.83 kB measured (wave 5 size pass).
-    limit: '1.84 kB',
+    // 1.85 kB measured (fix round A: new formats / rows, cap, start, indicators), plus ~3%.
+    limit: '1.91 kB',
   },
   {
     name: 'und-thumbnail (excl. runtime)',
@@ -755,7 +756,8 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     // 1.69 kB measured (wave 5 size pass).
-    limit: '1.73 kB',
+    // 2.21 kB measured (fix round A: new formats / rows, cap, start, indicators), plus ~3%.
+    limit: '2.28 kB',
   },
   {
     name: 'und-more-menu (incl. und-menu) (excl. runtime)',
@@ -935,7 +937,8 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     // 2.38 kB measured (wave 5 size pass).
-    limit: '2.45 kB',
+    // 3.27 kB measured (fix round A: new formats / rows, cap, start, indicators), plus ~3%.
+    limit: '3.37 kB',
   },
   {
     name: 'und-side-nav + section, heading, item (excl. runtime)',
