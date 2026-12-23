@@ -61,9 +61,21 @@ props:
     attribute: label-hidden
     description: 'Hides the label and description visually; they stay in the accessibility tree.'
     platforms: [web, css]
+  labelTooltip:
+    type: string
+    attribute: label-tooltip
+    description: 'Help text for an info button after the label (an und-info-tip named "About {label}").'
+    platforms: [web]
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Shows the label as disabled and disables a native control inside.'
+    platforms: [web]
 
 slots:
   default: The control (native input, select, textarea, or an element with data-und-control).
+  label-icon: An icon shown before the label text.
 
 states: [enabled, invalid]
 

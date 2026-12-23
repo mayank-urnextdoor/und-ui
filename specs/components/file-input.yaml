@@ -45,6 +45,10 @@ props:
     type: number
     attribute: max-files
     description: 'Largest number of files (with multiple).'
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: 'Prompt text in the drop zone, replacing the built-in prompt.'
   label:
     type: string
     attribute: label
