@@ -10,6 +10,7 @@ import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/app-shell.js';
+import '../src/side-nav.js';
 import type { UndAppShell } from '../src/app-shell.js';
 import { systemColor } from './helpers.js';
 
@@ -21,10 +22,10 @@ afterEach(async () => {
 const part = (el: UndAppShell, name: string): HTMLElement =>
   el.shadowRoot!.querySelector(`[part="${name}"]`)!;
 
-const shell = (width: number) =>
+const shell = (width: number, mobileNav = 'drawer') =>
   fixture<HTMLElement>(
     html`<div style="inline-size:${width}px">
-      <und-app-shell style="--und-app-shell-min-size: 400px">
+      <und-app-shell mobile-nav=${mobileNav} style="--und-app-shell-min-size: 400px">
         <span slot="header">Neighbourhood</span>
         <ul slot="panel">
           <li><a href="/events" style="display:inline-block;min-block-size:24px">Events</a></li>
@@ -104,8 +105,8 @@ describe('und-app-shell', () => {
     expect(panel.width).toBe(256);
   });
 
-  it('collapses the panel behind a toggle on narrow layouts', async () => {
-    const wrapper = await shell(320);
+  it('inline mode: collapses the panel behind a text toggle on narrow layouts', async () => {
+    const wrapper = await shell(320, 'inline');
     const el = get(wrapper);
     const toggle = part(el, 'toggle') as HTMLButtonElement;
     expect(getComputedStyle(toggle).display).not.toBe('none');
@@ -126,7 +127,7 @@ describe('und-app-shell', () => {
   });
 
   it('closes the open panel with Escape and returns focus to the toggle', async () => {
-    const wrapper = await shell(320);
+    const wrapper = await shell(320, 'inline');
     const el = get(wrapper);
     const toggle = part(el, 'toggle') as HTMLButtonElement;
     toggle.focus();
@@ -141,12 +142,12 @@ describe('und-app-shell', () => {
   });
 
   it('hides a closed panel from the accessibility tree', async () => {
-    const wrapper = await shell(320);
+    const wrapper = await shell(320, 'inline');
     expect(await ariaSnapshot(get(wrapper))).not.toContain('navigation');
   });
 
   it('takes its strings from properties', async () => {
-    const wrapper = await shell(320);
+    const wrapper = await shell(320, 'inline');
     const el = get(wrapper);
     el.skipLabel = 'मुख्य सामग्री पर जाएँ';
     el.toggleLabel = 'मेनू';
@@ -175,7 +176,7 @@ describe('und-app-shell', () => {
   });
 
   it('honours forced colors for the focus ring', async () => {
-    const wrapper = await shell(320);
+    const wrapper = await shell(320, 'inline');
     const el = get(wrapper);
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
@@ -184,5 +185,99 @@ describe('und-app-shell', () => {
       (part(el, 'toggle') as HTMLElement).focus();
       expect(getComputedStyle(part(el, 'toggle')).outlineColor).toBe(systemColor('Highlight'));
     }
+  });
+});
+
+describe('und-app-shell narrow drawer (Astryx mobile bar)', () => {
+  const drawerOf = (el: UndAppShell) =>
+    el.shadowRoot!.querySelector<HTMLElement & { open: boolean }>('und-drawer');
+
+  const sideNavShell = () =>
+    fixture<HTMLElement>(
+      html`<div style="inline-size:390px">
+        <und-app-shell style="--und-app-shell-min-size: 400px">
+          <und-side-nav slot="panel" label="Main">
+            <und-side-nav-heading variant="title">App Shell</und-side-nav-heading>
+            <und-side-nav-item href="#home" current>Home</und-side-nav-item>
+            <und-side-nav-item href="#reports">Reports</und-side-nav-item>
+          </und-side-nav>
+          <p>Content</p>
+        </und-app-shell>
+      </div>`,
+    ).then(async (wrapper) => {
+      const el = get(wrapper);
+      await vi.waitFor(() => expect(drawerOf(el)).not.toBeNull());
+      await customElements.whenDefined('und-drawer');
+      await customElements.whenDefined('und-drawer');
+      await (drawerOf(el) as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+      await el.updateComplete;
+      return wrapper;
+    });
+
+  it('shows the title and a hamburger in a top bar, the nav in an end drawer', async () => {
+    const wrapper = await sideNavShell();
+    const el = get(wrapper);
+    const toggle = part(el, 'toggle') as HTMLButtonElement;
+    expect(toggle.getAttribute('aria-label')).toBe('Menu');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(part(el, 'bar-title').textContent?.trim()).toBe('App Shell');
+    const nav = el.querySelector('und-side-nav')!;
+    expect(nav.hasAttribute('in-drawer')).toBe(true);
+    expect(drawerOf(el)!.getAttribute('placement')).toBe('end');
+
+    const onToggle = vi.fn();
+    el.addEventListener('und-panel-toggle', onToggle);
+    toggle.click();
+    await el.updateComplete;
+    const dialog = drawerOf(el)!.shadowRoot!.querySelector('dialog')!;
+    await vi.waitFor(() => expect(dialog.open).toBe(true));
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(onToggle.mock.calls[0]![0].detail).toEqual({ open: true });
+    // Once the slide-in settles the panel sits at the end edge.
+    await vi.waitFor(
+      () =>
+        expect(Math.round(dialog.getBoundingClientRect().right)).toBe(
+          document.documentElement.clientWidth,
+        ),
+      { timeout: 3000 },
+    );
+    expect(dialog.getBoundingClientRect().width).toBeLessThanOrEqual(321);
+    await expectNoAxeViolations(wrapper);
+  });
+
+  it('does not nest the side nav landmark in another one', async () => {
+    const wrapper = await sideNavShell();
+    const el = get(wrapper);
+    expect(part(el, 'panel').hasAttribute('role')).toBe(false);
+  });
+
+  it('closes on Escape and when a link is chosen, returning focus to the hamburger', async () => {
+    const wrapper = await sideNavShell();
+    const el = get(wrapper);
+    const toggle = part(el, 'toggle') as HTMLButtonElement;
+    toggle.focus();
+    await userEvent.keyboard('{Enter}');
+    const dialog = drawerOf(el)!.shadowRoot!.querySelector('dialog')!;
+    await vi.waitFor(() => expect(dialog.open).toBe(true));
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(el.open).toBe(false));
+    await vi.waitFor(() => expect(el.shadowRoot!.activeElement).toBe(toggle));
+
+    toggle.click();
+    await vi.waitFor(() => expect(dialog.open).toBe(true));
+    const link = el
+      .querySelector('und-side-nav-item[href="#reports"]')!
+      .shadowRoot!.querySelector('a')!;
+    link.click();
+    await vi.waitFor(() => expect(el.open).toBe(false));
+  });
+
+  it('returns the nav inline on a wide layout', async () => {
+    const wrapper = await sideNavShell();
+    const el = get(wrapper);
+    wrapper.style.inlineSize = '1000px';
+    await vi.waitFor(() => expect(drawerOf(el)).toBeNull());
+    expect(el.querySelector('und-side-nav')!.hasAttribute('in-drawer')).toBe(false);
+    expect(part(el, 'panel').getBoundingClientRect().width).toBeGreaterThan(0);
   });
 });

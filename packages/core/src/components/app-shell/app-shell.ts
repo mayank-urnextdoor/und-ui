@@ -5,12 +5,42 @@ import { IdController } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
 
 export type PanelRole = 'navigation' | 'complementary';
+export type AppShellMobileNav = 'drawer' | 'inline';
+
+/** Container width below which the panel leaves the layout (the md breakpoint). */
+const NARROW_MAX = 768;
+
+/** `und-drawer` loads on first use: only a narrow layout with a panel needs it. */
+let drawerLoad: Promise<unknown> | undefined;
+
+/** A copy of the side nav title for the top bar and the drawer header. */
+function cloneTitle(heading: Element): HTMLElement {
+  const copy = heading.cloneNode(true) as HTMLElement;
+  copy.removeAttribute('id');
+  // Outside the nav's list the copy is plain text, not a list item.
+  copy.setAttribute('role', 'none');
+  for (const el of copy.querySelectorAll('[id]')) el.removeAttribute('id');
+  // The copy is a label only: an account menu is not duplicated.
+  for (const el of copy.querySelectorAll(':scope > [slot="menu"]')) el.remove();
+  return copy;
+}
 
 /**
  * The page frame: a banner (`header` slot), a side panel (`panel` slot), the
  * main content (default slot) and a footer (`footer` slot), with a skip link
- * as the first tab stop. On narrow containers the panel collapses behind a
- * toggle button and the layout becomes one column (it reflows at 320 px).
+ * as the first tab stop.
+ *
+ * Below 768 px (container width) the layout becomes one column. As in
+ * Astryx, a top bar shows the header content (or the side nav's `title`
+ * heading) and a hamburger button at the end, which opens the panel in a
+ * modal drawer from the end edge (320 px, at most 85% of the viewport).
+ * Choosing a link closes the drawer. `mobile-nav="inline"` keeps the
+ * earlier behaviour: a text toggle that shows the panel inline above the
+ * content.
+ *
+ * When the panel content is itself a navigation landmark (an
+ * `und-side-nav` or a `<nav>`), the panel wrapper adds no landmark of its
+ * own, so landmarks do not nest.
  *
  * The shell renders the landmarks itself (`banner`, `navigation` or
  * `complementary`, `main`, `contentinfo`), so slot plain content and do not
@@ -31,6 +61,8 @@ export type PanelRole = 'navigation' | 'complementary';
  * @csspart skip-link - The skip link.
  * @csspart header - The banner.
  * @csspart toggle - The button that opens and closes the panel on narrow layouts.
+ * @csspart bar-title - The side nav title shown in the narrow top bar.
+ * @csspart drawer - The `und-drawer` that holds the panel on narrow layouts.
  * @csspart panel - The side panel.
  * @csspart main - The main landmark.
  * @csspart footer - The footer.
@@ -51,6 +83,8 @@ export class UndAppShell extends UndElement {
     panelLabel: { attribute: 'panel-label' },
     skipLabel: { attribute: 'skip-label' },
     toggleLabel: { attribute: 'toggle-label' },
+    mobileNav: { reflect: true, attribute: 'mobile-nav' },
+    _narrow: { state: true, attribute: false },
     _hasHeader: { state: true, attribute: false },
     _hasPanel: { state: true, attribute: false },
     _hasFooter: { state: true, attribute: false },
@@ -145,6 +179,111 @@ export class UndAppShell extends UndElement {
       .toggle:focus-visible {
         outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
         outline-offset: var(--und-focus-ring-offset, 2px);
+      }
+
+      /* Narrow drawer mode (Astryx's mobile bar): a 48px bar with the title
+         at the start and a 32px hamburger at the end. */
+      :host .shell.drawer-mode .header {
+        display: flex;
+        min-block-size: var(--und-space-12, 3rem);
+        padding-block: 0;
+        padding-inline: var(--und-space-6, 1.5rem);
+        border-block-end: 0;
+      }
+
+      .shell.drawer-mode {
+        block-size: 100%;
+      }
+
+      /* The title copies sit in a 48px row, at the drawer title's size. */
+      .bar-title > *,
+      .drawer-title > * {
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+      }
+
+      .shell.drawer-mode .header-content {
+        display: flex;
+        align-items: center;
+      }
+
+      .bar-title {
+        display: flex;
+        min-inline-size: 0;
+        align-items: center;
+      }
+
+      .hamburger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        inline-size: var(--und-size-element-md, 2rem);
+        min-block-size: var(--und-size-element-md, 2rem);
+        padding: 0;
+        margin-inline-start: auto;
+      }
+
+      .hamburger:hover {
+        background: var(--und-bg-hover, rgb(0 0 0 / 6%));
+      }
+
+      .hamburger:active {
+        background: var(--und-bg-pressed, rgb(0 0 0 / 10%));
+      }
+
+      .hamburger svg {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+      }
+
+      @media (pointer: coarse) {
+        .hamburger {
+          inline-size: var(--und-target-min-coarse, 44px);
+          min-block-size: var(--und-target-min-coarse, 44px);
+        }
+      }
+
+      .drawer {
+        --und-drawer-size: var(--und-app-shell-drawer-size, 20rem);
+      }
+
+      /* The drawer panel, as und-mobile-nav's: a 48px header row with a
+         divider, an 8px inset, never wider than 85% of the viewport. */
+      .drawer::part(dialog) {
+        max-inline-size: 85vw;
+      }
+
+      .drawer::part(header) {
+        align-items: center;
+        min-block-size: var(--und-space-12, 3rem);
+        padding-block: 0;
+        padding-inline: var(--und-space-2, 0.5rem);
+        border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+      }
+
+      .drawer::part(title) {
+        margin-inline-start: var(--und-space-1, 0.25rem);
+      }
+
+      .drawer::part(close-button) {
+        margin-inline-end: 0;
+      }
+
+      .drawer::part(body) {
+        padding: 0.1875rem 0 0;
+      }
+
+      :host .shell .panel.in-drawer {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
+      :host([variant='elevated']) .shell.drawer-mode .main {
+        margin-inline: var(--und-space-4, 1rem);
       }
 
       .panel {
@@ -286,6 +425,17 @@ export class UndAppShell extends UndElement {
    */
   declare toggleLabel: string;
 
+  /**
+   * Narrow-layout presentation of the panel: `drawer` (default, as Astryx)
+   * opens it in a modal drawer from a hamburger in the top bar; `inline`
+   * keeps the earlier text toggle that shows it above the content.
+   * @attr mobile-nav
+   */
+  declare mobileNav: AppShellMobileNav;
+
+  /** @internal The container is narrower than the md breakpoint. */
+  declare _narrow: boolean;
+
   declare _hasHeader: boolean;
   declare _hasPanel: boolean;
   declare _hasFooter: boolean;
@@ -302,6 +452,8 @@ export class UndAppShell extends UndElement {
     this.panelLabel = 'Side panel';
     this.skipLabel = 'Skip to main content';
     this.toggleLabel = 'Menu';
+    this.mobileNav = 'drawer';
+    this._narrow = false;
     this._hasHeader = false;
     this._hasPanel = false;
     this._hasFooter = false;
@@ -315,7 +467,82 @@ export class UndAppShell extends UndElement {
     this._hasPanel = this.#has('panel');
     this._hasFooter = this.#has('footer');
     this._hasBanner = this.#has('banner');
+    this.#resize ??= new ResizeObserver(([entry]) => {
+      const width = entry?.contentBoxSize?.[0]?.inlineSize ?? this.clientWidth;
+      this._narrow = width > 0 && width < NARROW_MAX;
+    });
+    this.#resize.observe(this);
   }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#resize?.disconnect();
+  }
+
+  #resize: ResizeObserver | undefined;
+
+  /** Copies of the side nav title for the bar and the drawer header. */
+  #barTitle: HTMLElement | undefined;
+  #drawerTitle: HTMLElement | undefined;
+  #titleText = '';
+
+  get #drawerMode(): boolean {
+    return this._narrow && this._hasPanel && this.mobileNav !== 'inline';
+  }
+
+  #panelTitle(): Element | null {
+    return this.querySelector(
+      ':scope > [slot="panel"] und-side-nav-heading[variant="title"], :scope > und-side-nav-heading[slot="panel"][variant="title"]',
+    );
+  }
+
+  /** The panel content brings its own navigation landmark. */
+  #panelIsNav(): boolean {
+    return (
+      !isServer &&
+      this.querySelector(
+        ':scope > :is(und-side-nav, nav, [role="navigation"])[slot="panel"], :scope > [slot="panel"] :is(und-side-nav, nav)',
+      ) !== null
+    );
+  }
+
+  #syncDrawerParts(): void {
+    const drawer = this.#drawerMode;
+    for (const nav of this.querySelectorAll(':scope > und-side-nav[slot="panel"]')) {
+      nav.toggleAttribute('in-drawer', drawer);
+    }
+    const title = drawer ? this.#panelTitle() : null;
+    const text = title?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    if (!title) {
+      this.#barTitle = this.#drawerTitle = undefined;
+      this.#titleText = '';
+    } else if (!this.#barTitle || text !== this.#titleText) {
+      this.#barTitle = cloneTitle(title);
+      this.#drawerTitle = cloneTitle(title);
+      this.#titleText = text;
+    }
+  }
+
+  protected override willUpdate(): void {
+    if (isServer) return;
+    this.#syncDrawerParts();
+    if (this.#drawerMode) drawerLoad ??= import('../../drawer.js');
+  }
+
+  /** A link chosen in the drawer navigates, so the drawer closes. */
+  #onDrawerClick = (event: MouseEvent): void => {
+    const link = event.composedPath().find((n) => n instanceof HTMLAnchorElement) as
+      HTMLAnchorElement | undefined;
+    if (!link || !link.hasAttribute('href')) return;
+    if (link.target && link.target !== '_self') return;
+    this.#setOpen(false);
+  };
+
+  /** The drawer closed by itself (Escape, close button, backdrop): mirror it. */
+  #onDrawerChange = (event: Event): void => {
+    const drawer = event.currentTarget as HTMLElement & { open: boolean };
+    queueMicrotask(() => this.#setOpen(drawer.open));
+  };
 
   #has(slot: string): boolean {
     return this.querySelector(`:scope > [slot="${slot}"]`) !== null;
@@ -349,7 +576,8 @@ export class UndAppShell extends UndElement {
   }
 
   #onKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open) return;
+    // In drawer mode the drawer handles Escape itself.
+    if (event.key !== 'Escape' || !this.open || this.#drawerMode) return;
     const toggle = this.renderRoot.querySelector<HTMLElement>('.toggle');
     // On a wide layout the toggle is hidden and the panel is permanent: nothing to close.
     if (!toggle || getComputedStyle(toggle).display === 'none') return;
@@ -357,9 +585,54 @@ export class UndAppShell extends UndElement {
     toggle.focus();
   };
 
+  #renderHamburger(panelId: string): TemplateResult {
+    return html`<button
+      part="toggle"
+      class="toggle hamburger"
+      type="button"
+      aria-label=${this.toggleLabel}
+      aria-expanded=${this.open ? 'true' : 'false'}
+      aria-controls=${panelId}
+      aria-haspopup="dialog"
+      @click=${this.#toggle}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>`;
+  }
+
+  #renderPanel(panelId: string, inDrawer: boolean): TemplateResult {
+    // Content that is a navigation landmark itself gets no wrapping landmark.
+    const role =
+      this.panelRole === 'complementary'
+        ? 'complementary'
+        : this.#panelIsNav()
+          ? undefined
+          : 'navigation';
+    return html`<div
+      part="panel"
+      class="panel ${this.open ? 'is-open' : ''} ${inDrawer ? 'in-drawer' : ''}"
+      id=${panelId}
+      role=${role ?? nothing}
+      aria-label=${role ? this.panelLabel : nothing}
+    >
+      <slot name="panel" @slotchange=${this.#onSlot}></slot>
+    </div>`;
+  }
+
   protected override render(): TemplateResult {
     const panelId = this.#ids.part('panel');
     const hasPanel = this._hasPanel;
+    if (this.#drawerMode) return this.#renderDrawerMode(panelId);
     return html`<div class="shell ${hasPanel ? 'with-panel' : ''}" @keydown=${this.#onKeydown}>
       <a part="skip-link" class="skip" href="#" @click=${this.#skip}>${this.skipLabel}</a>
       <div part="banner" class="banner ${this._hasBanner ? 'has-banner' : ''}">
@@ -385,15 +658,47 @@ export class UndAppShell extends UndElement {
         }
         <div class="header-content"><slot name="header" @slotchange=${this.#onSlot}></slot></div>
       </header>
-      <div
-        part="panel"
-        class="panel ${this.open ? 'is-open' : ''}"
-        id=${panelId}
-        role=${this.panelRole === 'complementary' ? 'complementary' : 'navigation'}
-        aria-label=${this.panelLabel}
-      >
-        <slot name="panel" @slotchange=${this.#onSlot}></slot>
+      ${this.#renderPanel(panelId, false)}
+      <main part="main" class="main" id="main" tabindex="-1"><slot></slot></main>
+      <footer part="footer" class="footer ${this._hasFooter ? 'has-footer' : ''}">
+        <slot name="footer" @slotchange=${this.#onSlot}></slot>
+      </footer>
+    </div>`;
+  }
+
+  /** Narrow layout: a top bar with the title and a hamburger; the panel in a drawer. */
+  #renderDrawerMode(panelId: string): TemplateResult {
+    const label = this.#titleText || this.panelLabel;
+    const barTitle =
+      !this._hasHeader && this.#barTitle
+        ? html`<div part="bar-title" class="bar-title">${this.#barTitle}</div>`
+        : nothing;
+    return html`<div class="shell drawer-mode with-panel">
+      <a part="skip-link" class="skip" href="#" @click=${this.#skip}>${this.skipLabel}</a>
+      <div part="banner" class="banner ${this._hasBanner ? 'has-banner' : ''}">
+        <slot name="banner" @slotchange=${this.#onSlot}></slot>
       </div>
+      <header part="header" class="header has-panel ${this._hasHeader ? 'has-header' : ''}">
+        <div class="header-content">
+          <slot name="header" @slotchange=${this.#onSlot}></slot>${barTitle}
+        </div>
+        ${this.#renderHamburger(panelId)}
+      </header>
+      <und-drawer
+        part="drawer"
+        class="drawer"
+        placement="end"
+        size="sm"
+        label=${label}
+        .open=${this.open}
+        @und-open-change=${this.#onDrawerChange}
+        @click=${this.#onDrawerClick}
+        >${
+          this.#drawerTitle
+            ? html`<span slot="label" class="drawer-title">${this.#drawerTitle}</span>`
+            : nothing
+        }${this.#renderPanel(panelId, true)}</und-drawer
+      >
       <main part="main" class="main" id="main" tabindex="-1"><slot></slot></main>
       <footer part="footer" class="footer ${this._hasFooter ? 'has-footer' : ''}">
         <slot name="footer" @slotchange=${this.#onSlot}></slot>
