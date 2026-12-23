@@ -387,3 +387,16 @@ describe('und-chat-composer', () => {
     await expectNoAxeViolations(el);
   });
 });
+
+describe('und-chat-composer direction', () => {
+  it('inherits the page direction while empty and follows the text once typed', async () => {
+    const el = await mount(html`<und-chat-composer dir="rtl"></und-chat-composer>`);
+    expect(ta(el).hasAttribute('dir')).toBe(false);
+    expect(getComputedStyle(ta(el)).direction).toBe('rtl');
+    await type(el, 'hello');
+    expect(ta(el).getAttribute('dir')).toBe('auto');
+    el.value = '';
+    await el.updateComplete;
+    expect(ta(el).hasAttribute('dir')).toBe(false);
+  });
+});

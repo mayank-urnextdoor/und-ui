@@ -137,7 +137,8 @@ export const treeItemStyles = css`
       line-height: inherit;
     }
 
-    ::slotted([slot='icon']) {
+    ::slotted([slot='icon']),
+    ::slotted([slot='end']) {
       flex: none;
       color: var(--und-fg-muted, #4a5059);
     }

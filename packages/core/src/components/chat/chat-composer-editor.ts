@@ -225,7 +225,7 @@ export class ChatComposerEditor {
     editable.slot = 'input';
     editable.tabIndex = 0;
     editable.spellcheck = true;
-    editable.setAttribute('dir', 'auto');
+    // `dir` is set by the composer: `auto` once there is text, else inherited.
     editable.setAttribute('autocapitalize', 'sentences');
     editable.setAttribute('inputmode', 'text');
     this.editable = editable;
@@ -1221,6 +1221,13 @@ export const chatComposerEditorStyles = css`
 
     :where(und-chat-composer) > .und-chat-composer-editor[aria-disabled='true'] {
       cursor: not-allowed;
+    }
+
+    /* 16px text on touch screens, so iOS does not zoom on focus. */
+    @media (pointer: coarse) {
+      :where(und-chat-composer) > .und-chat-composer-editor {
+        font-size: max(1rem, 16px);
+      }
     }
 
     @media (pointer: coarse) {

@@ -410,8 +410,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 3.83 kB measured (wave 5 size pass), plus ~3%.
-    limit: '3.95 kB',
+    // 4.22 kB measured (wave 5 fix round D: nav pattern, bold label twin), plus ~3%.
+    limit: '4.35 kB',
   },
   {
     name: 'und-breadcrumb + und-breadcrumb-item (excl. runtime)',
@@ -584,8 +584,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 2.43 kB measured (wave 5 size pass), plus ~3%.
-    limit: '2.51 kB',
+    // 3.82 kB measured (wave 5 fix round D: mobile bar and drawer mode), plus ~3%.
+    limit: '3.95 kB',
   },
   {
     name: 'und-form-layout (excl. runtime)',
@@ -846,8 +846,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 1.97 kB measured (wave 5 size pass).
-    limit: '1.99 kB',
+    // 2.12 kB measured (wave 5 fix round D: own chevron size), plus ~3%.
+    limit: '2.19 kB',
   },
   {
     name: 'und-timer (excl. runtime)',
@@ -947,8 +947,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 4.42 kB measured (wave 5 size pass), plus ~3%.
-    limit: '4.56 kB',
+    // 4.63 kB measured (wave 5 fix round D: in-drawer, selected-icon, pressed), plus ~3%.
+    limit: '4.77 kB',
   },
   {
     name: 'und-tab-menu (excl. runtime)',
@@ -1210,8 +1210,8 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     // 766 B measured (wave 4), plus ~3%.
-    // 0.75 kB measured (wave 5 size pass), plus ~3%.
-    limit: '0.77 kB',
+    // 778 B measured (wave 5 fix round D: 20px glyph rule), plus ~3%.
+    limit: '800 B',
   },
   {
     name: 'und-nav-item (excl. runtime)',

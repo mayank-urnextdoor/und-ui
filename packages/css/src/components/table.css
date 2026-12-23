@@ -83,6 +83,7 @@
     border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dce1);
     text-align: start;
     vertical-align: middle;
+    overflow-wrap: break-word;
   }
 
   .und-table > thead > tr > th {
@@ -184,6 +185,17 @@
     > button
     > [data-und-sort-icon] {
     color: var(--und-fg-default, #1b1d21);
+  }
+
+  /* An unsorted column's arrows recede until the header is hovered or focused. */
+  .und-table > thead > tr > th[aria-sort='none'] > button > [data-und-sort-icon] {
+    opacity: 0.35;
+    transition: opacity var(--und-duration-fast, 120ms) ease;
+  }
+
+  .und-table > thead > tr > th:hover > button > [data-und-sort-icon],
+  .und-table > thead > tr > th[aria-sort] > button:focus-visible > [data-und-sort-icon] {
+    opacity: 1;
   }
 
   .und-table > thead > tr > th[aria-sort] > button:hover > [data-und-sort-icon] {

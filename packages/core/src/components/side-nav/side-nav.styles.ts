@@ -20,6 +20,16 @@ export const sideNavStyles = css`
       inline-size: var(--und-side-nav-rail-width, 3rem);
     }
 
+    /* Inside a drawer (und-app-shell on narrow layouts) the nav fills the
+       panel and the drawer header shows the title heading. */
+    :host([in-drawer]) {
+      inline-size: 100%;
+    }
+
+    :host([in-drawer]) ::slotted(und-side-nav-heading[variant='title']) {
+      display: none;
+    }
+
     :host([hidden]) {
       display: none;
     }
@@ -164,15 +174,27 @@ export const sideNavItemStyles = css`
       color: var(--und-fg-default, #1a1d21);
     }
 
+    /* Pressed is a step darker than hover (Astryx overlay-pressed). */
+    .link:active {
+      background: var(--und-side-nav-pressed-bg, var(--und-bg-pressed, rgb(0 0 0 / 10%)));
+    }
+
     :host([current]) .link {
       background: var(--und-side-nav-selected-bg, var(--und-bg-muted, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
-      font-weight: var(--und-side-nav-selected-font-weight, 500);
+      font-weight: var(--und-side-nav-selected-font-weight, 600);
     }
 
+    /* The ring sits outside the item, as on every other control. */
     .link:focus-visible {
       outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+      outline-offset: var(--und-focus-ring-offset, 3px);
+    }
+
+    :host([current]) .has-selected slot[name='icon'],
+    :host(:not([current])) slot[name='selected-icon'],
+    .icon:not(.has-selected) slot[name='selected-icon'] {
+      display: none;
     }
 
     :host([disabled]) .link {
@@ -521,9 +543,16 @@ export const sideNavHeadingStyles = css`
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
+    /* A 14px chevron with a 2px stroke in the 28px button (Astryx). */
     .menu-button svg {
-      inline-size: 1rem;
-      block-size: 1rem;
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      stroke-width: 2;
+    }
+
+    /* An unsized title icon draws at 20px, as Astryx's default Icon. */
+    :host([variant='title']) ::slotted(und-icon[slot='icon']:not([size])) {
+      --und-icon-size: var(--und-size-icon-md, 1.25rem);
     }
 
     @media (forced-colors: active) {

@@ -41,7 +41,7 @@ describe('SSR (@lit-labs/ssr): und-tabs', () => {
 
     const output = await collectResult(
       render(
-        html`<und-tabs label="Account" value="b">
+        html`<und-tabs label="Account" value="b" pattern="tabs">
           <und-tab value="a">A</und-tab>
           <und-tab value="b">B</und-tab>
           <und-tab-panel value="a">Panel A</und-tab-panel>

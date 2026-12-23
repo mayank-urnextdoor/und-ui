@@ -106,6 +106,14 @@ export class UndMetadataList extends UndElement {
         min-block-size: var(--und-space-6, 1.5rem);
       }
 
+      /* As Astryx: the label centres its line in the 24px box, so on the
+         shared baseline the value sits 2px lower and a row is 26px. */
+      :host([layout='inline']) .label {
+        display: flex;
+        gap: var(--und-space-2, 0.5rem);
+        align-items: center;
+      }
+
       .value {
         min-inline-size: 0;
         margin: 0;

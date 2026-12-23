@@ -185,11 +185,6 @@ export const topNavMenuStyles = css`
       display: none;
     }
 
-    /* A mega panel spans the navigation bar, not its own button. */
-    :host([variant='mega']) {
-      position: static;
-    }
-
     .control {
       ${control}
     }
@@ -241,26 +236,40 @@ export const topNavMenuStyles = css`
       gap: var(--und-space-4, 1rem);
     }
 
+    /* A mega panel (Astryx TopNavMegaMenu) opens under its button, at most
+       960px wide and kept inside the viewport (offset and cap set in JS). */
     :host([variant='mega']) .panel {
       inset-inline-start: var(--_mega-offset, 0);
       inline-size: max-content;
-      max-inline-size: var(--_mega-max, 100vw);
-      padding: var(--und-top-nav-mega-padding, var(--und-space-4, 1rem));
+      max-inline-size: var(--_mega-max, min(960px, calc(100vw - 1rem)));
+      padding: var(--und-top-nav-mega-padding, var(--und-space-3, 0.75rem));
     }
 
+    /* Items and the featured card share one wrapping row: the items take
+       twice the featured card's share (basis 300px vs 200px). */
     :host([variant='mega']) .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: var(--und-top-nav-mega-gap, 1.5rem);
     }
 
     :host([variant='mega']) .body {
       display: flex;
+      flex: 2 1 300px;
       flex-flow: row wrap;
-      gap: var(--und-top-nav-mega-gap, var(--und-space-4, 1rem));
+      gap: var(--und-space-4, 1rem);
+      min-inline-size: 0;
     }
 
-    :host([variant='mega']) ::slotted(*) {
+    /* und-top-nav-menu-item children form a two-column grid. */
+    :host([variant='mega']) .body.items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--und-space-2, 0.5rem);
+    }
+
+    /* Other children are columns of links. */
+    :host([variant='mega']) .body:not(.items) ::slotted(*) {
       flex: 1 1 auto;
       min-inline-size: var(--und-top-nav-mega-column-min, 12rem);
     }
@@ -270,14 +279,12 @@ export const topNavMenuStyles = css`
     }
 
     :host([variant='mega']) .featured.has-content {
-      display: block;
+      display: flex;
+      flex: 1 1 var(--und-top-nav-featured-width, 200px);
+      flex-direction: column;
       padding: 0;
-    }
-
-    @media (min-width: 48em) {
-      :host([variant='mega']) .layout.has-featured {
-        grid-template-columns: minmax(0, 1fr) var(--und-top-nav-featured-width, 18.5rem);
-      }
+      border-radius: var(--und-radius-container, 0.75rem);
+      overflow: hidden;
     }
 
     ::slotted(a) {
@@ -460,10 +467,11 @@ export const topNavFeaturedStyles = css`
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: var(--und-space-3, 0.75rem);
-      padding: var(--und-space-4, 1rem);
+      /* As Astryx: the image runs to the card's edges and the text sits in a
+         16px inset below it. */
+      overflow: hidden;
       border-radius: var(--und-radius-container, 0.75rem);
-      background: var(--und-bg-canvas, #f1f1f1);
+      background: var(--und-bg-muted, #f1f1f1);
     }
 
     :host([hidden]) {
@@ -471,16 +479,17 @@ export const topNavFeaturedStyles = css`
     }
 
     .image {
+      display: block;
       inline-size: 100%;
-      aspect-ratio: 16 / 9;
+      block-size: 140px;
       object-fit: cover;
-      border-radius: var(--und-radius-element, 0.625rem);
     }
 
     .body {
       display: flex;
       flex-direction: column;
-      gap: var(--und-space-1, 0.25rem);
+      gap: var(--und-space-2, 0.5rem);
+      padding: var(--und-space-4, 1rem);
     }
 
     .title {

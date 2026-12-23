@@ -335,3 +335,66 @@ describe('und-tabs parity features', () => {
     expect(menuTab.shadowRoot!.querySelector('.label')!.textContent).toBe('Billing');
   });
 });
+
+describe('und-tabs navigation pattern (Astryx default)', () => {
+  const strip = (): TemplateResult =>
+    html`<und-tabs value="home">
+      <und-tab value="home">Home</und-tab>
+      <und-tab value="projects">Projects</und-tab>
+      <und-tab value="settings">Settings</und-tab>
+    </und-tabs>`;
+
+  it('is a nav landmark of buttons marked aria-current, without axe violations', async () => {
+    const el = await fixture<UndTabs>(strip());
+    await settled(el);
+    const nav = el.shadowRoot!.querySelector('nav')!;
+    expect(nav.getAttribute('aria-label')).toBe('Tabs');
+    expect(nav.hasAttribute('aria-orientation')).toBe(false);
+    expect(el.shadowRoot!.querySelector('[role="tablist"]')).toBeNull();
+    const [home, projects] = tabsOf(el);
+    expect(home!.getAttribute('role')).toBe('button');
+    expect(home!.getAttribute('aria-current')).toBe('true');
+    expect(home!.hasAttribute('aria-selected')).toBe(false);
+    expect(projects!.hasAttribute('aria-current')).toBe(false);
+    await expectNoAxeViolations(el);
+  });
+
+  it('activates manually: arrows (both axes) move focus; Enter selects', async () => {
+    const el = await fixture<UndTabs>(strip());
+    await settled(el);
+    tabsOf(el)[0]!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await settled(el);
+    expect(focused()).toBe('Projects');
+    expect(el.value).toBe('home');
+    expect(tabsOf(el)[1]!.tabIndex).toBe(0);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(focused()).toBe('Settings');
+    await userEvent.keyboard('{Enter}');
+    await settled(el);
+    expect(el.value).toBe('settings');
+    expect(tabsOf(el)[2]!.getAttribute('aria-current')).toBe('true');
+  });
+
+  it('uses the tabs pattern with pattern="tabs" even without panels', async () => {
+    const el = await fixture<UndTabs>(
+      html`<und-tabs pattern="tabs" label="Views"
+        ><und-tab>A</und-tab><und-tab>B</und-tab></und-tabs
+      >`,
+    );
+    await settled(el);
+    await expectRoleAndName(el, 'tablist', 'Views');
+    expect(tabsOf(el)[0]!.getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('keeps tab widths when the selection moves (bold label reserved)', async () => {
+    const el = await fixture<UndTabs>(strip());
+    await settled(el);
+    const widths = (): number[] => tabsOf(el).map((t) => t.getBoundingClientRect().width);
+    const before = widths();
+    el.value = 'projects';
+    await settled(el);
+    const after = widths();
+    after.forEach((w, i) => expect(Math.abs(w - before[i]!)).toBeLessThan(0.5));
+  });
+});

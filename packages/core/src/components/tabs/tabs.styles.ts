@@ -35,6 +35,17 @@ export const tabsStyles = css`
       border-block-end-color: var(--und-border-subtle, #d4d6dd);
     }
 
+    .strip {
+      display: flex;
+      flex: 1 1 auto;
+      gap: var(--und-tabs-gap, 0.125rem);
+      min-inline-size: 0;
+    }
+
+    :host([orientation='vertical']) .strip {
+      flex-direction: column;
+    }
+
     :host([orientation='vertical']) .tablist {
       flex-direction: column;
       border-block-end: 0;
@@ -166,6 +177,28 @@ export const tabStyles = css`
       background: var(--_indicator);
       display: var(--_bar-display, block);
       pointer-events: none;
+      /* Astryx crossfades the selection line. */
+      transition: background-color var(--und-duration-fast, 125ms) var(--und-ease-standard, ease);
+    }
+
+    /* The label and a hidden semibold twin share one grid cell, so the tab is
+       as wide as its selected label and selection does not shift neighbours. */
+    .label {
+      display: inline-grid;
+      text-align: center;
+    }
+
+    .label > slot,
+    .sizer {
+      display: block;
+      grid-area: 1 / 1;
+      align-self: center;
+    }
+
+    .sizer {
+      visibility: hidden;
+      pointer-events: none;
+      font-weight: var(--und-tabs-selected-font-weight, 600);
     }
 
     .caret {
@@ -195,9 +228,9 @@ export const tabStyles = css`
       display: inline-flex;
     }
 
+    /* Hover adds only the pill; the label keeps its colour (as Astryx). */
     :host(:hover) {
       background-color: var(--und-tabs-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
-      color: var(--und-fg-default, #1b1d22);
     }
 
     :host(:active) {
@@ -211,9 +244,10 @@ export const tabStyles = css`
       font-weight: var(--und-tabs-selected-font-weight, 600);
     }
 
+    /* Ring drawn inside the tab, 2px clear of its edge (Astryx tabFocusRing). */
     :host(:focus-visible) {
       outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px) - 2px);
     }
 
     :host([disabled]) {
@@ -223,7 +257,8 @@ export const tabStyles = css`
     }
 
     @media (prefers-reduced-motion: reduce) {
-      :host {
+      :host,
+      .indicator {
         transition: none;
       }
     }

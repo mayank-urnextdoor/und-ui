@@ -539,3 +539,49 @@ describe('und-table feature styles', () => {
     expect(tableLightStyles.cssText).toContain('hoverable');
   });
 });
+
+describe('und-table column floors', () => {
+  it('keeps the Astryx minimum width in a narrow container and scrolls', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="inline-size:340px">
+        <und-table label="Team">
+          <table>
+            <colgroup>
+              <col data-width="1fr" />
+              <col data-width="2fr" />
+              <col data-width="1fr" />
+              <col data-width="80px" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Age</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Charlie Brown</td>
+                <td>charlie@example.com</td>
+                <td>PM</td>
+                <td>45</td>
+              </tr>
+            </tbody>
+          </table>
+        </und-table>
+      </div>`,
+    );
+    const el = wrapper.querySelector('und-table')!;
+    await (el as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+    // 120px floor for each 1fr share of 4 shares, plus the 80px column.
+    await vi.waitFor(() =>
+      expect(el.querySelector('table')!.getBoundingClientRect().width).toBe(560),
+    );
+    const scroll = el.shadowRoot!.querySelector<HTMLElement>('.scroll')!;
+    expect(scroll.scrollWidth).toBeGreaterThan(scroll.clientWidth);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+      document.documentElement.clientWidth,
+    );
+  });
+});

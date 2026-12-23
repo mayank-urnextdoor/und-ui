@@ -38,9 +38,12 @@ describe('und-collapsible', () => {
     expect(collapsibleLightStyles.cssText).toContain(':where(und-collapsible) > details');
     expect(collapsibleLightStyles.cssText).not.toContain('und-accordion)');
     // Same declarations apart from the scope: one source of truth.
-    expect(collapsibleLightStyles.cssText).toBe(
-      accordionLightStyles.cssText.replaceAll(':where(und-accordion)', ':where(und-collapsible)'),
-    );
+    // (Only the chevron's size is collapsible's own, appended after.)
+    expect(
+      collapsibleLightStyles.cssText.startsWith(
+        accordionLightStyles.cssText.replaceAll(':where(und-accordion)', ':where(und-collapsible)'),
+      ),
+    ).toBe(true);
   });
 
   it('styles the native summary through the adopted sheet', async () => {

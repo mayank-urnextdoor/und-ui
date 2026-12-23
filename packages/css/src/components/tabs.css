@@ -107,6 +107,7 @@
     block-size: var(--und-tabs-indicator-width, 2px);
     background: var(--_indicator);
     pointer-events: none;
+    transition: background-color var(--und-duration-fast, 125ms) var(--und-ease-standard, ease);
   }
 
   .und-tabs--fill .und-tabs__tab {
@@ -135,14 +136,15 @@
 
   .und-tabs__tab:hover {
     background-color: var(--und-tabs-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
-    color: var(--und-fg-default, #1b1d22);
   }
 
   .und-tabs__tab:active {
     background-color: var(--und-tabs-pressed-bg, var(--und-bg-pressed, rgb(0 0 0 / 10%)));
   }
 
-  .und-tabs__tab[aria-selected='true'] {
+  .und-tabs__tab[aria-selected='true'],
+  .und-tabs__tab[aria-current='true'],
+  .und-tabs__tab[aria-current='page'] {
     --_indicator: var(--und-tabs-indicator-color, var(--und-fg-default, #1b1d22));
 
     color: var(--und-fg-default, #1b1d22);
@@ -155,7 +157,7 @@
 
   .und-tabs__tab:focus-visible {
     outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-    outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+    outline-offset: calc(-1 * var(--und-focus-ring-width, 2px) - 2px);
   }
 
   .und-tabs__tab:disabled,
@@ -185,7 +187,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .und-tabs__tab {
+    .und-tabs__tab,
+    .und-tabs__tab::after {
       transition: none;
     }
   }

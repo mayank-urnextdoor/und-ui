@@ -39,8 +39,10 @@ const chevron = (d: string): TemplateResult =>
 function iconSlot(host: HTMLElement, onChange: () => void): TemplateResult {
   // On the server the children are unknown: keep the slot (it is empty-safe).
   const has = isServer || host.querySelector(':scope > [slot="icon"]') !== null;
-  return html`<span class="icon" part="icon" ?hidden=${!has}
+  const hasSelected = !isServer && host.querySelector(':scope > [slot="selected-icon"]') !== null;
+  return html`<span class="icon ${hasSelected ? 'has-selected' : ''}" part="icon" ?hidden=${!has}
     ><slot name="icon" @slotchange=${onChange}></slot
+    ><slot name="selected-icon" @slotchange=${onChange}></slot
   ></span>`;
 }
 
@@ -101,7 +103,16 @@ export class UndSideNav extends UndElement {
     collapsible: { type: Boolean, reflect: true },
     collapseLabel: { attribute: 'collapse-label' },
     expandLabel: { attribute: 'expand-label' },
+    inDrawer: { type: Boolean, reflect: true, attribute: 'in-drawer' },
   };
+
+  /**
+   * Set by `und-app-shell` while the nav is shown in its narrow-layout
+   * drawer: the nav fills the panel and its `title` heading moves to the
+   * drawer header.
+   * @attr in-drawer
+   */
+  declare inDrawer: boolean;
 
   /**
    * Accessible name of the navigation landmark (localise it).
@@ -140,6 +151,7 @@ export class UndSideNav extends UndElement {
     this.collapsible = false;
     this.collapseLabel = 'Collapse sidebar';
     this.expandLabel = 'Expand sidebar';
+    this.inDrawer = false;
   }
 
   /** Collapses or expands the nav from the user interface (emits the event). */
@@ -204,6 +216,7 @@ export class UndSideNav extends UndElement {
  *
  * @slot - The item label. It stays the accessible name in the collapsed rail.
  * @slot icon - An icon before the label (shown alone in the rail).
+ * @slot selected-icon - Replaces `icon` while the item is `current` (a filled variant, as Astryx).
  * @slot end - A badge or counter after the label.
  *
  * @csspart link - The `<a>` or `<button>`.
@@ -214,12 +227,18 @@ export class UndSideNav extends UndElement {
  * @cssprop [--und-side-nav-font-weight] - Font weight of labels.
  * @cssprop [--und-side-nav-item-radius] - Corner radius of an item.
  * @cssprop [--und-side-nav-hover-bg] - Item background on hover.
+ * @cssprop [--und-side-nav-pressed-bg] - Item background while pressed.
  * @cssprop [--und-side-nav-selected-bg] - Background of the current item.
  * @cssprop [--und-side-nav-selected-font-weight] - Font weight of the current item.
  */
 export class UndSideNavItem extends UndElement {
   static override tagName = 'und-side-nav-item';
   static override styles = sideNavItemStyles;
+  /** `focus()` on the host reaches the link, so focus can be restored to an item. */
+  static override shadowRootOptions: ShadowRootInit = {
+    ...UndElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
 
   static override properties = {
     href: { reflect: true },
