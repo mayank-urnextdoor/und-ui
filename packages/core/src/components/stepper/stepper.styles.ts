@@ -15,8 +15,10 @@ export const stepperStyles = css`
       padding: 0;
     }
 
+    /* A wrapping column sizes each step before stretching it, which leaves
+       phantom space under steps holding wide content. */
     :host([orientation='vertical']) {
-      flex-direction: column;
+      flex-flow: column nowrap;
     }
 
     :host([indicator-position='on-track']) {
