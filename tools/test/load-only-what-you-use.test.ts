@@ -285,10 +285,14 @@ describe('autoloader', () => {
     for (const file of files) {
       const text = readFileSync(join(cdn, file), 'utf8');
       // Minified esbuild output: `from"./x.js"`, `import"./x.js"`, `import("./x.js")`.
-      const specifiers = [...text.matchAll(/\b(?:from|import\(?)"([^"\n]{0,200})"/g)].map(
+      // The keyword must not be part of a longer name or string such as
+      // `attribute:"collapse-from"`, so no identifier char, `-` or `.` right before it.
+      const specifiers = [...text.matchAll(/(?<![\w$.-])(?:from|import\(?)"([^"\n]{0,200})"/g)].map(
         (m) => m[1] ?? '',
       );
       for (const specifier of specifiers) expect(specifier, file).toMatch(/^\.\.?\//);
+      // A dynamic import must take a string literal, so the check above sees it.
+      expect(text.match(/(?<![\w$.-])import\((?!")/g) ?? [], file).toEqual([]);
     }
   }, 60_000);
 });

@@ -431,11 +431,15 @@ export class UndDialog extends UndElement {
       (selector ? this.querySelector<HTMLElement>(selector) : null) ??
       this.querySelector<HTMLElement>('[autofocus]');
     target ??= this.defaultFocusTarget(dialog);
+    target ??= this.renderRoot.querySelector<HTMLElement>('#title');
+    if (!target) return;
     // A pointer or programmatic open must not draw a focus ring on the
     // element that takes focus; a keyboard open keeps the native ring.
-    (target ?? this.renderRoot.querySelector<HTMLElement>('#title'))?.focus({
-      focusVisible: lastInputWasKeyboard,
-    } as FocusOptions);
+    // showModal() may already have focused the target (WebKit focuses the
+    // tabindex="-1" title and marks it :focus-visible); focus() on the
+    // active element is a no-op, so release it first to apply the option.
+    if (!lastInputWasKeyboard && deepActiveElement() === target) target.blur();
+    target.focus({ focusVisible: lastInputWasKeyboard } as FocusOptions);
   }
 
   #onCommand = (event: Event): void => {
