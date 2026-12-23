@@ -311,6 +311,11 @@ export const buttonStyles = css`
       pointer-events: none;
     }
 
+    /* A trigger whose menu or popover is open keeps the pressed fill (Astryx darkens it). */
+    .button[aria-expanded='true']::after {
+      opacity: 1;
+    }
+
     /* Icon-only (Astryx isIconOnly): square, no inline padding. */
     :host([icon-only]) .button {
       inline-size: var(--_height);
