@@ -65,6 +65,12 @@ export const bottomSheetStyles = css`
       touch-action: none;
     }
 
+    /* A hidden label leaves the content under the 24px grab zone, the sheet's
+       block-start inset (Astryx: never less than the grab bar). */
+    :host([label-hidden]) .body {
+      padding-block-start: 0;
+    }
+
     .handle {
       inline-size: 2.25rem;
       block-size: var(--und-space-1, 0.25rem);
@@ -72,9 +78,20 @@ export const bottomSheetStyles = css`
       background: var(--und-border-strong, #8b90a0);
     }
 
+    /* With several snap points the grab zone stays 24px tall as in Astryx; a
+       taller hit area (the coarse target size) extends over the content edge. */
     .grab[role='slider'] {
-      min-block-size: var(--und-target-min-coarse, 44px);
+      position: relative;
+      z-index: 1;
       cursor: ns-resize;
+    }
+
+    .grab[role='slider']::before {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 0;
+      block-size: var(--und-target-min-coarse, 44px);
+      content: '';
     }
 
     .grab[role='slider']:focus-visible {

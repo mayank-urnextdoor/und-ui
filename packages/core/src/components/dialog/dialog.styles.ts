@@ -218,6 +218,34 @@ export const dialogStyles = css`
       margin-block-end: 2px;
     }
 
+    /* label-hidden: the title names the dialog for assistive tech only. */
+    :host([label-hidden]) .title {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    :host([label-hidden]) .header:not(:has(.close)) {
+      padding-block: 0;
+    }
+
+    :host([label-hidden]) .close {
+      margin-inline-start: auto;
+    }
+
+    :host([label-hidden]) .body {
+      padding-block-start: var(--und-space-4, 1rem);
+    }
+
+    /* As a sheet the 24px grab zone is the block-start inset. */
+    :host([label-hidden]) .sheet .body {
+      padding-block-start: 0;
+    }
+
     /* Programmatic fallback target (tabindex -1), not an interactive control. */
     .title:focus {
       outline: none;

@@ -108,6 +108,7 @@ export class UndDialog extends UndElement {
     initialFocus: { attribute: 'initial-focus' },
     closeLabel: { attribute: 'close-label' },
     noCloseButton: { type: Boolean, attribute: 'no-close-button' },
+    labelHidden: { type: Boolean, reflect: true, attribute: 'label-hidden' },
     purpose: { reflect: true },
     inline: { type: Boolean, reflect: true },
     headerDivider: { type: Boolean, reflect: true, attribute: 'header-divider' },
@@ -237,6 +238,14 @@ export class UndDialog extends UndElement {
   declare noCloseButton: boolean;
 
   /**
+   * Keeps the title as the accessible name but hides it from view, for
+   * content that brings its own heading (as Astryx BottomSheet's `label`).
+   * Without a close button the header then takes no space.
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
+  /**
    * The custom property the `width` attribute writes.
    * @internal
    */
@@ -278,6 +287,7 @@ export class UndDialog extends UndElement {
     this.size = 'md';
     this.closeLabel = 'Close';
     this.noCloseButton = false;
+    this.labelHidden = false;
     this.purpose = 'info';
     this.inline = false;
     this.headerDivider = false;

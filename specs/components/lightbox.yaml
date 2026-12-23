@@ -100,6 +100,11 @@ props:
     default: false
     attribute: no-close-button
     description: Hides the close button.
+  labelHidden:
+    type: boolean
+    default: false
+    attribute: label-hidden
+    description: Keeps the title as the accessible name but hides it, for content that brings its own heading.
   index:
     type: number
     default: 0

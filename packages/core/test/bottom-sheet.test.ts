@@ -96,6 +96,30 @@ describe('und-bottom-sheet', () => {
     await expectNoAxeViolations(el);
   });
 
+  it('label-hidden keeps the accessible name and starts the content under the grab zone', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div>
+        <und-bottom-sheet label="Filters" label-hidden no-close-button height="hug">
+          <h3 id="heading" style="margin: 0">Filters</h3>
+        </und-bottom-sheet>
+      </div>`,
+    );
+    const el = wrapper.querySelector<UndBottomSheet>('und-bottom-sheet')!;
+    await openSheet(el);
+    expect(await ariaSnapshot(wrapper)).toMatch(/- dialog "Filters"/);
+    const title = el.shadowRoot!.querySelector<HTMLElement>('.title')!;
+    expect(title.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    expect(
+      el.shadowRoot!.querySelector<HTMLElement>('.header')!.getBoundingClientRect().height,
+    ).toBe(0);
+    const top = native(el).getBoundingClientRect().top;
+    const heading = wrapper.querySelector<HTMLElement>('#heading')!.getBoundingClientRect().top;
+    // 1px top hairline + the 24px grab zone (Astryx: content 25px under the sheet edge).
+    expect(Math.round(heading - top)).toBe(25);
+    expectNoBrokenIdRefs(el);
+    await expectNoAxeViolations(el);
+  });
+
   it('closes with Escape and returns focus to the opener', async () => {
     const wrapper = await make();
     const el = wrapper.querySelector<UndBottomSheet>('und-bottom-sheet')!;
@@ -117,6 +141,9 @@ describe('und-bottom-sheet', () => {
     expect(handle.getAttribute('role')).toBe('slider');
     expect(handle.getAttribute('aria-valuenow')).toBe('0');
     expect(handle.getAttribute('aria-valuetext')).toBe('40%');
+    // A 24px grab zone (Astryx) with a 44px hit area over the content edge.
+    expect(Math.round(handle.getBoundingClientRect().height)).toBe(24);
+    expect(getComputedStyle(handle, '::before').blockSize).toBe('44px');
     const changes: number[] = [];
     el.addEventListener('und-snap-change', (event) =>
       changes.push((event as CustomEvent<{ index: number }>).detail.index),
