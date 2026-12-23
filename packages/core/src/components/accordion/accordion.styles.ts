@@ -142,6 +142,10 @@ export const accordionLightStyles = css`
       padding-block-end: var(--und-accordion-panel-padding, var(--und-space-1, 0.25rem));
     }
 
+    :where(und-accordion[density='spacious']:not([variant='card'])) > details[open] {
+      padding-block-end: var(--und-accordion-panel-padding, var(--und-space-3, 0.75rem));
+    }
+
     /* Cards: every item is its own card, 8px apart. */
     :where(und-accordion[variant='card']) > details {
       padding: calc(var(--und-space-3, 0.75rem) - var(--und-border-width, 1px));
