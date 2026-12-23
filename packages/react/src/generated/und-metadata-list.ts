@@ -20,7 +20,7 @@ export interface UndMetadataListProps
   showMoreLabel?: UndMetadataListElement['showMoreLabel'];
   /** Text of the button that hides the extra rows again (localise it). */
   showLessLabel?: UndMetadataListElement['showLessLabel'];
-  /** A title above the list (Astryx `title`); it also names the list. */
+  /** A title above the list; it also names the list. */
   heading?: UndMetadataListElement['heading'];
   ref?: Ref<UndMetadataListElement>;
 }

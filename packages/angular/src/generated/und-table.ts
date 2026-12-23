@@ -77,7 +77,7 @@ export class UndTable {
     return this.#el.bare;
   }
 
-  /** Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container. */
+  /** Draws a rounded card (border, radius, surface) around the table. Off by default: the table sits on its container. */
   @Input({ transform: booleanAttribute })
   set framed(value: boolean) {
     this.#el.framed = value;

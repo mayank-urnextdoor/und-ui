@@ -11,7 +11,7 @@ export const UndTabs = defineComponent({
   name: 'UndTabs',
   props: {
     ...nativeListenerProps,
-    /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+    /** `nav`: a navigation landmark of buttons marked with `aria-current` (the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
     pattern: { type: String as PropType<UndTabsElement['pattern']>, default: undefined },
     /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
     layout: { type: String as PropType<UndTabsElement['layout']>, default: undefined },

@@ -12,7 +12,7 @@ export interface UndAccordionProps
   type?: UndAccordionElement['type'];
   /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
   variant?: UndAccordionElement['variant'];
-  /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px), as Astryx CollapsibleGroup density. */
+  /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px). */
   density?: UndAccordionElement['density'];
   ref?: Ref<UndAccordionElement>;
 }

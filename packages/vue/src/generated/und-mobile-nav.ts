@@ -19,7 +19,7 @@ export const UndMobileNav = defineComponent({
     toggleLabel: { type: String as PropType<UndMobileNavElement['toggleLabel']>, default: undefined },
     /** Accessible name of the panel's close button. */
     closeLabel: { type: String as PropType<UndMobileNavElement['closeLabel']>, default: undefined },
-    /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar, as Astryx). */
+    /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar). */
     placement: { type: String as PropType<UndMobileNavElement['placement']>, default: undefined },
   },
   emits: {

@@ -23,7 +23,7 @@ export class UndBadge {
     return this.#el.tone;
   }
 
-  /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint (the Astryx look). */
+  /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint. */
   @Input()
   set variant(value: UndBadgeElement['variant']) {
     this.#el.variant = value;

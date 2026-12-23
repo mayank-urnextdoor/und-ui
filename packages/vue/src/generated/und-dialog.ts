@@ -43,6 +43,8 @@ export const UndDialog = defineComponent({
     closeLabel: { type: String as PropType<UndDialogElement['closeLabel']>, default: undefined },
     /** Hides the close button. Make sure another way to close remains. */
     noCloseButton: { type: Boolean as PropType<UndDialogElement['noCloseButton']>, default: undefined },
+    /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+    labelHidden: { type: Boolean as PropType<UndDialogElement['labelHidden']>, default: undefined },
     /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
     returnValue: { type: String as PropType<UndDialogElement['returnValue']>, default: undefined },
   },

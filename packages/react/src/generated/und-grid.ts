@@ -10,7 +10,7 @@ export interface UndGridProps
   extends Omit<HTMLAttributes<UndGridElement>, 'columns' | 'min' | 'gap' | 'rowGap' | 'columnGap' | 'alignItems' | 'justifyItems' | 'dense' | 'maxColumns' | 'repeat' | 'rowHeight'> {
   /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
   columns?: UndGridElement['columns'];
-  /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`). */
+  /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240`. */
   min?: UndGridElement['min'];
   /** Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
   gap?: UndGridElement['gap'];
@@ -20,7 +20,7 @@ export interface UndGridProps
   columnGap?: UndGridElement['columnGap'];
   /** Cross-axis alignment of the items. */
   alignItems?: UndGridElement['alignItems'];
-  /** Inline-axis alignment of the items in their cells (the Astryx `justify`). */
+  /** Inline-axis alignment of the items in their cells. */
   justifyItems?: UndGridElement['justifyItems'];
   /** Back-fills holes left by wide items (visual order may differ from DOM order). */
   dense?: UndGridElement['dense'];

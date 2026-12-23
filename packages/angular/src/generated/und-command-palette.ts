@@ -266,6 +266,15 @@ export class UndCommandPalette {
     return this.#el.noCloseButton;
   }
 
+  /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndCommandPaletteElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   @Input()
   set returnValue(value: UndCommandPaletteElement['returnValue']) {

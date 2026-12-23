@@ -8,7 +8,7 @@ import type { UndBottomSheet as UndBottomSheetElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndBottomSheetProps
-  extends Omit<HTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap' | 'height' | 'handleLabel' | 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSnapChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap' | 'height' | 'handleLabel' | 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'labelHidden' | 'returnValue' | 'onUndSnapChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
   snapPoints?: UndBottomSheetElement['snapPoints'];
   /** Index into `snap-points` of the current height. */
@@ -51,6 +51,8 @@ export interface UndBottomSheetProps
   closeLabel?: UndBottomSheetElement['closeLabel'];
   /** Hides the close button. Make sure another way to close remains. */
   noCloseButton?: UndBottomSheetElement['noCloseButton'];
+  /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+  labelHidden?: UndBottomSheetElement['labelHidden'];
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   returnValue?: UndBottomSheetElement['returnValue'];
   /** The sheet settled on another snap point. */

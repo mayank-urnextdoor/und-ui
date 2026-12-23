@@ -41,7 +41,7 @@ export class UndCenter {
     return this.#el.text;
   }
 
-  /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+  /** Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
   @Input()
   set axis(value: UndCenterElement['axis']) {
     this.#el.axis = value;

@@ -13,7 +13,7 @@ export const UndChatMessage = defineComponent({
     ...nativeListenerProps,
     /** Who the message is from. System messages are centred and muted. */
     variant: { type: String as PropType<UndChatMessageElement['variant']>, default: undefined },
-    /** Alias of `variant` (the Astryx name): who the message is from. */
+    /** Alias of `variant`: who the message is from. */
     sender: { type: String as PropType<UndChatMessageElement['sender']>, default: undefined },
     /** Name shown above a composed message. */
     name: { type: String as PropType<UndChatMessageElement['name']>, default: undefined },

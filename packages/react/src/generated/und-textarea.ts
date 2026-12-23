@@ -9,7 +9,7 @@ import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTextareaProps
   extends Omit<HTMLAttributes<UndTextareaElement>, 'size' | 'showCount' | 'value' | 'defaultValue' | 'rows' | 'autoResize' | 'resize' | 'readOnly' | 'placeholder' | 'autocomplete' | 'minLength' | 'maxLength' | 'loading' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
-  /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
+  /** Size: `lg` adds block padding (`sm` and `md` look alike). */
   size?: UndTextareaElement['size'];
   /** Shows a character counter in the bottom corner. With `maxlength` it reads "12/200" and turns red at the limit. */
   showCount?: UndTextareaElement['showCount'];

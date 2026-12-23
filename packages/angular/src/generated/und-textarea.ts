@@ -17,7 +17,7 @@ import type { UndTextarea as UndTextareaElement } from '@und-ui/core';
 export class UndTextarea {
   readonly #el: UndTextareaElement = inject<ElementRef<UndTextareaElement>>(ElementRef).nativeElement;
 
-  /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
+  /** Size: `lg` adds block padding (`sm` and `md` look alike). */
   @Input()
   set size(value: UndTextareaElement['size']) {
     this.#el.size = value;

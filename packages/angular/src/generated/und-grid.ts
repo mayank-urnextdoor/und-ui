@@ -23,7 +23,7 @@ export class UndGrid {
     return this.#el.columns;
   }
 
-  /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`). */
+  /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240`. */
   @Input()
   set min(value: UndGridElement['min']) {
     this.#el.min = value;
@@ -68,7 +68,7 @@ export class UndGrid {
     return this.#el.alignItems;
   }
 
-  /** Inline-axis alignment of the items in their cells (the Astryx `justify`). */
+  /** Inline-axis alignment of the items in their cells. */
   @Input()
   set justifyItems(value: UndGridElement['justifyItems']) {
     this.#el.justifyItems = value;

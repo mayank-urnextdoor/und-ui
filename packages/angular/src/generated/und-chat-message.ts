@@ -23,7 +23,7 @@ export class UndChatMessage {
     return this.#el.variant;
   }
 
-  /** Alias of `variant` (the Astryx name): who the message is from. */
+  /** Alias of `variant`: who the message is from. */
   @Input()
   set sender(value: UndChatMessageElement['sender']) {
     this.#el.sender = value;

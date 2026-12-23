@@ -13,7 +13,7 @@ export const UndText = defineComponent({
     ...nativeListenerProps,
     /** Type scale step. `inherit` keeps the surrounding font size and line height. */
     size: { type: String as PropType<UndTextElement['size']>, default: undefined },
-    /** Type role from the Astryx scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
+    /** Type role from the type scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
     type: { type: String as PropType<UndTextElement['type']>, default: undefined },
     /** Font weight. Unset keeps the weight of the size. */
     weight: { type: String as PropType<UndTextElement['weight']>, default: undefined },

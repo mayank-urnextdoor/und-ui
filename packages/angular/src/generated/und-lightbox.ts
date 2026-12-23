@@ -239,6 +239,15 @@ export class UndLightbox {
     return this.#el.closeLabel;
   }
 
+  /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndLightboxElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   @Input()
   set returnValue(value: UndLightboxElement['returnValue']) {

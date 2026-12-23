@@ -50,7 +50,7 @@ export class UndMobileNav {
     return this.#el.closeLabel;
   }
 
-  /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar, as Astryx). */
+  /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar). */
   @Input()
   set placement(value: UndMobileNavElement['placement']) {
     this.#el.placement = value;

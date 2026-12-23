@@ -8,7 +8,7 @@ import type { UndLightbox as UndLightboxElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndLightboxProps
-  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'labelHidden' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** The images, instead of `<img>` children. */
   images?: UndLightboxElement['images'];
   /** Index of the shown image. */
@@ -59,6 +59,8 @@ export interface UndLightboxProps
   initialFocus?: UndLightboxElement['initialFocus'];
   /** Accessible name of the close button. */
   closeLabel?: UndLightboxElement['closeLabel'];
+  /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+  labelHidden?: UndLightboxElement['labelHidden'];
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   returnValue?: UndLightboxElement['returnValue'];
   /** The shown image changed. */

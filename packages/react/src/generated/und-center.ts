@@ -14,7 +14,7 @@ export interface UndCenterProps
   intrinsic?: UndCenterElement['intrinsic'];
   /** Centers the text too. */
   text?: UndCenterElement['text'];
-  /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+  /** Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
   axis?: UndCenterElement['axis'];
   /** An inline flex box that centers its content (both axes unless `axis` says otherwise). */
   inline?: UndCenterElement['inline'];

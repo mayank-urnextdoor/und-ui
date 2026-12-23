@@ -61,6 +61,8 @@ export const UndLightbox = defineComponent({
     initialFocus: { type: String as PropType<UndLightboxElement['initialFocus']>, default: undefined },
     /** Accessible name of the close button. */
     closeLabel: { type: String as PropType<UndLightboxElement['closeLabel']>, default: undefined },
+    /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+    labelHidden: { type: Boolean as PropType<UndLightboxElement['labelHidden']>, default: undefined },
     /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
     returnValue: { type: String as PropType<UndLightboxElement['returnValue']>, default: undefined },
   },

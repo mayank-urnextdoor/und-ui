@@ -9,7 +9,7 @@ import { type UndEvent } from './shared.js';
 
 export interface UndTabsProps
   extends Omit<HTMLAttributes<UndTabsElement>, 'pattern' | 'layout' | 'size' | 'value' | 'orientation' | 'activation' | 'label' | 'divider' | 'onUndChange'> {
-  /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+  /** `nav`: a navigation landmark of buttons marked with `aria-current` (the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
   pattern?: UndTabsElement['pattern'];
   /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
   layout?: UndTabsElement['layout'];

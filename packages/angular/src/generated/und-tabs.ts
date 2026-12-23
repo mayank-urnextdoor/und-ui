@@ -14,7 +14,7 @@ import type { UndTabs as UndTabsElement } from '@und-ui/core';
 export class UndTabs {
   readonly #el: UndTabsElement = inject<ElementRef<UndTabsElement>>(ElementRef).nativeElement;
 
-  /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+  /** `nav`: a navigation landmark of buttons marked with `aria-current` (the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
   @Input()
   set pattern(value: UndTabsElement['pattern']) {
     this.#el.pattern = value;

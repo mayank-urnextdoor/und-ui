@@ -23,7 +23,7 @@ export interface UndTableProps
   stickyHeader?: UndTableElement['stickyHeader'];
   /** Keeps the table without a card even when `framed` is set (the default look since 0.5). */
   bare?: UndTableElement['bare'];
-  /** Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container. */
+  /** Draws a rounded card (border, radius, surface) around the table. Off by default: the table sits on its container. */
   framed?: UndTableElement['framed'];
   /** Keeps the first column visible while the region scrolls horizontally. */
   stickyFirstColumn?: UndTableElement['stickyFirstColumn'];

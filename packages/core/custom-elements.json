@@ -79,7 +79,7 @@
               "type": {
                 "text": "'compact' | 'balanced' | 'spacious' | undefined"
               },
-              "description": "Header spacing of divided rows: `compact` (4px), `balanced` (8px, the\ndefault) or `spacious` (12px), as Astryx CollapsibleGroup density.",
+              "description": "Header spacing of divided rows: `compact` (4px), `balanced` (8px, the\ndefault) or `spacious` (12px).",
               "attribute": "density",
               "reflects": true
             },
@@ -141,7 +141,7 @@
               "type": {
                 "text": "'compact' | 'balanced' | 'spacious' | undefined"
               },
-              "description": "Header spacing of divided rows: `compact` (4px), `balanced` (8px, the\ndefault) or `spacious` (12px), as Astryx CollapsibleGroup density.",
+              "description": "Header spacing of divided rows: `compact` (4px), `balanced` (8px, the\ndefault) or `spacious` (12px).",
               "fieldName": "density",
               "attribute": "density"
             }
@@ -494,7 +494,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The page frame: a banner (`header` slot), a side panel (`panel` slot), the\nmain content (default slot) and a footer (`footer` slot), with a skip link\nas the first tab stop.\n\nBelow 768 px (container width) the layout becomes one column. As in\nAstryx, a top bar shows the header content (or the side nav's `title`\nheading) and a hamburger button at the end, which opens the panel in a\nmodal drawer from the end edge (320 px, at most 85% of the viewport).\nChoosing a link closes the drawer. `mobile-nav=\"inline\"` keeps the\nearlier behaviour: a text toggle that shows the panel inline above the\ncontent.\n\nWhen the panel content is itself a navigation landmark (an\n`und-side-nav` or a `<nav>`), the panel wrapper adds no landmark of its\nown, so landmarks do not nest.\n\nThe shell renders the landmarks itself (`banner`, `navigation` or\n`complementary`, `main`, `contentinfo`), so slot plain content and do not\nadd your own `<header>`, `<nav>`, `<main>` or `<footer>` around it: that\nwould duplicate the landmarks. An empty slot renders no landmark.",
+          "description": "The page frame: a banner (`header` slot), a side panel (`panel` slot), the\nmain content (default slot) and a footer (`footer` slot), with a skip link\nas the first tab stop.\n\nBelow 768 px (container width) the layout becomes one column. A top bar shows the header content (or the side nav's `title`\nheading) and a hamburger button at the end, which opens the panel in a\nmodal drawer from the end edge (320 px, at most 85% of the viewport).\nChoosing a link closes the drawer. `mobile-nav=\"inline\"` keeps the\nearlier behaviour: a text toggle that shows the panel inline above the\ncontent.\n\nWhen the panel content is itself a navigation landmark (an\n`und-side-nav` or a `<nav>`), the panel wrapper adds no landmark of its\nown, so landmarks do not nest.\n\nThe shell renders the landmarks itself (`banner`, `navigation` or\n`complementary`, `main`, `contentinfo`), so slot plain content and do not\nadd your own `<header>`, `<nav>`, `<main>` or `<footer>` around it: that\nwould duplicate the landmarks. An empty slot renders no landmark.",
           "name": "UndAppShell",
           "cssProperties": [
             {
@@ -651,7 +651,7 @@
               "type": {
                 "text": "'drawer' | 'inline'"
               },
-              "description": "Narrow-layout presentation of the panel: `drawer` (default, as Astryx)\nopens it in a modal drawer from a hamburger in the top bar; `inline`\nkeeps the earlier text toggle that shows it above the content.",
+              "description": "Narrow-layout presentation of the panel: `drawer` (default)\nopens it in a modal drawer from a hamburger in the top bar; `inline`\nkeeps the earlier text toggle that shows it above the content.",
               "attribute": "mobile-nav",
               "default": "'drawer'",
               "reflects": true
@@ -986,7 +986,7 @@
               "type": {
                 "text": "'drawer' | 'inline'"
               },
-              "description": "Narrow-layout presentation of the panel: `drawer` (default, as Astryx)\nopens it in a modal drawer from a hamburger in the top bar; `inline`\nkeeps the earlier text toggle that shows it above the content.",
+              "description": "Narrow-layout presentation of the panel: `drawer` (default)\nopens it in a modal drawer from a hamburger in the top bar; `inline`\nkeeps the earlier text toggle that shows it above the content.",
               "fieldName": "mobileNav",
               "attribute": "mobile-nav",
               "default": "'drawer'"
@@ -1018,7 +1018,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Keeps its box at a fixed width-to-height ratio and makes slotted media\n(image, video, iframe, canvas or any element) fill it. Use it to reserve\nspace so a late-loading image does not shift the page.\n\nPresets (`1/1`, `4/3`, `3/2`, `16/9`, `21/9`, `9/16`, `3/4`, `2/3`) are\nplain CSS and work before the element upgrades; any other ratio is\napplied by script.\n\nAs in the Astryx AspectRatio, `shape=\"ellipse\"` clips the box to an\nellipse (a circle at `1/1`) and `fit=\"center\"` keeps the child at its\nnatural size, centered.",
+          "description": "Keeps its box at a fixed width-to-height ratio and makes slotted media\n(image, video, iframe, canvas or any element) fill it. Use it to reserve\nspace so a late-loading image does not shift the page.\n\nPresets (`1/1`, `4/3`, `3/2`, `16/9`, `21/9`, `9/16`, `3/4`, `2/3`) are\nplain CSS and work before the element upgrades; any other ratio is\napplied by script.\n\n`shape=\"ellipse\"` clips the box to an\nellipse (a circle at `1/1`) and `fit=\"center\"` keeps the child at its\nnatural size, centered.",
           "name": "UndAspectRatio",
           "cssProperties": [
             {
@@ -2033,7 +2033,7 @@
               "type": {
                 "text": "'solid' | 'soft' | 'outline' | undefined"
               },
-              "description": "Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are\nsolid and every other badge is a soft tint (the Astryx look).",
+              "description": "Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are\nsolid and every other badge is a soft tint.",
               "attribute": "variant",
               "reflects": true
             },
@@ -2089,7 +2089,7 @@
               "type": {
                 "text": "'solid' | 'soft' | 'outline' | undefined"
               },
-              "description": "Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are\nsolid and every other badge is a soft tint (the Astryx look).",
+              "description": "Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are\nsolid and every other badge is a soft tint.",
               "fieldName": "variant",
               "attribute": "variant"
             },
@@ -3504,6 +3504,22 @@
             },
             {
               "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "returnValue",
               "type": {
                 "text": "string"
@@ -4173,6 +4189,20 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             }
           ],
           "cssStates": [
@@ -4518,7 +4548,7 @@
         {
           "kind": "variable",
           "name": "buttonGroupStyles",
-          "default": "css` @layer und.components { :host { --_r: var(--und-button-group-radius, var(--und-shape-control, 0.375rem)); display: inline-flex; flex-direction: row; max-inline-size: 100%; vertical-align: middle; } :host([orientation='vertical']) { flex-direction: column; } :host([hidden]) { display: none; } /* Elevation: the whole group is one raised surface (a floating action bar). */ :host([elevation='low']), :host([elevation='med']), :host([elevation='high']) { border-radius: var(--_r); } :host([elevation='low']) { box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a); } :host([elevation='med']) { box-shadow: var(--und-shadow-2, 0 2px 4px #0000000d, 0 4px 12px #0000001a); } :host([elevation='high']) { box-shadow: var(--und-shadow-3, 0 4px 6px #0000001a, 0 12px 24px #00000026); } :host([variant='separated']) { flex-wrap: wrap; gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem)); } /* Astryx spaces toggle buttons 4px apart, each with its own rounded corners. */ :host(und-toggle-button-group[variant='separated']) { gap: var(--und-button-group-gap, var(--und-space-1, 0.25rem)); } /* Attached: neighbours share one border line and only the outer corners are round. */ :host(:not([variant='separated'])) ::slotted(*) { --und-button-radius: 0; } :host(:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host(:not([variant='separated']):dir(rtl)) ::slotted(:first-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated']):dir(rtl)) ::slotted(:last-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:not(:first-child)) { --und-button-divider-inline: var(--und-border-width-thin, 1px); --und-button-divider-color: var(--und-border-subtle, #00000014); } :host(:not([variant='separated'])) ::slotted(:hover), :host(:not([variant='separated'])) ::slotted(:focus-within) { position: relative; z-index: 1; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) var(--_r) 0 0; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 0 var(--_r) var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:not(:first-child)) { --und-button-divider-inline: 0; --und-button-divider-block: var(--und-border-width-thin, 1px); } } `"
+          "default": "css` @layer und.components { :host { --_r: var(--und-button-group-radius, var(--und-shape-control, 0.375rem)); display: inline-flex; flex-direction: row; max-inline-size: 100%; vertical-align: middle; } :host([orientation='vertical']) { flex-direction: column; } :host([hidden]) { display: none; } /* Elevation: the whole group is one raised surface (a floating action bar). */ :host([elevation='low']), :host([elevation='med']), :host([elevation='high']) { border-radius: var(--_r); } :host([elevation='low']) { box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a); } :host([elevation='med']) { box-shadow: var(--und-shadow-2, 0 2px 4px #0000000d, 0 4px 12px #0000001a); } :host([elevation='high']) { box-shadow: var(--und-shadow-3, 0 4px 6px #0000001a, 0 12px 24px #00000026); } :host([variant='separated']) { flex-wrap: wrap; gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem)); } /* Toggle buttons sit 4px apart, each with its own rounded corners. */ :host(und-toggle-button-group[variant='separated']) { gap: var(--und-button-group-gap, var(--und-space-1, 0.25rem)); } /* Attached: neighbours share one border line and only the outer corners are round. */ :host(:not([variant='separated'])) ::slotted(*) { --und-button-radius: 0; } :host(:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host(:not([variant='separated']):dir(rtl)) ::slotted(:first-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated']):dir(rtl)) ::slotted(:last-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:not(:first-child)) { --und-button-divider-inline: var(--und-border-width-thin, 1px); --und-button-divider-color: var(--und-border-subtle, #00000014); } :host(:not([variant='separated'])) ::slotted(:hover), :host(:not([variant='separated'])) ::slotted(:focus-within) { position: relative; z-index: 1; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) var(--_r) 0 0; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 0 var(--_r) var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:not(:first-child)) { --und-button-divider-inline: 0; --und-button-divider-block: var(--und-border-width-thin, 1px); } } `"
         },
         {
           "kind": "class",
@@ -7418,7 +7448,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Centers a column of content horizontally with a readable maximum width\nand side gutters. Pure layout: no role, no semantics.\n\nSet `axis` for the Astryx Center behaviour instead: a full-width flex box\nthat centers its children on `both` axes, or only `horizontal`ly or\n`vertical`ly (give it a block size to center vertically). `inline` makes\nit an inline flex box that centers both ways, for icons and short text.",
+          "description": "Centers a column of content horizontally with a readable maximum width\nand side gutters. Pure layout: no role, no semantics.\n\nSet `axis` for flex centering instead: a full-width flex box\nthat centers its children on `both` axes, or only `horizontal`ly or\n`vertical`ly (give it a block size to center vertically). `inline` makes\nit an inline flex box that centers both ways, for icons and short text.",
           "name": "UndCenter",
           "cssProperties": [
             {
@@ -7488,7 +7518,7 @@
               "type": {
                 "text": "'both' | 'horizontal' | 'vertical' | undefined"
               },
-              "description": "Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the\nmax-width column.",
+              "description": "Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the\nmax-width column.",
               "attribute": "axis",
               "reflects": true
             },
@@ -7617,7 +7647,7 @@
               "type": {
                 "text": "'both' | 'horizontal' | 'vertical' | undefined"
               },
-              "description": "Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the\nmax-width column.",
+              "description": "Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the\nmax-width column.",
               "fieldName": "axis",
               "attribute": "axis"
             },
@@ -8785,7 +8815,7 @@
         {
           "kind": "variable",
           "name": "chatComposerEditorStyles",
-          "default": "css` @layer und.components { :where(und-chat-composer) > .und-chat-composer-editor { box-sizing: border-box; display: block; inline-size: 100%; min-block-size: var(--und-chat-composer-min-height, 1.375rem); max-block-size: var(--und-chat-composer-max-height, 11rem); margin: 0; padding: 0 var(--und-space-1, 0.25rem); overflow-y: auto; color: inherit; caret-color: var(--und-accent-solid, #4a45d1); font: inherit; /* Astryx sets the composer line at 22px. */ line-height: 1.375rem; overflow-wrap: anywhere; white-space: pre-wrap; outline: none; unicode-bidi: plaintext; } :where(und-chat-composer) > .und-chat-composer-editor[aria-disabled='true'] { cursor: not-allowed; } /* 16px text on touch screens, so iOS does not zoom on focus. */ @media (pointer: coarse) { :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 16px); } } @media (pointer: coarse) { @supports (-webkit-touch-callout: none) { /* iOS zooms into focused text under 16px. */ :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 1em); } } } :where(und-chat-composer) .und-chat-composer-token { display: inline-flex; align-items: center; block-size: 1lh; vertical-align: top; user-select: all; } :where(und-chat-composer) .und-chat-composer-chip { --_bg: var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2)); --_fg: var(--und-tone-gray-fg, #1b1b1b); box-sizing: border-box; display: inline-flex; align-items: center; max-inline-size: 16rem; min-block-size: var(--und-badge-height, var(--und-space-5, 1.25rem)); padding-inline: var(--und-space-2, 0.5rem); overflow: hidden; border-radius: var(--und-badge-radius, var(--und-radius-full, 9999px)); background-color: var(--und-badge-bg, var(--_bg)); color: var(--und-badge-fg, var(--_fg)); font-size: var(--und-text-caption-size, 0.75rem); font-weight: var(--und-font-weight-medium, 500); line-height: 1.6667; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; } :where(und-chat-composer) [data-color='blue'] > .und-chat-composer-chip { --_bg: var(--und-tone-blue-bg, #b9d7ff); --_fg: var(--und-tone-blue-fg, #003978); } :where(und-chat-composer) [data-color='cyan'] > .und-chat-composer-chip { --_bg: var(--und-tone-cyan-bg, #9ae2f4); --_fg: var(--und-tone-cyan-fg, #004351); } :where(und-chat-composer) [data-color='gray'] > .und-chat-composer-chip { --_bg: var(--und-tone-gray-bg, #e2e2e2); --_fg: var(--und-tone-gray-fg, #1b1b1b); } :where(und-chat-composer) [data-color='green'] > .und-chat-composer-chip { --_bg: var(--und-tone-green-bg, #bce0bb); --_fg: var(--und-tone-green-fg, #00490b); } :where(und-chat-composer) [data-color='orange'] > .und-chat-composer-chip { --_bg: var(--und-tone-orange-bg, #ffc7a1); --_fg: var(--und-tone-orange-fg, #622700); } :where(und-chat-composer) [data-color='pink'] > .und-chat-composer-chip { --_bg: var(--und-tone-pink-bg, #ffc0d7); --_fg: var(--und-tone-pink-fg, #70003f); } :where(und-chat-composer) [data-color='purple'] > .und-chat-composer-chip { --_bg: var(--und-tone-purple-bg, #f7d5ff); --_fg: var(--und-tone-purple-fg, #5c0e6c); } :where(und-chat-composer) [data-color='red'] > .und-chat-composer-chip { --_bg: var(--und-tone-red-bg, #ffc4be); --_fg: var(--und-tone-red-fg, #76000c); } :where(und-chat-composer) [data-color='teal'] > .und-chat-composer-chip { --_bg: var(--und-tone-teal-bg, #a9e2d6); --_fg: var(--und-tone-teal-fg, #00463d); } :where(und-chat-composer) [data-color='yellow'] > .und-chat-composer-chip { --_bg: var(--und-tone-yellow-bg, #fae19e); --_fg: var(--und-tone-yellow-fg, #4b3900); } :where(und-chat-composer) > .und-chat-composer-menu { position: fixed; inset: auto; z-index: var(--und-z-popover, 1000); box-sizing: border-box; min-inline-size: 180px; max-inline-size: min(24rem, calc(100vw - 1rem)); max-block-size: 240px; margin: 0; padding: var(--und-space-1, 0.25rem); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--und-radius-container, var(--und-shape-popover, 0.75rem)); background: var(--und-bg-raised, #fff); color: var(--und-fg-default, #1b1d22); box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%)); font-family: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); line-height: var(--und-text-body-sm-lh, 1.45); } :where(und-chat-composer) > .und-chat-composer-menu[hidden], :where(und-chat-composer) > .und-chat-composer-menu[popover]:not(:popover-open) { display: none; } :where(und-chat-composer) .und-chat-composer-option { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; inline-size: 100%; padding: var(--und-space-2, 0.5rem); border-radius: var(--und-radius-element, var(--und-shape-control, 0.625rem)); cursor: pointer; text-align: start; user-select: none; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { background: var(--und-bg-hover, #0000000d); } :where(und-chat-composer) .und-chat-composer-option[aria-disabled='true'] { cursor: default; opacity: 0.5; } :where(und-chat-composer) .und-chat-composer-option-label, :where(und-chat-composer) .und-chat-composer-option-description { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :where(und-chat-composer) .und-chat-composer-option-description, :where(und-chat-composer) .und-chat-composer-group, :where(und-chat-composer) .und-chat-composer-menu-message { color: var(--und-fg-muted, #4a5059); font-size: var(--und-text-caption-size, 0.75rem); line-height: var(--und-text-caption-lh, 1.6667); } :where(und-chat-composer) .und-chat-composer-group { padding: var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem); user-select: none; } :where(und-chat-composer) .und-chat-composer-menu-message { padding: var(--und-space-3, 0.75rem); text-align: center; } :where(und-chat-composer) .und-chat-composer-menu-message[hidden], :where(und-chat-composer) .und-chat-composer-listbox[hidden] { display: none; } @media (pointer: coarse) { :where(und-chat-composer) .und-chat-composer-option { min-block-size: var(--und-target-min-coarse, 44px); } } @media (forced-colors: active) { :where(und-chat-composer) > .und-chat-composer-menu { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-chip { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } } } `",
+          "default": "css` @layer und.components { :where(und-chat-composer) > .und-chat-composer-editor { box-sizing: border-box; display: block; inline-size: 100%; min-block-size: var(--und-chat-composer-min-height, 1.375rem); max-block-size: var(--und-chat-composer-max-height, 11rem); margin: 0; padding: 0 var(--und-space-1, 0.25rem); overflow-y: auto; color: inherit; caret-color: var(--und-accent-solid, #4a45d1); font: inherit; /* The composer line is 22px. */ line-height: 1.375rem; overflow-wrap: anywhere; white-space: pre-wrap; outline: none; unicode-bidi: plaintext; } :where(und-chat-composer) > .und-chat-composer-editor[aria-disabled='true'] { cursor: not-allowed; } /* 16px text on touch screens, so iOS does not zoom on focus. */ @media (pointer: coarse) { :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 16px); } } @media (pointer: coarse) { @supports (-webkit-touch-callout: none) { /* iOS zooms into focused text under 16px. */ :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 1em); } } } :where(und-chat-composer) .und-chat-composer-token { display: inline-flex; align-items: center; block-size: 1lh; vertical-align: top; user-select: all; } :where(und-chat-composer) .und-chat-composer-chip { --_bg: var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2)); --_fg: var(--und-tone-gray-fg, #1b1b1b); box-sizing: border-box; display: inline-flex; align-items: center; max-inline-size: 16rem; min-block-size: var(--und-badge-height, var(--und-space-5, 1.25rem)); padding-inline: var(--und-space-2, 0.5rem); overflow: hidden; border-radius: var(--und-badge-radius, var(--und-radius-full, 9999px)); background-color: var(--und-badge-bg, var(--_bg)); color: var(--und-badge-fg, var(--_fg)); font-size: var(--und-text-caption-size, 0.75rem); font-weight: var(--und-font-weight-medium, 500); line-height: 1.6667; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; } :where(und-chat-composer) [data-color='blue'] > .und-chat-composer-chip { --_bg: var(--und-tone-blue-bg, #b9d7ff); --_fg: var(--und-tone-blue-fg, #003978); } :where(und-chat-composer) [data-color='cyan'] > .und-chat-composer-chip { --_bg: var(--und-tone-cyan-bg, #9ae2f4); --_fg: var(--und-tone-cyan-fg, #004351); } :where(und-chat-composer) [data-color='gray'] > .und-chat-composer-chip { --_bg: var(--und-tone-gray-bg, #e2e2e2); --_fg: var(--und-tone-gray-fg, #1b1b1b); } :where(und-chat-composer) [data-color='green'] > .und-chat-composer-chip { --_bg: var(--und-tone-green-bg, #bce0bb); --_fg: var(--und-tone-green-fg, #00490b); } :where(und-chat-composer) [data-color='orange'] > .und-chat-composer-chip { --_bg: var(--und-tone-orange-bg, #ffc7a1); --_fg: var(--und-tone-orange-fg, #622700); } :where(und-chat-composer) [data-color='pink'] > .und-chat-composer-chip { --_bg: var(--und-tone-pink-bg, #ffc0d7); --_fg: var(--und-tone-pink-fg, #70003f); } :where(und-chat-composer) [data-color='purple'] > .und-chat-composer-chip { --_bg: var(--und-tone-purple-bg, #f7d5ff); --_fg: var(--und-tone-purple-fg, #5c0e6c); } :where(und-chat-composer) [data-color='red'] > .und-chat-composer-chip { --_bg: var(--und-tone-red-bg, #ffc4be); --_fg: var(--und-tone-red-fg, #76000c); } :where(und-chat-composer) [data-color='teal'] > .und-chat-composer-chip { --_bg: var(--und-tone-teal-bg, #a9e2d6); --_fg: var(--und-tone-teal-fg, #00463d); } :where(und-chat-composer) [data-color='yellow'] > .und-chat-composer-chip { --_bg: var(--und-tone-yellow-bg, #fae19e); --_fg: var(--und-tone-yellow-fg, #4b3900); } :where(und-chat-composer) > .und-chat-composer-menu { position: fixed; inset: auto; z-index: var(--und-z-popover, 1000); box-sizing: border-box; min-inline-size: 180px; max-inline-size: min(24rem, calc(100vw - 1rem)); max-block-size: 240px; margin: 0; padding: var(--und-space-1, 0.25rem); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--und-radius-container, var(--und-shape-popover, 0.75rem)); background: var(--und-bg-raised, #fff); color: var(--und-fg-default, #1b1d22); box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%)); font-family: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); line-height: var(--und-text-body-sm-lh, 1.45); } :where(und-chat-composer) > .und-chat-composer-menu[hidden], :where(und-chat-composer) > .und-chat-composer-menu[popover]:not(:popover-open) { display: none; } :where(und-chat-composer) .und-chat-composer-option { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; inline-size: 100%; padding: var(--und-space-2, 0.5rem); border-radius: var(--und-radius-element, var(--und-shape-control, 0.625rem)); cursor: pointer; text-align: start; user-select: none; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { background: var(--und-bg-hover, #0000000d); } :where(und-chat-composer) .und-chat-composer-option[aria-disabled='true'] { cursor: default; opacity: 0.5; } :where(und-chat-composer) .und-chat-composer-option-label, :where(und-chat-composer) .und-chat-composer-option-description { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :where(und-chat-composer) .und-chat-composer-option-description, :where(und-chat-composer) .und-chat-composer-group, :where(und-chat-composer) .und-chat-composer-menu-message { color: var(--und-fg-muted, #4a5059); font-size: var(--und-text-caption-size, 0.75rem); line-height: var(--und-text-caption-lh, 1.6667); } :where(und-chat-composer) .und-chat-composer-group { padding: var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem); user-select: none; } :where(und-chat-composer) .und-chat-composer-menu-message { padding: var(--und-space-3, 0.75rem); text-align: center; } :where(und-chat-composer) .und-chat-composer-menu-message[hidden], :where(und-chat-composer) .und-chat-composer-listbox[hidden] { display: none; } @media (pointer: coarse) { :where(und-chat-composer) .und-chat-composer-option { min-block-size: var(--und-target-min-coarse, 44px); } } @media (forced-colors: active) { :where(und-chat-composer) > .und-chat-composer-menu { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-chip { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } } } `",
           "description": "Light-DOM styles of the token editor and its suggestions listbox."
         }
       ],
@@ -8914,7 +8944,7 @@
               "name": "leading"
             },
             {
-              "description": "Same as `leading` (the Astryx name).",
+              "description": "Same as `leading`.",
               "name": "footer-actions"
             },
             {
@@ -8922,7 +8952,7 @@
               "name": "trailing"
             },
             {
-              "description": "Same as `trailing` (the Astryx name).",
+              "description": "Same as `trailing`.",
               "name": "send-actions"
             },
             {
@@ -10433,7 +10463,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The frame of a conversation: a scrolling message list and a composer\nregion. The list is a `role=\"log\"` region. It follows new content while the\nreader is at the bottom, stops following as soon as they scroll up, and then\nshows a round scroll-to-bottom button, which widens to \"New messages\" when\ncontent arrives below the fold. Short conversations sit at the bottom, next\nto the composer, and an `empty` slot fills the log while it has no messages.\n\nStreaming does not spam screen readers: while any `und-chat-message` inside\nis `streaming`, the log is `aria-live=\"off\"` and `aria-busy`. When the\nmessage completes, the log announces it once (author and the start of the\ntext, through the shared live announcer). Messages that are not streamed\nare announced by the log itself (`polite`).\n\nWith an `und-chat-message-list` inside (the Astryx composition), the\nlist is the log and sets the spacing: the layout adds no padding or\nbackground of its own, and the composer dock pads by `density`.\n\nGive the element a height (`--und-chat-layout-height`, or a sized parent):\nthe list scrolls inside it and the composer stays at the bottom.",
+          "description": "The frame of a conversation: a scrolling message list and a composer\nregion. The list is a `role=\"log\"` region. It follows new content while the\nreader is at the bottom, stops following as soon as they scroll up, and then\nshows a round scroll-to-bottom button, which widens to \"New messages\" when\ncontent arrives below the fold. Short conversations sit at the bottom, next\nto the composer, and an `empty` slot fills the log while it has no messages.\n\nStreaming does not spam screen readers: while any `und-chat-message` inside\nis `streaming`, the log is `aria-live=\"off\"` and `aria-busy`. When the\nmessage completes, the log announces it once (author and the start of the\ntext, through the shared live announcer). Messages that are not streamed\nare announced by the log itself (`polite`).\n\nWith an `und-chat-message-list` inside (the composed model), the\nlist is the log and sets the spacing: the layout adds no padding or\nbackground of its own, and the composer dock pads by `density`.\n\nGive the element a height (`--und-chat-layout-height`, or a sized parent):\nthe list scrolls inside it and the composer stays at the bottom.",
           "name": "UndChatLayout",
           "cssProperties": [
             {
@@ -11653,7 +11683,7 @@
               "type": {
                 "text": "'user' | 'assistant' | 'system' | undefined"
               },
-              "description": "Alias of `variant` (the Astryx name): who the message is from.",
+              "description": "Alias of `variant`: who the message is from.",
               "attribute": "sender",
               "reflects": true
             },
@@ -12133,7 +12163,7 @@
               "type": {
                 "text": "'user' | 'assistant' | 'system' | undefined"
               },
-              "description": "Alias of `variant` (the Astryx name): who the message is from.",
+              "description": "Alias of `variant`: who the message is from.",
               "fieldName": "sender",
               "attribute": "sender"
             },
@@ -14291,7 +14321,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -15337,7 +15367,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -20340,6 +20370,22 @@
             },
             {
               "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "returnValue",
               "type": {
                 "text": "string"
@@ -21031,6 +21077,20 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             }
           ],
           "cssStates": [
@@ -21344,7 +21404,7 @@
           "name": "UndComplexSelect",
           "cssProperties": [
             {
-              "description": "Padding of the popup (8px).",
+              "description": "Padding of the popup (12px).",
               "name": "--und-complex-select-popup-padding"
             }
           ],
@@ -23829,7 +23889,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -24802,7 +24862,7 @@
                   "text": "void"
                 }
               },
-              "description": "An empty range that is not being edited reads as one prompt, \"Select date\nrange\" (Astryx DateRangeInput): the end input and the dash step aside and\nthe start input carries the prompt as its placeholder."
+              "description": "An empty range that is not being edited reads as one prompt, \"Select date\nrange\": the end input and the dash step aside and\nthe start input carries the prompt as its placeholder."
             },
             {
               "kind": "method",
@@ -25418,7 +25478,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -26826,6 +26886,18 @@
             },
             {
               "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "returnValue",
               "type": {
                 "text": "string"
@@ -27256,6 +27328,16 @@
               "fieldName": "noCloseButton",
               "attribute": "no-close-button",
               "default": "false"
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false"
             }
           ],
           "cssStates": [
@@ -27306,7 +27388,7 @@
               "name": "--und-divider-thickness"
             },
             {
-              "description": "Space before and after the divider (default 0, as in Astryx; the parent's gap spaces it).",
+              "description": "Space before and after the divider (default 0; the parent's gap spaces it).",
               "name": "--und-divider-spacing"
             },
             {
@@ -27955,6 +28037,22 @@
             },
             {
               "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "returnValue",
               "type": {
                 "text": "string"
@@ -28578,6 +28676,20 @@
               "description": "Hides the close button. Make sure another way to close remains.",
               "fieldName": "noCloseButton",
               "attribute": "no-close-button",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
               "default": "false",
               "inheritedFrom": {
                 "name": "UndDialog",
@@ -29778,7 +29890,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -30660,7 +30772,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true
             },
             {
@@ -31823,7 +31935,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A grid whose columns adapt to the space: each column is at least `min`\nwide (`--und-grid-min`, 16rem by default) and the row fits as many as it\ncan, down to one column at 320 px. Set `columns` for a fixed count\ninstead. Pure layout: no role, no semantics.\n\nAs in the Astryx Grid, `max-columns` caps the responsive column count\n(the columns present still fill the row), `repeat=\"fill\"` keeps empty\ntracks, `row-gap` and `column-gap` set one axis, `justify-items` aligns\non the inline axis and `row-height` sizes implicit rows for masonry-like\nlayouts.",
+          "description": "A grid whose columns adapt to the space: each column is at least `min`\nwide (`--und-grid-min`, 16rem by default) and the row fits as many as it\ncan, down to one column at 320 px. Set `columns` for a fixed count\ninstead. Pure layout: no role, no semantics.\n\n`max-columns` caps the responsive column count\n(the columns present still fill the row), `repeat=\"fill\"` keeps empty\ntracks, `row-gap` and `column-gap` set one axis, `justify-items` aligns\non the inline axis and `row-height` sizes implicit rows for masonry-like\nlayouts.",
           "name": "UndGrid",
           "cssProperties": [
             {
@@ -31873,7 +31985,7 @@
               "type": {
                 "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | `${number}` | undefined"
               },
-              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default),\n`lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`).",
+              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default),\n`lg`, `xl`, or a number of pixels such as `240`.",
               "attribute": "min",
               "reflects": true
             },
@@ -31928,7 +32040,7 @@
               "type": {
                 "text": "'start' | 'center' | 'end' | 'stretch' | undefined"
               },
-              "description": "Inline-axis alignment of the items in their cells (the Astryx `justify`).",
+              "description": "Inline-axis alignment of the items in their cells.",
               "attribute": "justify-items",
               "reflects": true
             },
@@ -32018,7 +32130,7 @@
               "type": {
                 "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | `${number}` | undefined"
               },
-              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default),\n`lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`).",
+              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default),\n`lg`, `xl`, or a number of pixels such as `240`.",
               "fieldName": "min",
               "attribute": "min"
             },
@@ -32063,7 +32175,7 @@
               "type": {
                 "text": "'start' | 'center' | 'end' | 'stretch' | undefined"
               },
-              "description": "Inline-axis alignment of the items in their cells (the Astryx `justify`).",
+              "description": "Inline-axis alignment of the items in their cells.",
               "fieldName": "justifyItems",
               "attribute": "justify-items"
             },
@@ -34592,7 +34704,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A small \"i\" button with help text. As in Astryx, the text shows like a\ntooltip (an inverted bubble above the button) while the pointer rests on\nthe button or keyboard focus is on it, and a click or tap pins it open until\nthe next click, Escape or a press outside. Unlike a tooltip its content can\nhold links (the bubble stays open while the pointer is over it). Built on\n`und-popover`: top layer, anchor positioning, light dismiss, focus returns\nto the button.\n\nName the button with `label` (\"About this setting\"): it is the accessible\nname of both the button and the popover. Use it for help that is a nice to\nhave; anything people must read to finish the task belongs in the page.",
+          "description": "A small \"i\" button with help text. The text shows like a\ntooltip (an inverted bubble above the button) while the pointer rests on\nthe button or keyboard focus is on it, and a click or tap pins it open until\nthe next click, Escape or a press outside. Unlike a tooltip its content can\nhold links (the bubble stays open while the pointer is over it). Built on\n`und-popover`: top layer, anchor positioning, light dismiss, focus returns\nto the button.\n\nName the button with `label` (\"About this setting\"): it is the accessible\nname of both the button and the popover. Use it for help that is a nice to\nhave; anything people must read to finish the task belongs in the page.",
           "name": "UndInfoTip",
           "cssProperties": [
             {
@@ -35865,7 +35977,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -38032,6 +38144,22 @@
             },
             {
               "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "returnValue",
               "type": {
                 "text": "string"
@@ -38722,6 +38850,20 @@
               "description": "Hides the close button. Make sure another way to close remains.",
               "fieldName": "noCloseButton",
               "attribute": "no-close-button",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the title as the accessible name but hides it from view, for\ncontent that brings its own heading.\nWithout a close button the header then takes no space.",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
               "default": "false",
               "inheritedFrom": {
                 "name": "UndDialog",
@@ -42300,7 +42442,7 @@
               "name": "--und-metadata-list-column-min"
             },
             {
-              "description": "Widest the label column grows (inline layout; unset: its longest label, as Astryx).",
+              "description": "Widest the label column grows (inline layout; unset: its longest label).",
               "name": "--und-metadata-list-label-width"
             },
             {
@@ -42438,7 +42580,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "A title above the list (Astryx `title`); it also names the list.",
+              "description": "A title above the list; it also names the list.",
               "attribute": "heading"
             },
             {
@@ -42546,7 +42688,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "A title above the list (Astryx `title`); it also names the list.",
+              "description": "A title above the list; it also names the list.",
               "fieldName": "heading",
               "attribute": "heading"
             }
@@ -42683,7 +42825,7 @@
               "type": {
                 "text": "'start' | 'end'"
               },
-              "description": "The edge the panel slides from; follows the text direction. Defaults to\n`end` (the side of the toggle in a top bar, as Astryx).",
+              "description": "The edge the panel slides from; follows the text direction. Defaults to\n`end` (the side of the toggle in a top bar).",
               "attribute": "placement",
               "default": "'end'",
               "reflects": true
@@ -42792,7 +42934,7 @@
               "type": {
                 "text": "'start' | 'end'"
               },
-              "description": "The edge the panel slides from; follows the text direction. Defaults to\n`end` (the side of the toggle in a top bar, as Astryx).",
+              "description": "The edge the panel slides from; follows the text direction. Defaults to\n`end` (the side of the toggle in a top bar).",
               "fieldName": "placement",
               "attribute": "placement",
               "default": "'end'"
@@ -45433,7 +45575,7 @@
               "name": "#roving",
               "privacy": "private",
               "readonly": true,
-              "default": "new RovingTabindexController(this, { getItems: () => this.items, orientation: 'vertical', getDirection: () => this.#dir.dir, // Disabled rows stay inert but take focus, as in the Astryx menu. isDisabled: () => false, })"
+              "default": "new RovingTabindexController(this, { getItems: () => this.items, orientation: 'vertical', getDirection: () => this.#dir.dir, // Disabled rows stay inert but take focus. isDisabled: () => false, })"
             },
             {
               "kind": "field",
@@ -46828,7 +46970,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -47502,7 +47644,7 @@
               "type": {
                 "text": "'default' | 'compact' | undefined"
               },
-              "description": "Row spacing: `default` or `compact` (half the block padding), as in Astryx.",
+              "description": "Row spacing: `default` or `compact` (half the block padding).",
               "attribute": "density",
               "reflects": true
             },
@@ -47731,7 +47873,7 @@
               "type": {
                 "text": "'default' | 'compact' | undefined"
               },
-              "description": "Row spacing: `default` or `compact` (half the block padding), as in Astryx.",
+              "description": "Row spacing: `default` or `compact` (half the block padding).",
               "fieldName": "density",
               "attribute": "density"
             }
@@ -47776,7 +47918,7 @@
               }
             }
           ],
-          "description": "How many items stay visible. Ported from Astryx `computeOverflow`\n(MIT, (c) Meta Platforms, Inc.)."
+          "description": "How many items stay visible. Computed by `computeOverflow`\n(MIT, (c) Meta Platforms, Inc.)."
         },
         {
           "kind": "class",
@@ -53326,7 +53468,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\nhas an accessible name, so this element names itself from `label`, or from\nthe text of its `heading` slot. Without either it is a plain grouping\nelement and adds nothing to the landmark list.\n\nName only the sections that matter for navigation: too many regions make\nthe landmark list noisy.\n\nAs in the Astryx Section it paints a surface background (`variant`) with\n20 px of padding by default (the Astryx docs theme), takes the spacing scale per axis or side, and\ncan draw `dividers` on any side.",
+          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\nhas an accessible name, so this element names itself from `label`, or from\nthe text of its `heading` slot. Without either it is a plain grouping\nelement and adds nothing to the landmark list.\n\nName only the sections that matter for navigation: too many regions make\nthe landmark list noisy.\n\nIt paints a surface background (`variant`) with\n20 px of padding by default, takes the spacing scale per axis or side, and\ncan draw `dividers` on any side.",
           "name": "UndSection",
           "cssProperties": [
             {
@@ -57120,7 +57262,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -59005,7 +59147,7 @@
           "kind": "variable",
           "name": "hostTypeStyles",
           "default": "css` @layer und.base, und.components; @layer und.base { :host { font-family: var(--und-text-body-md-family); font-size: var(--und-text-body-md-size); line-height: var(--und-text-body-md-lh); color: var(--und-fg-default); } } `",
-          "description": "Base type for component hosts, like the theme root of the Astryx docs: the body face, the\nbody size and line height (14/20 in the palette themes) and the default text colour. Without\nit a component inherits whatever the page sets (often 16px and `line-height: normal`).\n\nThe rule sits in `@layer und.base`, below every component's own `und.components` rules, and\npage styles on the element still win. It has no literal fallbacks on purpose: before\n`@und-ui/tokens` loads, the declarations are invalid and the host inherits as before.\n\nInline text elements that flow inside prose (citation, code, heading, icon, kbd, link,\nspinner, status-dot, text, timestamp, visually-hidden) and layout primitives that wrap page\ncontent (app-shell, aspect-ratio, center, grid, grid-item, layout, scroll-area, section,\nsnap-paging, stack, swipe, swipe-action) opt out with `static inheritsType = true`."
+          "description": "Base type for component hosts, like a theme root: the body face, the\nbody size and line height (14/20 in the palette themes) and the default text colour. Without\nit a component inherits whatever the page sets (often 16px and `line-height: normal`).\n\nThe rule sits in `@layer und.base`, below every component's own `und.components` rules, and\npage styles on the element still win. It has no literal fallbacks on purpose: before\n`@und-ui/tokens` loads, the declarations are invalid and the host inherits as before.\n\nInline text elements that flow inside prose (citation, code, heading, icon, kbd, link,\nspinner, status-dot, text, timestamp, visually-hidden) and layout primitives that wrap page\ncontent (app-shell, aspect-ratio, center, grid, grid-item, layout, scroll-area, section,\nsnap-paging, stack, swipe, swipe-action) opt out with `static inheritsType = true`."
         }
       ],
       "exports": [
@@ -59081,7 +59223,7 @@
             "text": "[\n  '0',\n  '0.5',\n  '1',\n  '1.5',\n  '2',\n  '3',\n  '4',\n  '5',\n  '6',\n  '8',\n  '10',\n  '12',\n  '16',\n  '20',\n  '24',\n  '32',\n]"
           },
           "default": "[ '0', '0.5', '1', '1.5', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24', '32', ]",
-          "description": "The space steps a `gap` or `padding` attribute accepts (`--und-space-<step>`).\n`0.5` (2px) and `1.5` (6px) come from the Astryx spacing scale and have no\ntoken, so they resolve to a literal length."
+          "description": "The space steps a `gap` or `padding` attribute accepts (`--und-space-<step>`).\n`0.5` (2px) and `1.5` (6px) are spacing steps with no\ntoken, so they resolve to a literal length."
         },
         {
           "kind": "function",
@@ -59139,7 +59281,7 @@
             "text": "[\n  ['padding', 'padding'],\n  ['padding-inline', 'padding-inline'],\n  ['padding-block', 'padding-block'],\n  ['padding-inline-start', 'padding-inline-start'],\n  ['padding-inline-end', 'padding-inline-end'],\n  ['padding-block-start', 'padding-block-start'],\n  ['padding-block-end', 'padding-block-end'],\n]"
           },
           "default": "[ ['padding', 'padding'], ['padding-inline', 'padding-inline'], ['padding-block', 'padding-block'], ['padding-inline-start', 'padding-inline-start'], ['padding-inline-end', 'padding-inline-end'], ['padding-block-start', 'padding-block-start'], ['padding-block-end', 'padding-block-end'], ]",
-          "description": "Logical padding attributes, least to most specific: a later rule of the same\nspecificity wins, so an edge beats its axis and an axis beats `padding`\n(the Astryx resolution order)."
+          "description": "Logical padding attributes, least to most specific: a later rule of the same\nspecificity wins, so an edge beats its axis and an axis beats `padding`"
         },
         {
           "kind": "function",
@@ -59769,7 +59911,7 @@
               "name": "icon"
             },
             {
-              "description": "Replaces `icon` while the item is `current` (a filled variant, as Astryx).",
+              "description": "Replaces `icon` while the item is `current` (a filled variant).",
               "name": "selected-icon"
             },
             {
@@ -61423,7 +61565,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -62368,7 +62510,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Lays children out in one direction with a token-based gap. A column by\ndefault (a vertical stack); `direction=\"row\"` (or `horizontal`) makes a\nhorizontal stack. Pure layout: it adds no role and no semantics.\n\nThe API follows the Astryx Stack, HStack and VStack: `h-align` and\n`v-align` align on the physical axes whatever the direction, the padding\nattributes take the spacing scale per axis or side, and `scrollable` lets\nit scroll.",
+          "description": "Lays children out in one direction with a token-based gap. A column by\ndefault (a vertical stack); `direction=\"row\"` (or `horizontal`) makes a\nhorizontal stack. Pure layout: it adds no role and no semantics.\n\n`h-align` and\n`v-align` align on the physical axes whatever the direction, the padding\nattributes take the spacing scale per axis or side, and `scrollable` lets\nit scroll.",
           "name": "UndStack",
           "cssProperties": [
             {
@@ -64875,7 +65017,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -65698,7 +65840,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Draws a rounded card (border, radius, surface) around the table. Off by\ndefault, as in Astryx: the table sits on its container.",
+              "description": "Draws a rounded card (border, radius, surface) around the table. Off by\ndefault: the table sits on its container.",
               "attribute": "framed",
               "default": "false",
               "reflects": true
@@ -65982,7 +66124,7 @@
                   "text": "void"
                 }
               },
-              "description": "Column widths from `data-width` on `<col>` elements (or on the last\nheader row's cells), as Astryx's column widths: `80px` is fixed, `2fr`\n(or `2`) is a share of the table, `25%` a percentage. Columns without one\ntake `1fr`. Shares become percentages of a fixed table layout, so the\ntable fills its container and the fixed columns keep their size.\nAs Astryx, the table never gets narrower than its column floors (120px\nfor an `fr` column, 60px for a column without a width, pixel columns at\ntheir size): below that the scroll container scrolls sideways instead of\nsqueezing the cells. Resizing takes over once the user drags a column."
+              "description": "Column widths from `data-width` on `<col>` elements (or on the last\nheader row's cells): `80px` is fixed, `2fr`\n(or `2`) is a share of the table, `25%` a percentage. Columns without one\ntake `1fr`. Shares become percentages of a fixed table layout, so the\ntable fills its container and the fixed columns keep their size.\nThe table never gets narrower than its column floors (120px\nfor an `fr` column, 60px for a column without a width, pixel columns at\ntheir size): below that the scroll container scrolls sideways instead of\nsqueezing the cells. Resizing takes over once the user drags a column."
             },
             {
               "kind": "field",
@@ -66411,7 +66553,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Draws a rounded card (border, radius, surface) around the table. Off by\ndefault, as in Astryx: the table sits on its container.",
+              "description": "Draws a rounded card (border, radius, surface) around the table. Off by\ndefault: the table sits on its container.",
               "fieldName": "framed",
               "attribute": "framed",
               "default": "false"
@@ -66867,7 +67009,7 @@
         },
         {
           "kind": "class",
-          "description": "A tab strip. `und-tab` and `und-tab-panel` are light-DOM children, so the\ntab to panel relationships stay in one tree.\n\nSemantics follow `pattern`. A strip without panels is a `<nav>` landmark\nof buttons, the selected one marked `aria-current` (as Astryx's TabList).\nA strip with `und-tab-panel` children, or `pattern=\"tabs\"`, speaks the\nWAI-ARIA tabs pattern (`tablist`, `tab`, `aria-selected`, `tabpanel`).\n\nThe strip is one tab stop (roving tabindex). Arrow keys move focus between\ntabs (mirrored in right-to-left text), Home and End jump to the ends, and\ndisabled tabs are skipped. Activation is manual by default: arrows only\nmove focus; Enter, Space or a click selects. `activation=\"automatic\"`\nkeeps the earlier behaviour of selecting a tab when it receives focus.",
+          "description": "A tab strip. `und-tab` and `und-tab-panel` are light-DOM children, so the\ntab to panel relationships stay in one tree.\n\nSemantics follow `pattern`. A strip without panels is a `<nav>` landmark\nof buttons, the selected one marked `aria-current`.\nA strip with `und-tab-panel` children, or `pattern=\"tabs\"`, speaks the\nWAI-ARIA tabs pattern (`tablist`, `tab`, `aria-selected`, `tabpanel`).\n\nThe strip is one tab stop (roving tabindex). Arrow keys move focus between\ntabs (mirrored in right-to-left text), Home and End jump to the ends, and\ndisabled tabs are skipped. Activation is manual by default: arrows only\nmove focus; Enter, Space or a click selects. `activation=\"automatic\"`\nkeeps the earlier behaviour of selecting a tab when it receives focus.",
           "name": "UndTabs",
           "cssProperties": [
             {
@@ -66936,7 +67078,7 @@
               "type": {
                 "text": "'nav' | 'tabs' | undefined"
               },
-              "description": "`nav`: a navigation landmark of buttons marked with `aria-current`\n(Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`\nwhen the element has `und-tab-panel` children, otherwise `nav`.",
+              "description": "`nav`: a navigation landmark of buttons marked with `aria-current`\n(the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`\nwhen the element has `und-tab-panel` children, otherwise `nav`.",
               "attribute": "pattern",
               "reflects": true
             },
@@ -67166,7 +67308,7 @@
               "type": {
                 "text": "'nav' | 'tabs' | undefined"
               },
-              "description": "`nav`: a navigation landmark of buttons marked with `aria-current`\n(Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`\nwhen the element has `und-tab-panel` children, otherwise `nav`.",
+              "description": "`nav`: a navigation landmark of buttons marked with `aria-current`\n(the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`\nwhen the element has `und-tab-panel` children, otherwise `nav`.",
               "fieldName": "pattern",
               "attribute": "pattern"
             },
@@ -68106,7 +68248,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -68619,7 +68761,7 @@
               "type": {
                 "text": "'body' | 'large' | 'label' | 'supporting' | 'code' | 'display-1' | 'display-2' | 'display-3' | undefined"
               },
-              "description": "Type role from the Astryx scale; wins over `size`. `body` 14/20,\n`large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code`\n14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular.",
+              "description": "Type role from the type scale; wins over `size`. `body` 14/20,\n`large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code`\n14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular.",
               "attribute": "type",
               "reflects": true
             },
@@ -68743,7 +68885,7 @@
               "type": {
                 "text": "'body' | 'large' | 'label' | 'supporting' | 'code' | 'display-1' | 'display-2' | 'display-3' | undefined"
               },
-              "description": "Type role from the Astryx scale; wins over `size`. `body` 14/20,\n`large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code`\n14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular.",
+              "description": "Type role from the type scale; wins over `size`. `body` 14/20,\n`large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code`\n14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular.",
               "fieldName": "type",
               "attribute": "type"
             },
@@ -68917,7 +69059,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg'"
               },
-              "description": "Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike).",
+              "description": "Size: `lg` adds block padding (`sm` and `md` look alike).",
               "attribute": "size",
               "default": "'md'",
               "reflects": true
@@ -69671,7 +69813,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -69793,7 +69935,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg'"
               },
-              "description": "Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike).",
+              "description": "Size: `lg` adds block padding (`sm` and `md` look alike).",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'"
@@ -71439,7 +71581,7 @@
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
               "privacy": "protected",
-              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (Astryx draws the icon once).",
+              "description": "The status glyph to draw inside the control box: none while a detached\nmessage carries its own icon (the icon shows once).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -74070,7 +74212,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A button that toggles between pressed and unpressed. It is `und-button`\nwith `toggle` always on and the Astryx look: a quiet ghost button that\ntakes a soft neutral fill and a semibold label when pressed (Highlight in\nforced colors). Use it for toolbar actions, view modes and formatting\ncontrols. For an on/off setting use `und-switch`.\n\nSwap icons with `data-when=\"pressed\"` and\n`data-when=\"unpressed\"` on elements in the `start` slot.\n\nEverything else (`size`, `disabled`, `loading`, `href`-less form behaviour,\n`und-pressed-change`, `pressed`, `label` for icon-only use) is inherited\nfrom `und-button`. Inside `und-toggle-button-group` the group owns the\npressed state.",
+          "description": "A button that toggles between pressed and unpressed. It is `und-button`\nwith `toggle` always on: a quiet ghost button that\ntakes a soft neutral fill and a semibold label when pressed (Highlight in\nforced colors). Use it for toolbar actions, view modes and formatting\ncontrols. For an on/off setting use `und-switch`.\n\nSwap icons with `data-when=\"pressed\"` and\n`data-when=\"unpressed\"` on elements in the `start` slot.\n\nEverything else (`size`, `disabled`, `loading`, `href`-less form behaviour,\n`und-pressed-change`, `pressed`, `label` for icon-only use) is inherited\nfrom `und-button`. Inside `und-toggle-button-group` the group owns the\npressed state.",
           "name": "UndToggleButton",
           "slots": [
             {
@@ -77823,7 +77965,7 @@
                   "text": "void"
                 }
               },
-              "description": "A mega panel opens under its button (as Astryx): at most 960px and the\nviewport less a 16px gutter wide, shifted back toward the start when it\nwould cross the viewport's end edge."
+              "description": "A mega panel opens under its button: at most 960px and the\nviewport less a 16px gutter wide, shifted back toward the start when it\nwould cross the viewport's end edge."
             },
             {
               "kind": "method",

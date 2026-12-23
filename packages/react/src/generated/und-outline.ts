@@ -25,7 +25,7 @@ export interface UndOutlineProps
   items?: UndOutlineElement['items'];
   /** The container to scan, as an element. Property only; wins over `target`. */
   targetElement?: UndOutlineElement['targetElement'];
-  /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+  /** Row spacing: `default` or `compact` (half the block padding). */
   density?: UndOutlineElement['density'];
   /** The current section changed while reading or after choosing an entry. */
   onUndCurrentChange?: (event: UndEvent<CustomEvent<unknown>, UndOutlineElement>) => void;

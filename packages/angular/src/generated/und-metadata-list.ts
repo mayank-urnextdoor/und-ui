@@ -68,7 +68,7 @@ export class UndMetadataList {
     return this.#el.showLessLabel;
   }
 
-  /** A title above the list (Astryx `title`); it also names the list. */
+  /** A title above the list; it also names the list. */
   @Input()
   set heading(value: UndMetadataListElement['heading']) {
     this.#el.heading = value;

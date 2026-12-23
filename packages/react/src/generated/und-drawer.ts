@@ -8,7 +8,7 @@ import type { UndDrawer as UndDrawerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndDrawerProps
-  extends Omit<HTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'labelHidden' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
   placement?: UndDrawerElement['placement'];
   /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
@@ -43,6 +43,8 @@ export interface UndDrawerProps
   closeLabel?: UndDrawerElement['closeLabel'];
   /** Hides the close button. Make sure another way to close remains. */
   noCloseButton?: UndDrawerElement['noCloseButton'];
+  /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+  labelHidden?: UndDrawerElement['labelHidden'];
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   returnValue?: UndDrawerElement['returnValue'];
   /** The user asked to open or close the drawer. Cancelable. */

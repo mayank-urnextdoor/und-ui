@@ -25,7 +25,7 @@ export const UndTable = defineComponent({
     stickyHeader: { type: Boolean as PropType<UndTableElement['stickyHeader']>, default: undefined },
     /** Keeps the table without a card even when `framed` is set (the default look since 0.5). */
     bare: { type: Boolean as PropType<UndTableElement['bare']>, default: undefined },
-    /** Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container. */
+    /** Draws a rounded card (border, radius, surface) around the table. Off by default: the table sits on its container. */
     framed: { type: Boolean as PropType<UndTableElement['framed']>, default: undefined },
     /** Keeps the first column visible while the region scrolls horizontally. */
     stickyFirstColumn: { type: Boolean as PropType<UndTableElement['stickyFirstColumn']>, default: undefined },

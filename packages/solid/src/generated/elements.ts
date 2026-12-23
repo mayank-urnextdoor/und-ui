@@ -18,7 +18,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
         variant?: UndAccordionElement['variant'];
         'prop:variant'?: UndAccordionElement['variant'];
-        /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px), as Astryx CollapsibleGroup density. */
+        /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px). */
         density?: UndAccordionElement['density'];
         'prop:density'?: UndAccordionElement['density'];
       };
@@ -56,7 +56,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text of the button that opens the panel on narrow layouts. */
         'toggle-label'?: UndAppShellElement['toggleLabel'];
         'prop:toggleLabel'?: UndAppShellElement['toggleLabel'];
-        /** Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
+        /** Narrow-layout presentation of the panel: `drawer` (default) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
         'mobile-nav'?: UndAppShellElement['mobileNav'];
         'prop:mobileNav'?: UndAppShellElement['mobileNav'];
         'onUnd-panel-toggle'?: (event: CustomEvent<{open: boolean}>) => void;
@@ -153,7 +153,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Color intent. */
         tone?: UndBadgeElement['tone'];
         'prop:tone'?: UndBadgeElement['tone'];
-        /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint (the Astryx look). */
+        /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint. */
         variant?: UndBadgeElement['variant'];
         'prop:variant'?: UndBadgeElement['variant'];
         /** Size of the badge. */
@@ -278,6 +278,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the close button. Make sure another way to close remains. */
         'no-close-button'?: boolean;
         'prop:noCloseButton'?: UndBottomSheetElement['noCloseButton'];
+        /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndBottomSheetElement['labelHidden'];
         /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
         returnValue?: UndBottomSheetElement['returnValue'];
         'prop:returnValue'?: UndBottomSheetElement['returnValue'];
@@ -516,7 +519,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Centers the text too. */
         text?: boolean;
         'prop:text'?: UndCenterElement['text'];
-        /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+        /** Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
         axis?: UndCenterElement['axis'];
         'prop:axis'?: UndCenterElement['axis'];
         /** An inline flex box that centers its content (both axes unless `axis` says otherwise). */
@@ -687,7 +690,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Who the message is from. System messages are centred and muted. */
         variant?: UndChatMessageElement['variant'];
         'prop:variant'?: UndChatMessageElement['variant'];
-        /** Alias of `variant` (the Astryx name): who the message is from. */
+        /** Alias of `variant`: who the message is from. */
         sender?: UndChatMessageElement['sender'];
         'prop:sender'?: UndChatMessageElement['sender'];
         /** Name shown above a composed message. */
@@ -1277,6 +1280,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the close button. Make sure another way to close remains. */
         'no-close-button'?: boolean;
         'prop:noCloseButton'?: UndCommandPaletteElement['noCloseButton'];
+        /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndCommandPaletteElement['labelHidden'];
         /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
         returnValue?: UndCommandPaletteElement['returnValue'];
         'prop:returnValue'?: UndCommandPaletteElement['returnValue'];
@@ -1666,6 +1672,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the close button. Make sure another way to close remains. */
         'no-close-button'?: boolean;
         'prop:noCloseButton'?: UndDialogElement['noCloseButton'];
+        /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndDialogElement['labelHidden'];
         /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
         returnValue?: UndDialogElement['returnValue'];
         'prop:returnValue'?: UndDialogElement['returnValue'];
@@ -1739,6 +1748,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the close button. Make sure another way to close remains. */
         'no-close-button'?: boolean;
         'prop:noCloseButton'?: UndDrawerElement['noCloseButton'];
+        /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndDrawerElement['labelHidden'];
         /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
         returnValue?: UndDrawerElement['returnValue'];
         'prop:returnValue'?: UndDrawerElement['returnValue'];
@@ -1859,7 +1871,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
         columns?: UndGridElement['columns'];
         'prop:columns'?: UndGridElement['columns'];
-        /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`). */
+        /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240`. */
         min?: UndGridElement['min'];
         'prop:min'?: UndGridElement['min'];
         /** Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
@@ -1874,7 +1886,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Cross-axis alignment of the items. */
         'align-items'?: UndGridElement['alignItems'];
         'prop:alignItems'?: UndGridElement['alignItems'];
-        /** Inline-axis alignment of the items in their cells (the Astryx `justify`). */
+        /** Inline-axis alignment of the items in their cells. */
         'justify-items'?: UndGridElement['justifyItems'];
         'prop:justifyItems'?: UndGridElement['justifyItems'];
         /** Back-fills holes left by wide items (visual order may differ from DOM order). */
@@ -2318,6 +2330,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the close button. */
         'close-label'?: UndLightboxElement['closeLabel'];
         'prop:closeLabel'?: UndLightboxElement['closeLabel'];
+        /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndLightboxElement['labelHidden'];
         /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
         returnValue?: UndLightboxElement['returnValue'];
         'prop:returnValue'?: UndLightboxElement['returnValue'];
@@ -2524,7 +2539,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text of the button that hides the extra rows again (localise it). */
         'show-less-label'?: UndMetadataListElement['showLessLabel'];
         'prop:showLessLabel'?: UndMetadataListElement['showLessLabel'];
-        /** A title above the list (Astryx `title`); it also names the list. */
+        /** A title above the list; it also names the list. */
         heading?: UndMetadataListElement['heading'];
         'prop:heading'?: UndMetadataListElement['heading'];
       };
@@ -2541,7 +2556,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the panel's close button. */
         'close-label'?: UndMobileNavElement['closeLabel'];
         'prop:closeLabel'?: UndMobileNavElement['closeLabel'];
-        /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar, as Astryx). */
+        /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar). */
         placement?: UndMobileNavElement['placement'];
         'prop:placement'?: UndMobileNavElement['placement'];
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
@@ -2829,7 +2844,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The container to scan, as an element. Property only; wins over `target`. */
         targetElement?: UndOutlineElement['targetElement'];
         'prop:targetElement'?: UndOutlineElement['targetElement'];
-        /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+        /** Row spacing: `default` or `compact` (half the block padding). */
         density?: UndOutlineElement['density'];
         'prop:density'?: UndOutlineElement['density'];
         'onUnd-current-change'?: (event: CustomEvent<unknown>) => void;
@@ -3882,7 +3897,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Keeps the table without a card even when `framed` is set (the default look since 0.5). */
         bare?: boolean;
         'prop:bare'?: UndTableElement['bare'];
-        /** Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container. */
+        /** Draws a rounded card (border, radius, surface) around the table. Off by default: the table sits on its container. */
         framed?: boolean;
         'prop:framed'?: UndTableElement['framed'];
         /** Keeps the first column visible while the region scrolls horizontally. */
@@ -3916,7 +3931,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
       };
       'und-tabs': SolidJSX.HTMLAttributes<UndTabsElement> & {
-        /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+        /** `nav`: a navigation landmark of buttons marked with `aria-current` (the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
         pattern?: UndTabsElement['pattern'];
         'prop:pattern'?: UndTabsElement['pattern'];
         /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
@@ -3946,7 +3961,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Type scale step. `inherit` keeps the surrounding font size and line height. */
         size?: UndTextElement['size'];
         'prop:size'?: UndTextElement['size'];
-        /** Type role from the Astryx scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
+        /** Type role from the type scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
         type?: UndTextElement['type'];
         'prop:type'?: UndTextElement['type'];
         /** Font weight. Unset keeps the weight of the size. */
@@ -4067,7 +4082,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-textarea': SolidJSX.HTMLAttributes<UndTextareaElement> & {
-        /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
+        /** Size: `lg` adds block padding (`sm` and `md` look alike). */
         size?: UndTextareaElement['size'];
         'prop:size'?: UndTextareaElement['size'];
         /** Shows a character counter in the bottom corner. With `maxlength` it reads "12/200" and turns red at the limit. */

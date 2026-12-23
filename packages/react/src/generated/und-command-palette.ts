@@ -8,7 +8,7 @@ import type { UndCommandPalette as UndCommandPaletteElement } from '@und-ui/core
 import { type UndEvent } from './shared.js';
 
 export interface UndCommandPaletteProps
-  extends Omit<HTMLAttributes<UndCommandPaletteElement>, 'highlightFirst' | 'inline' | 'value' | 'commands' | 'filter' | 'hints' | 'hintItems' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'emptyLabel' | 'hotkey' | 'hotkeyCombo' | 'label' | 'open' | 'modal' | 'variant' | 'purpose' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSelect' | 'onUndQueryChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndCommandPaletteElement>, 'highlightFirst' | 'inline' | 'value' | 'commands' | 'filter' | 'hints' | 'hintItems' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'emptyLabel' | 'hotkey' | 'hotkeyCombo' | 'label' | 'open' | 'modal' | 'variant' | 'purpose' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'labelHidden' | 'returnValue' | 'onUndSelect' | 'onUndQueryChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Inline: starts with the first command active, so Enter runs it straight away (a modal palette always does). */
   highlightFirst?: UndCommandPaletteElement['highlightFirst'];
   /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
@@ -65,6 +65,8 @@ export interface UndCommandPaletteProps
   closeLabel?: UndCommandPaletteElement['closeLabel'];
   /** Hides the close button. Make sure another way to close remains. */
   noCloseButton?: UndCommandPaletteElement['noCloseButton'];
+  /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+  labelHidden?: UndCommandPaletteElement['labelHidden'];
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   returnValue?: UndCommandPaletteElement['returnValue'];
   /** A command was chosen. Cancelable: `preventDefault()` keeps the palette open. */

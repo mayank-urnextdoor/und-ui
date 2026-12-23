@@ -17,7 +17,7 @@ export const UndCenter = defineComponent({
     intrinsic: { type: Boolean as PropType<UndCenterElement['intrinsic']>, default: undefined },
     /** Centers the text too. */
     text: { type: Boolean as PropType<UndCenterElement['text']>, default: undefined },
-    /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+    /** Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
     axis: { type: String as PropType<UndCenterElement['axis']>, default: undefined },
     /** An inline flex box that centers its content (both axes unless `axis` says otherwise). */
     inline: { type: Boolean as PropType<UndCenterElement['inline']>, default: undefined },

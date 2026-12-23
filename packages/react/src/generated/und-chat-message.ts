@@ -11,7 +11,7 @@ export interface UndChatMessageProps
   extends Omit<HTMLAttributes<UndChatMessageElement>, 'variant' | 'sender' | 'name' | 'density' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings' | 'onUndMessageStreaming' | 'onUndMessageComplete'> {
   /** Who the message is from. System messages are centred and muted. */
   variant?: UndChatMessageElement['variant'];
-  /** Alias of `variant` (the Astryx name): who the message is from. */
+  /** Alias of `variant`: who the message is from. */
   sender?: UndChatMessageElement['sender'];
   /** Name shown above a composed message. */
   name?: UndChatMessageElement['name'];

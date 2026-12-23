@@ -86,7 +86,7 @@ export class UndOutline {
     return this.#el.targetElement;
   }
 
-  /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+  /** Row spacing: `default` or `compact` (half the block padding). */
   @Input()
   set density(value: UndOutlineElement['density']) {
     this.#el.density = value;

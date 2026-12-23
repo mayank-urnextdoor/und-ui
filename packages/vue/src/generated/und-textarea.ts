@@ -11,7 +11,7 @@ export const UndTextarea = defineComponent({
   name: 'UndTextarea',
   props: {
     ...nativeListenerProps,
-    /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
+    /** Size: `lg` adds block padding (`sm` and `md` look alike). */
     size: { type: String as PropType<UndTextareaElement['size']>, default: undefined },
     /** Shows a character counter in the bottom corner. With `maxlength` it reads "12/200" and turns red at the limit. */
     showCount: { type: Boolean as PropType<UndTextareaElement['showCount']>, default: undefined },

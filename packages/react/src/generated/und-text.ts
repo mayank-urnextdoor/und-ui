@@ -10,7 +10,7 @@ export interface UndTextProps
   extends Omit<HTMLAttributes<UndTextElement>, 'size' | 'type' | 'weight' | 'tone' | 'align' | 'textWrap' | 'strikethrough' | 'tabular' | 'lines' | 'block'> {
   /** Type scale step. `inherit` keeps the surrounding font size and line height. */
   size?: UndTextElement['size'];
-  /** Type role from the Astryx scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
+  /** Type role from the type scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
   type?: UndTextElement['type'];
   /** Font weight. Unset keeps the weight of the size. */
   weight?: UndTextElement['weight'];

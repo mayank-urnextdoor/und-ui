@@ -27,7 +27,7 @@ export const UndOutline = defineComponent({
     items: { type: null as unknown as PropType<UndOutlineElement['items']>, default: undefined },
     /** The container to scan, as an element. Property only; wins over `target`. */
     targetElement: { type: null as unknown as PropType<UndOutlineElement['targetElement']>, default: undefined },
-    /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+    /** Row spacing: `default` or `compact` (half the block padding). */
     density: { type: String as PropType<UndOutlineElement['density']>, default: undefined },
   },
   emits: {

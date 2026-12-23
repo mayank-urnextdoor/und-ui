@@ -21,7 +21,7 @@ export interface UndAppShellProps
   skipLabel?: UndAppShellElement['skipLabel'];
   /** Text of the button that opens the panel on narrow layouts. */
   toggleLabel?: UndAppShellElement['toggleLabel'];
-  /** Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
+  /** Narrow-layout presentation of the panel: `drawer` (default) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
   mobileNav?: UndAppShellElement['mobileNav'];
   /** The panel was opened or closed on a narrow layout. */
   onUndPanelToggle?: (event: UndEvent<CustomEvent<{open: boolean}>, UndAppShellElement>) => void;

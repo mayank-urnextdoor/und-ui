@@ -32,7 +32,7 @@ export class UndAccordion {
     return this.#el.variant;
   }
 
-  /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px), as Astryx CollapsibleGroup density. */
+  /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px). */
   @Input()
   set density(value: UndAccordionElement['density']) {
     this.#el.density = value;

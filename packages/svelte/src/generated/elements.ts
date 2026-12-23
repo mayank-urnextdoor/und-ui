@@ -15,7 +15,7 @@ declare module 'svelte/elements' {
       type?: UndAccordionElement['type'];
       /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
       variant?: UndAccordionElement['variant'];
-      /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px), as Astryx CollapsibleGroup density. */
+      /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px). */
       density?: UndAccordionElement['density'];
     };
     'und-alert': Omit<SvelteHTMLAttributes<UndAlertElement>, 'tone' | 'live' | 'dismissible' | 'dismissLabel' | 'dismiss-label'> & {
@@ -43,7 +43,7 @@ declare module 'svelte/elements' {
       skipLabel?: UndAppShellElement['skipLabel'];
       /** Text of the button that opens the panel on narrow layouts. */
       toggleLabel?: UndAppShellElement['toggleLabel'];
-      /** Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
+      /** Narrow-layout presentation of the panel: `drawer` (default) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
       mobileNav?: UndAppShellElement['mobileNav'];
       'panel-role'?: UndAppShellElement['panelRole'];
       'panel-label'?: UndAppShellElement['panelLabel'];
@@ -120,7 +120,7 @@ declare module 'svelte/elements' {
     'und-badge': Omit<SvelteHTMLAttributes<UndBadgeElement>, 'tone' | 'variant' | 'size' | 'dot' | 'color'> & {
       /** Color intent. */
       tone?: UndBadgeElement['tone'];
-      /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint (the Astryx look). */
+      /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint. */
       variant?: UndBadgeElement['variant'];
       /** Size of the badge. */
       size?: UndBadgeElement['size'];
@@ -165,7 +165,7 @@ declare module 'svelte/elements' {
       /** URL of the source, set on the `blockquote`. Only http(s), mailto, tel and relative URLs are used; anything else is dropped. */
       cite?: UndBlockquoteElement['cite'];
     };
-    'und-bottom-sheet': Omit<SvelteHTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap-points' | 'snap' | 'height' | 'handleLabel' | 'handle-label' | 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-bottom-sheet': Omit<SvelteHTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap-points' | 'snap' | 'height' | 'handleLabel' | 'handle-label' | 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'labelHidden' | 'label-hidden' | 'returnValue'> & {
       /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
       snapPoints?: UndBottomSheetElement['snapPoints'];
       /** Index into `snap-points` of the current height. */
@@ -208,6 +208,8 @@ declare module 'svelte/elements' {
       closeLabel?: UndBottomSheetElement['closeLabel'];
       /** Hides the close button. Make sure another way to close remains. */
       noCloseButton?: UndBottomSheetElement['noCloseButton'];
+      /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+      labelHidden?: UndBottomSheetElement['labelHidden'];
       /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
       returnValue?: UndBottomSheetElement['returnValue'];
       'snap-points'?: UndBottomSheetElement['snapPoints'];
@@ -218,6 +220,7 @@ declare module 'svelte/elements' {
       'initial-focus'?: UndBottomSheetElement['initialFocus'];
       'close-label'?: UndBottomSheetElement['closeLabel'];
       'no-close-button'?: boolean;
+      'label-hidden'?: boolean;
       'onund-snap-change'?: (event: CustomEvent<{ index: number; fraction: number }>) => void;
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
@@ -398,7 +401,7 @@ declare module 'svelte/elements' {
       intrinsic?: UndCenterElement['intrinsic'];
       /** Centers the text too. */
       text?: UndCenterElement['text'];
-      /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+      /** Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
       axis?: UndCenterElement['axis'];
       /** An inline flex box that centers its content (both axes unless `axis` says otherwise). */
       inline?: UndCenterElement['inline'];
@@ -544,7 +547,7 @@ declare module 'svelte/elements' {
     'und-chat-message': Omit<SvelteHTMLAttributes<UndChatMessageElement>, 'variant' | 'sender' | 'name' | 'density' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings'> & {
       /** Who the message is from. System messages are centred and muted. */
       variant?: UndChatMessageElement['variant'];
-      /** Alias of `variant` (the Astryx name): who the message is from. */
+      /** Alias of `variant`: who the message is from. */
       sender?: UndChatMessageElement['sender'];
       /** Name shown above a composed message. */
       name?: UndChatMessageElement['name'];
@@ -935,7 +938,7 @@ declare module 'svelte/elements' {
       'onund-search'?: (event: CustomEvent<unknown>) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-command-palette': Omit<SvelteHTMLAttributes<UndCommandPaletteElement>, 'highlightFirst' | 'highlight-first' | 'inline' | 'value' | 'commands' | 'filter' | 'hints' | 'hintItems' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'search-label' | 'emptyLabel' | 'empty-label' | 'hotkey' | 'hotkeyCombo' | 'hotkey-combo' | 'label' | 'open' | 'modal' | 'variant' | 'purpose' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-command-palette': Omit<SvelteHTMLAttributes<UndCommandPaletteElement>, 'highlightFirst' | 'highlight-first' | 'inline' | 'value' | 'commands' | 'filter' | 'hints' | 'hintItems' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'search-label' | 'emptyLabel' | 'empty-label' | 'hotkey' | 'hotkeyCombo' | 'hotkey-combo' | 'label' | 'open' | 'modal' | 'variant' | 'purpose' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'labelHidden' | 'label-hidden' | 'returnValue'> & {
       /** Inline: starts with the first command active, so Enter runs it straight away (a modal palette always does). */
       highlightFirst?: UndCommandPaletteElement['highlightFirst'];
       /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
@@ -992,6 +995,8 @@ declare module 'svelte/elements' {
       closeLabel?: UndCommandPaletteElement['closeLabel'];
       /** Hides the close button. Make sure another way to close remains. */
       noCloseButton?: UndCommandPaletteElement['noCloseButton'];
+      /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+      labelHidden?: UndCommandPaletteElement['labelHidden'];
       /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
       returnValue?: UndCommandPaletteElement['returnValue'];
       'highlight-first'?: boolean;
@@ -1004,6 +1009,7 @@ declare module 'svelte/elements' {
       'initial-focus'?: UndCommandPaletteElement['initialFocus'];
       'close-label'?: UndCommandPaletteElement['closeLabel'];
       'no-close-button'?: boolean;
+      'label-hidden'?: boolean;
       'onund-select'?: (event: CustomEvent<{ value: string; label: string }>) => void;
       'onund-query-change'?: (event: CustomEvent<{ query: string }>) => void;
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
@@ -1265,7 +1271,7 @@ declare module 'svelte/elements' {
       'week-start'?: UndDateTimeInputElement['weekStart'];
       'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
     };
-    'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'labelHidden' | 'label-hidden' | 'returnValue'> & {
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
       open?: UndDialogElement['open'];
       /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
@@ -1298,6 +1304,8 @@ declare module 'svelte/elements' {
       closeLabel?: UndDialogElement['closeLabel'];
       /** Hides the close button. Make sure another way to close remains. */
       noCloseButton?: UndDialogElement['noCloseButton'];
+      /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+      labelHidden?: UndDialogElement['labelHidden'];
       /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
       returnValue?: UndDialogElement['returnValue'];
       'header-divider'?: boolean;
@@ -1306,6 +1314,7 @@ declare module 'svelte/elements' {
       'initial-focus'?: UndDialogElement['initialFocus'];
       'close-label'?: UndDialogElement['closeLabel'];
       'no-close-button'?: boolean;
+      'label-hidden'?: boolean;
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
       'onund-after-close'?: (event: CustomEvent<undefined>) => void;
@@ -1321,7 +1330,7 @@ declare module 'svelte/elements' {
       decorative?: UndDividerElement['decorative'];
       'full-bleed'?: boolean;
     };
-    'und-drawer': Omit<SvelteHTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-drawer': Omit<SvelteHTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'labelHidden' | 'label-hidden' | 'returnValue'> & {
       /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
       placement?: UndDrawerElement['placement'];
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
@@ -1356,6 +1365,8 @@ declare module 'svelte/elements' {
       closeLabel?: UndDrawerElement['closeLabel'];
       /** Hides the close button. Make sure another way to close remains. */
       noCloseButton?: UndDrawerElement['noCloseButton'];
+      /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+      labelHidden?: UndDrawerElement['labelHidden'];
       /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
       returnValue?: UndDrawerElement['returnValue'];
       'header-divider'?: boolean;
@@ -1364,6 +1375,7 @@ declare module 'svelte/elements' {
       'initial-focus'?: UndDrawerElement['initialFocus'];
       'close-label'?: UndDrawerElement['closeLabel'];
       'no-close-button'?: boolean;
+      'label-hidden'?: boolean;
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
       'onund-after-close'?: (event: CustomEvent<undefined>) => void;
@@ -1458,7 +1470,7 @@ declare module 'svelte/elements' {
     'und-grid': Omit<SvelteHTMLAttributes<UndGridElement>, 'columns' | 'min' | 'gap' | 'rowGap' | 'row-gap' | 'columnGap' | 'column-gap' | 'alignItems' | 'align-items' | 'justifyItems' | 'justify-items' | 'dense' | 'maxColumns' | 'max-columns' | 'repeat' | 'rowHeight' | 'row-height'> & {
       /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
       columns?: UndGridElement['columns'];
-      /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`). */
+      /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240`. */
       min?: UndGridElement['min'];
       /** Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
       gap?: UndGridElement['gap'];
@@ -1468,7 +1480,7 @@ declare module 'svelte/elements' {
       columnGap?: UndGridElement['columnGap'];
       /** Cross-axis alignment of the items. */
       alignItems?: UndGridElement['alignItems'];
-      /** Inline-axis alignment of the items in their cells (the Astryx `justify`). */
+      /** Inline-axis alignment of the items in their cells. */
       justifyItems?: UndGridElement['justifyItems'];
       /** Back-fills holes left by wide items (visual order may differ from DOM order). */
       dense?: UndGridElement['dense'];
@@ -1758,7 +1770,7 @@ declare module 'svelte/elements' {
       'start-resizable'?: boolean;
       'end-resizable'?: boolean;
     };
-    'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'returnValue'> & {
+    'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'header-divider' | 'presentation' | 'width' | 'maxHeight' | 'max-height' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'labelHidden' | 'label-hidden' | 'returnValue'> & {
       /** The images, instead of `<img>` children. */
       images?: UndLightboxElement['images'];
       /** Index of the shown image. */
@@ -1809,6 +1821,8 @@ declare module 'svelte/elements' {
       initialFocus?: UndLightboxElement['initialFocus'];
       /** Accessible name of the close button. */
       closeLabel?: UndLightboxElement['closeLabel'];
+      /** Keeps the title as the accessible name but hides it from view, for content that brings its own heading. Without a close button the header then takes no space. */
+      labelHidden?: UndLightboxElement['labelHidden'];
       /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
       returnValue?: UndLightboxElement['returnValue'];
       'previous-label'?: UndLightboxElement['previousLabel'];
@@ -1821,6 +1835,7 @@ declare module 'svelte/elements' {
       closedby?: UndLightboxElement['closedBy'];
       'initial-focus'?: UndLightboxElement['initialFocus'];
       'close-label'?: UndLightboxElement['closeLabel'];
+      'label-hidden'?: boolean;
       'onund-index-change'?: (event: CustomEvent<{ index: number }>) => void;
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
@@ -1977,7 +1992,7 @@ declare module 'svelte/elements' {
       showMoreLabel?: UndMetadataListElement['showMoreLabel'];
       /** Text of the button that hides the extra rows again (localise it). */
       showLessLabel?: UndMetadataListElement['showLessLabel'];
-      /** A title above the list (Astryx `title`); it also names the list. */
+      /** A title above the list; it also names the list. */
       heading?: UndMetadataListElement['heading'];
       'max-items'?: UndMetadataListElement['maxItems'];
       'show-more-label'?: UndMetadataListElement['showMoreLabel'];
@@ -1992,7 +2007,7 @@ declare module 'svelte/elements' {
       toggleLabel?: UndMobileNavElement['toggleLabel'];
       /** Accessible name of the panel's close button. */
       closeLabel?: UndMobileNavElement['closeLabel'];
-      /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar, as Astryx). */
+      /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar). */
       placement?: UndMobileNavElement['placement'];
       'toggle-label'?: UndMobileNavElement['toggleLabel'];
       'close-label'?: UndMobileNavElement['closeLabel'];
@@ -2219,7 +2234,7 @@ declare module 'svelte/elements' {
       items?: UndOutlineElement['items'];
       /** The container to scan, as an element. Property only; wins over `target`. */
       targetElement?: UndOutlineElement['targetElement'];
-      /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+      /** Row spacing: `default` or `compact` (half the block padding). */
       density?: UndOutlineElement['density'];
       'min-level'?: UndOutlineElement['minLevel'];
       'max-level'?: UndOutlineElement['maxLevel'];
@@ -3041,7 +3056,7 @@ declare module 'svelte/elements' {
       stickyHeader?: UndTableElement['stickyHeader'];
       /** Keeps the table without a card even when `framed` is set (the default look since 0.5). */
       bare?: UndTableElement['bare'];
-      /** Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container. */
+      /** Draws a rounded card (border, radius, surface) around the table. Off by default: the table sits on its container. */
       framed?: UndTableElement['framed'];
       /** Keeps the first column visible while the region scrolls horizontally. */
       stickyFirstColumn?: UndTableElement['stickyFirstColumn'];
@@ -3075,7 +3090,7 @@ declare module 'svelte/elements' {
       'onund-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
     };
     'und-tabs': Omit<SvelteHTMLAttributes<UndTabsElement>, 'pattern' | 'layout' | 'size' | 'value' | 'orientation' | 'activation' | 'label' | 'divider'> & {
-      /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+      /** `nav`: a navigation landmark of buttons marked with `aria-current` (the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
       pattern?: UndTabsElement['pattern'];
       /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
       layout?: UndTabsElement['layout'];
@@ -3096,7 +3111,7 @@ declare module 'svelte/elements' {
     'und-text': Omit<SvelteHTMLAttributes<UndTextElement>, 'size' | 'type' | 'weight' | 'tone' | 'align' | 'textWrap' | 'text-wrap' | 'strikethrough' | 'tabular' | 'lines' | 'block'> & {
       /** Type scale step. `inherit` keeps the surrounding font size and line height. */
       size?: UndTextElement['size'];
-      /** Type role from the Astryx scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
+      /** Type role from the type scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
       type?: UndTextElement['type'];
       /** Font weight. Unset keeps the weight of the size. */
       weight?: UndTextElement['weight'];
@@ -3190,7 +3205,7 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
     };
     'und-textarea': Omit<SvelteHTMLAttributes<UndTextareaElement>, 'size' | 'showCount' | 'show-count' | 'value' | 'defaultValue' | 'default-value' | 'rows' | 'autoResize' | 'auto-resize' | 'resize' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'loading' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
-      /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
+      /** Size: `lg` adds block padding (`sm` and `md` look alike). */
       size?: UndTextareaElement['size'];
       /** Shows a character counter in the bottom corner. With `maxlength` it reads "12/200" and turns red at the limit. */
       showCount?: UndTextareaElement['showCount'];

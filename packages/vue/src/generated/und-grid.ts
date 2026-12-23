@@ -13,7 +13,7 @@ export const UndGrid = defineComponent({
     ...nativeListenerProps,
     /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
     columns: { type: String as PropType<UndGridElement['columns']>, default: undefined },
-    /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`). */
+    /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240`. */
     min: { type: null as unknown as PropType<UndGridElement['min']>, default: undefined },
     /** Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
     gap: { type: String as PropType<UndGridElement['gap']>, default: undefined },
@@ -23,7 +23,7 @@ export const UndGrid = defineComponent({
     columnGap: { type: String as PropType<UndGridElement['columnGap']>, default: undefined },
     /** Cross-axis alignment of the items. */
     alignItems: { type: String as PropType<UndGridElement['alignItems']>, default: undefined },
-    /** Inline-axis alignment of the items in their cells (the Astryx `justify`). */
+    /** Inline-axis alignment of the items in their cells. */
     justifyItems: { type: String as PropType<UndGridElement['justifyItems']>, default: undefined },
     /** Back-fills holes left by wide items (visual order may differ from DOM order). */
     dense: { type: Boolean as PropType<UndGridElement['dense']>, default: undefined },
