@@ -23,6 +23,13 @@ props:
     default: info
     attribute: purpose
     description: 'How it can be dismissed: info (Escape, backdrop, close button), form (Escape and close button only) or required (no close button; Escape and backdrop do nothing). An explicit closedby wins.'
+  presentation:
+    type: enum
+    values: [dialog, adaptive, bottom-sheet]
+    default: dialog
+    attribute: presentation
+    description: 'dialog is a centred window; bottom-sheet rises from the bottom edge with a grab handle and no close button; adaptive is a bottom sheet on touch-first screens up to 1024px (coarse pointer, no hover) and a dialog elsewhere.'
+    platforms: [web]
   inline:
     type: boolean
     default: false
