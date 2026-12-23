@@ -61,7 +61,7 @@ export const bottomSheetStyles = css`
     }
 
     .header {
-      padding-block-start: var(--und-space-4, 1rem);
+      padding-block-start: calc(var(--und-space-4, 1rem) - 2px);
       touch-action: none;
     }
 
