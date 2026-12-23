@@ -15,7 +15,9 @@
  *
  * Leave out the regions you do not need. Modifiers: --auto (grows with its
  * content), --dividers. Set --und-layout-content-width on the layout to align
- * the header, content and footer to a width.
+ * the header, content and footer to a width, and add --content-width (as the
+ * element's content-width attribute does) so the middle row sizes from its
+ * container rather than its text.
  */
 @layer und.components {
   .und-layout {
@@ -71,6 +73,10 @@
     display: flex;
     flex: 1;
     min-block-size: 0;
+  }
+
+  .und-layout--content-width .und-layout__middle {
+    container-type: inline-size;
   }
 
   .und-layout__panel {

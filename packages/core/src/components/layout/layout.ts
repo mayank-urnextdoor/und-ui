@@ -69,10 +69,15 @@ export class UndLayout extends UndElement {
   static override styles = css`
     @layer und.components {
       :host {
-        --_pad: var(--und-layout-padding, var(--und-container-inset, var(--und-space-4, 1rem)));
+        /* Inside a card the layout bleeds over the card border too (the full
+           padding token, border included), so a full-bleed region meets the edge. */
+        --_pad: var(
+          --und-layout-padding,
+          var(--und-container-pad, var(--und-container-inset, var(--und-space-4, 1rem)))
+        );
         /* Between regions the gap is the full container padding; the outer edges lose the card border. */
         --_pin: var(--und-layout-padding, var(--und-container-pad, var(--_pad)));
-        --_bleed: var(--und-container-inset, 0px);
+        --_bleed: var(--und-container-pad, var(--und-container-inset, 0px));
         --_cw: var(--und-layout-content-width, 100%);
         --_line: var(--und-layout-divider-color, var(--und-border-subtle, #d9d9e0));
 
@@ -111,6 +116,7 @@ export class UndLayout extends UndElement {
 
       .layout {
         --und-container-inset: 0px;
+        --und-container-pad: 0px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -174,6 +180,13 @@ export class UndLayout extends UndElement {
         display: flex;
         flex: 1;
         min-block-size: 0;
+      }
+
+      /* With a content width the middle row sizes from its container, not its
+         content: in a shrink-to-fit parent the layout takes the width of its
+         header and footer, and long text wraps inside it. */
+      :host([content-width]) .middle {
+        container-type: inline-size;
       }
 
       /* Holds the handle's line until it loads (on first use). */

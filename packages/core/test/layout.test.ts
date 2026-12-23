@@ -175,7 +175,7 @@ describe('und-layout resizable panels', () => {
     expect(layout.shadowRoot!.querySelector('und-resize-handle')).toBeNull();
   });
 
-  it('lets the content run edge to edge with content-padding="0" and bleeds out of a card', async () => {
+  it('lets the content run edge to edge with content-padding="0" and bleeds over the card border', async () => {
     const el = await fixture<UndLayout>(
       html`<und-card style="width:300px"
         ><und-layout height="auto" content-padding="0" dividers
@@ -189,7 +189,24 @@ describe('und-layout resizable panels', () => {
     const content = layout.shadowRoot!.querySelector('.content') as HTMLElement;
     expect(getComputedStyle(content).paddingLeft).toBe('0px');
     const header = layout.shadowRoot!.querySelector('.header') as HTMLElement;
-    expect(getComputedStyle(header).paddingLeft).toBe('11px');
-    expect(layout.getBoundingClientRect().width).toBe(298);
+    // The full padding token (border included): the header text keeps the card's inset.
+    expect(getComputedStyle(header).paddingLeft).toBe('12px');
+    expect(layout.getBoundingClientRect().width).toBe(300);
+  });
+
+  it('with content-width, sizes from its container: in a shrink-to-fit parent it takes the header width', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="display:inline-block">
+        <und-layout content-width="360px" height="auto"
+          ><span slot="header" style="display:inline-block;inline-size:150px">Head</span>
+          <p>${'Long body text that would otherwise widen the layout. '.repeat(6)}</p></und-layout
+        >
+      </div>`,
+    );
+    const layout = wrapper.querySelector<UndLayout>('und-layout')!;
+    await layout.updateComplete;
+    const middle = layout.shadowRoot!.querySelector('.middle') as HTMLElement;
+    expect(getComputedStyle(middle).containerType).toBe('inline-size');
+    expect(Math.round(layout.getBoundingClientRect().width)).toBe(150 + 2 * 16);
   });
 });
