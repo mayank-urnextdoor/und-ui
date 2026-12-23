@@ -113,7 +113,7 @@ describe('und-dialog', () => {
     ]);
   });
 
-  it('focuses the title by default, as Astryx does, then Tab reaches the controls', async () => {
+  it('focuses the title by default, then Tab reaches the controls', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       page(
         html`<und-dialog id="dlg" label="Edit profile">

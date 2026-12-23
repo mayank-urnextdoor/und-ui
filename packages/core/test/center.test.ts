@@ -41,7 +41,7 @@ describe('und-center', () => {
     expect(getComputedStyle(el).textAlign).toBe('center');
   });
 
-  it('centers on both axes with axis (Astryx Center)', async () => {
+  it('centers on both axes with axis', async () => {
     const wrapper = await mount(
       html`<und-center axis="both" style="block-size:200px"
         ><span style="display:block;inline-size:100px;block-size:40px">x</span></und-center

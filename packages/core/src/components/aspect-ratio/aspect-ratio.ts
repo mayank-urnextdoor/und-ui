@@ -17,7 +17,7 @@ const RATIO = /^(\d+(?:\.\d+)?)\s*(?:[/:]\s*(\d+(?:\.\d+)?))?$/;
  * plain CSS and work before the element upgrades; any other ratio is
  * applied by script.
  *
- * As in the Astryx AspectRatio, `shape="ellipse"` clips the box to an
+ * `shape="ellipse"` clips the box to an
  * ellipse (a circle at `1/1`) and `fit="center"` keeps the child at its
  * natural size, centered.
  *

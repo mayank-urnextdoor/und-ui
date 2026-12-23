@@ -31,7 +31,7 @@ describe('und-stack', () => {
     expect(style.flexWrap).toBe('wrap');
   });
 
-  it('maps h-align and v-align to the axes of the direction (Astryx)', async () => {
+  it('maps h-align and v-align to the axes of the direction', async () => {
     const row = await fixture<UndStack>(
       html`<und-stack direction="horizontal" h-align="between" v-align="center"
         >${items}</und-stack

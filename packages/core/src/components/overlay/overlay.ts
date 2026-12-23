@@ -117,7 +117,7 @@ export class UndOverlay extends UndElement {
       }
 
       /* Revealed on hover or focus: faded and clipped but still focusable, so
-         keyboard focus can reach the content and reveal it (as Astryx). */
+         keyboard focus can reach the content and reveal it. */
       :host([show-on]:not([show-on='always']):not([open])) .scrim {
         opacity: 0;
         clip-path: inset(50%);

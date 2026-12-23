@@ -87,7 +87,7 @@ export const textStyles = css`
       --_lh: 1.6667;
       --_lh-indic: var(--und-text-caption-lh-indic, 1.8);
       --_weight: var(--und-font-weight-regular, 400);
-      /* Astryx: supporting text defaults to the secondary tone; a tone overrides it. */
+      /* Supporting text defaults to the secondary tone; a tone overrides it. */
       --_color: var(--und-fg-muted, #445564);
     }
 

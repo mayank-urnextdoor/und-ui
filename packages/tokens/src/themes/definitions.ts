@@ -1,6 +1,6 @@
 /**
- * The UND UI themes: the default (Neutral, the look of the Astryx docs), Nabh
- * (the Astryx bare defaults), the six original themes (report section 7) and
+ * The UND UI themes: the default (Neutral), Nabh
+ * (bare defaults), the six original themes (report section 7) and
  * the other ported themes (Stone, Butter, Chocolate, Gothic, Matcha, Y2K).
  *
  * A theme is a small seed object; the generator turns it into a DTCG override

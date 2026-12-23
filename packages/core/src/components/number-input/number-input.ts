@@ -309,7 +309,7 @@ export class UndNumberInput extends UndFieldElement {
     this.#box = box;
     this.#decrease = this.#createButton('−', -1);
     this.#increase = this.#createButton('+', 1);
-    // Astryx layout: one stepper column at the end, increase on top (CSS
+    // Layout: one stepper column at the end, increase on top (CSS
     // reverses the order; DOM order stays decrease, increase).
     const units = createPart('span', 'und-number-input__units', 'units');
     units.hidden = true;

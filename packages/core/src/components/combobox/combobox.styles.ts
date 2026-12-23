@@ -196,7 +196,7 @@ export const comboboxStyles = [
     }
   `,
   // Unlayered, like the shared popup rule it overrides: the listbox carries
-  // the inset, so it is the popup's full surface (as in Astryx).
+  // the inset, so it is the popup's full surface.
   css`
     .popup {
       padding: 0;

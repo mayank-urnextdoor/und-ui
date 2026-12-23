@@ -75,8 +75,8 @@ export const formLayoutStyles = css`
     /*
    * direction="horizontal-labels" with field elements (und-text-field,
    * und-textarea, und-number-input, und-select...): one grid for the whole
-   * form, labels in an auto-width column (Astryx), each field's parts placed
-   * through subgrids. Collapses to one column on narrow viewports (480px, as Astryx).
+   * form, labels in an auto-width column, each field's parts placed
+   * through subgrids. Collapses to one column on narrow viewports (480px).
    */
     und-form-layout[direction='horizontal-labels'] > und-select > * {
       grid-column: 2;

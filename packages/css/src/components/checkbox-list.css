@@ -51,13 +51,13 @@
     transition: background-color var(--und-motion-hover, 95ms) var(--und-ease-enter, ease);
   }
 
-  /* With dividers, rows divide with a hairline; the last row has none (Astryx ListItem). */
+  /* With dividers, rows divide with a hairline; the last row has none. */
   :is(.und-checkbox-list--dividers, und-checkbox-list[dividers]) .und-checkbox {
     border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d2d4dc);
     border-radius: 0;
   }
 
-  /* Without dividers, rows sit 2px apart with rounded corners (Astryx List). */
+  /* Without dividers, rows sit 2px apart with rounded corners. */
   .und-checkbox-list:not(.und-checkbox-list--dividers) .und-checkbox-list__items {
     gap: var(--und-checkbox-list-gap, 2px);
   }
@@ -104,8 +104,8 @@
     z-index: 1;
   }
 
-  /* A disabled row dims its control and label (Astryx: 0.5). Astryx also fades the description;
-     ours stays readable (AA 1.4.3), a deliberate deviation. */
+  /* A disabled row dims its control and label (0.5); the description
+     stays readable (AA 1.4.3). */
   :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:has(.und-checkbox__input:disabled) {
     background: transparent;
     opacity: 1;

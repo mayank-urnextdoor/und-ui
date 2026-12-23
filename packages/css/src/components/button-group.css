@@ -51,7 +51,7 @@
     gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem));
   }
 
-  /* Astryx spaces toggle buttons 4px apart, each with its own rounded corners. */
+  /* Toggle buttons sit 4px apart, each with its own rounded corners. */
   .und-toggle-button-group.und-button-group--separated {
     gap: var(--und-button-group-gap, var(--und-space-1, 0.25rem));
   }

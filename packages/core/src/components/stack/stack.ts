@@ -3,7 +3,7 @@ import { css, html, unsafeCSS, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { paddingRules, spaceRules } from '../shared/layout.js';
 
-/** `row`/`column`, or the Astryx names `horizontal`/`vertical`. */
+/** `row`/`column`, or the aliases `horizontal`/`vertical`. */
 export type StackDirection = 'column' | 'row' | 'vertical' | 'horizontal';
 export type StackAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
 export type StackJustify = 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly';
@@ -28,7 +28,7 @@ const CROSS: Record<string, string> = {
 };
 
 /**
- * `h-align` and `v-align` follow the direction, as in Astryx: in a row,
+ * `h-align` and `v-align` follow the direction: in a row,
  * `h-align` is the main axis (justify-content) and `v-align` the cross axis
  * (align-items); in a column it is the other way round.
  */
@@ -61,7 +61,7 @@ const wrapConverter = {
  * default (a vertical stack); `direction="row"` (or `horizontal`) makes a
  * horizontal stack. Pure layout: it adds no role and no semantics.
  *
- * The API follows the Astryx Stack, HStack and VStack: `h-align` and
+ * `h-align` and
  * `v-align` align on the physical axes whatever the direction, the padding
  * attributes take the spacing scale per axis or side, and `scrollable` lets
  * it scroll.

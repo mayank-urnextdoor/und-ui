@@ -23,7 +23,7 @@ export const collapsibleStyles = css`
 export const collapsibleLightStyles = unsafeCSS(
   `${accordionLightStyles.cssText.replaceAll(':where(und-accordion)', ':where(und-collapsible)')}
   @layer und.components {
-    /* Astryx's Collapsible chevron is the 20px icon: an 11px glyph with a
+    /* The chevron is the 20px icon: an 11px glyph with a
        2px stroke, in the same 17px slot. */
     :where(und-collapsible) > details > summary::after {
       inline-size: calc(var(--_chev) * 0.46);

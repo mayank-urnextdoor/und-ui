@@ -24,7 +24,7 @@ export class UndGridItem extends UndElement {
 
   static override styles = css`
     @layer und.components {
-      /* Astryx GridSpan: the cell fills its track and stretches its content. */
+      /* Grid span: the cell fills its track and stretches its content. */
       :host {
         display: grid;
         grid-template-columns: minmax(0, 1fr);

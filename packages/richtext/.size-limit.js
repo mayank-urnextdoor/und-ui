@@ -16,7 +16,7 @@ export default [
     import: '*',
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 11.10 kB measured (wave 5 integration, Astryx toolbar), plus ~3%.
+    // 11.10 kB measured (wave 5 integration, toolbar), plus ~3%.
     limit: '11.44 kB',
   },
   {

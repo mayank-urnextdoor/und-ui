@@ -57,7 +57,7 @@ describe('und-aspect-ratio', () => {
     await expectNoAxeViolations(el);
   });
 
-  it('clips to an ellipse and centers a child at its natural size (Astryx)', async () => {
+  it('clips to an ellipse and centers a child at its natural size', async () => {
     const el = await fixture<UndAspectRatio>(
       html`<und-aspect-ratio ratio="1/1" shape="ellipse" fit="center" style="inline-size:100px"
         ><span style="display:block;inline-size:20px;block-size:10px">x</span></und-aspect-ratio

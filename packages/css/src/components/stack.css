@@ -8,8 +8,8 @@
  *
  * Gap modifiers take a space step: .und-stack--gap-0, --gap-0-5, --gap-1,
  * --gap-1-5, --gap-2 ... --gap-32. --horizontal is an alias of --row.
- * --h-* and --v-* align on the physical axes whatever the direction (Astryx
- * hAlign / vAlign). Padding: --padding-N, --padding-inline-N and
+ * --h-* and --v-* align on the physical axes whatever the direction.
+ * Padding: --padding-N, --padding-inline-N and
  * --padding-block-N for N in 0, 0-5, 1, 1-5, 2, 3, 4, 5, 6, 8, 10, 12 (the
  * element also takes per-side padding attributes). --wrap-reverse, --nowrap
  * and --scrollable match the element attributes.

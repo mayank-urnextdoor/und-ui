@@ -113,7 +113,7 @@ export class UndNavMenu extends UndElement {
     getItems: () => this.items,
     orientation: 'vertical',
     getDirection: () => this.#dir.dir,
-    // Disabled rows stay inert but take focus, as in the Astryx menu.
+    // Disabled rows stay inert but take focus.
     isDisabled: () => false,
   });
 

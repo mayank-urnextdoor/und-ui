@@ -148,7 +148,7 @@ export {
   setDateStrings,
   type DateStrings,
 } from './components/shared/date-strings.js';
-// Wave 3: Astryx parity components.
+// Wave 3 components.
 export * from './components/indicator/indicator.js';
 export * from './components/item/item.js';
 export * from './components/layout/layout.js';

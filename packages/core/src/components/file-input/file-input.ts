@@ -23,7 +23,7 @@ export interface FileRejectDetail {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-/** The Astryx upload mark: a tray with an arrow, drawn with DOM calls (no HTML strings). */
+/** The upload mark: a tray with an arrow, drawn with DOM calls (no HTML strings). */
 function createUploadIcon(): SVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('class', 'und-file-input__icon');

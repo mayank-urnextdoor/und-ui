@@ -1,5 +1,5 @@
 /**
- * The CSS-only twins of the wave 3 components ported from Astryx must look
+ * The CSS-only twins of the wave 3 components must look
  * like the elements: the same custom property API and the same computed
  * styles.
  */

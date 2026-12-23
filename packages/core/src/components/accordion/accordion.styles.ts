@@ -37,7 +37,7 @@ export const accordionLightStyles = css`
     }
 
     /* The header text sits on a line box taller than the chevron; negative
-       margins trim it to the chevron's height, as Astryx trims the label. */
+       margins trim it to the chevron's height, trimming the label the same way. */
     :where(und-accordion) > details > summary {
       --_size: var(--und-accordion-font-size, var(--und-type-large-size, 1.0625rem));
       /* The chevron keeps the large type size whatever the header size. */
@@ -83,7 +83,7 @@ export const accordionLightStyles = css`
       display: none;
     }
 
-    /* A chevron drawn at the Astryx icon's size (1em box, 2/24 stroke). */
+    /* A chevron drawn at the icon's size (1em box, 2/24 stroke). */
     :where(und-accordion) > details > summary::after {
       box-sizing: border-box;
       flex: none;

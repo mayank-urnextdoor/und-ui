@@ -16,7 +16,7 @@
  *     </ol>
  *   </nav>
  *
- * .und-outline--compact halves the row padding (Astryx density="compact").
+ * .und-outline--compact halves the row padding.
  */
 @layer und.components {
   .und-outline__title {
@@ -135,7 +135,7 @@
     }
   }
 
-  /* Deeper levels indent inside the row (Astryx: 12, 28, 44, 48 px). */
+  /* Deeper levels indent inside the row (12, 28, 44, 48 px). */
   .und-outline__list .und-outline__list .und-outline__link {
     padding-inline-start: calc(var(--und-space-3, 0.75rem) + var(--und-outline-indent, 1rem));
   }

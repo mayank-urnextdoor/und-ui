@@ -117,7 +117,7 @@ describe('reduced motion loops', () => {
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true),
     );
     const [bar, ring] = wrapper.querySelectorAll('und-progress');
-    // As Astryx, und-spinner keeps turning (one turn in 3s) instead of fading.
+    // und-spinner keeps turning (one turn in 3s) instead of fading.
     const spinner = inner(wrapper.querySelector('und-spinner')!, '[part="base"]');
     await vi.waitFor(() =>
       expect(getComputedStyle(spinner, '::before').animationDuration).toBe('3s'),

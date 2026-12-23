@@ -63,7 +63,7 @@ export const commandPaletteStyles = css`
       color: var(--und-fg-muted, #4b5060);
     }
 
-    /* The palette's only field always holds focus: the caret marks it, no ring (Astryx). */
+    /* The palette's only field always holds focus: the caret marks it, no ring. */
 
     .list {
       flex: 1 1 auto;
@@ -177,7 +177,7 @@ export const commandPaletteStyles = css`
       ${checkGlyph}
     }
 
-    /* A 20px chevron in a 28px trailing slot, so drill-in rows are 44px (Astryx). */
+    /* A 20px chevron in a 28px trailing slot, so drill-in rows are 44px. */
     .submenu {
       flex: none;
       inline-size: 1.25rem;
@@ -194,7 +194,7 @@ export const commandPaletteStyles = css`
       );
     }
 
-    /* The drill-in chevron marks the active row only (Astryx). */
+    /* The drill-in chevron marks the active row only. */
     .option:not([data-active]) > .submenu {
       visibility: hidden;
     }
@@ -258,7 +258,7 @@ export const commandPaletteStyles = css`
     }
 
     @media (pointer: coarse) {
-      /* 16px text on touch: iOS zooms into smaller fields on focus (Astryx 16/24). */
+      /* 16px text on touch: iOS zooms into smaller fields on focus (16/24). */
       .input,
       .option {
         font-size: max(1rem, var(--und-text-body-size, 1rem));

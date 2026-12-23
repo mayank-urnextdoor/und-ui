@@ -54,7 +54,7 @@ const SELECT_ROW = 'input[data-select-row], und-checkbox[data-select-row]';
 const SELECT_ALL = 'input[data-select-all], und-checkbox[data-select-all]';
 const SORT_ICON = '[data-und-sort-icon]';
 const SVG_NS = 'http://www.w3.org/2000/svg';
-/** Readability floors of flexible columns (Astryx DEFAULT_MIN_COLUMN_WIDTH and the width-less floor). */
+/** Readability floors of flexible columns (with and without a width). */
 const FR_COLUMN_FLOOR = 120;
 const PLAIN_COLUMN_FLOOR = 60;
 /** Lucide arrow glyphs (ISC, (c) Lucide Contributors): sorted up, sorted down, sortable. */
@@ -275,7 +275,7 @@ export class UndTable extends UndElement {
 
   /**
    * Draws a rounded card (border, radius, surface) around the table. Off by
-   * default, as in Astryx: the table sits on its container.
+   * default: the table sits on its container.
    * @attr framed
    */
   declare framed: boolean;
@@ -537,11 +537,11 @@ export class UndTable extends UndElement {
 
   /**
    * Column widths from `data-width` on `<col>` elements (or on the last
-   * header row's cells), as Astryx's column widths: `80px` is fixed, `2fr`
+   * header row's cells): `80px` is fixed, `2fr`
    * (or `2`) is a share of the table, `25%` a percentage. Columns without one
    * take `1fr`. Shares become percentages of a fixed table layout, so the
    * table fills its container and the fixed columns keep their size.
-   * As Astryx, the table never gets narrower than its column floors (120px
+   * The table never gets narrower than its column floors (120px
    * for an `fr` column, 60px for a column without a width, pixel columns at
    * their size): below that the scroll container scrolls sideways instead of
    * squeezing the cells. Resizing takes over once the user drags a column.

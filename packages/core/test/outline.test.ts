@@ -153,7 +153,7 @@ describe('und-outline', () => {
     expect(text).not.toMatch(/margin-left|padding-left|border-left/);
     const { el } = await mount('', 'rtl');
     await nextFrame();
-    // Astryx indents inside the row, so the hover fill and the track line up.
+    // Levels indent inside the row, so the hover fill and the track line up.
     const [top, nested] = links(el);
     expect(getComputedStyle(top!).paddingRight).toBe('12px');
     expect(getComputedStyle(nested!).paddingRight).toBe('28px');

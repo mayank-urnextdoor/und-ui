@@ -18,7 +18,7 @@ import { popoverStyles } from './popover.styles.js';
 
 /**
  * Side, plus an alignment: a bare side aligns the popover with the trigger's
- * start edge (Astryx), `-end` with its end edge, `-center` centres it. Start
+ * start edge, `-end` with its end edge, `-center` centres it. Start
  * and end are logical in RTL.
  */
 export type PopoverPlacement =

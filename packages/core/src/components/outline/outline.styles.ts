@@ -6,7 +6,7 @@ import { css } from 'lit';
  * same custom properties; a parity test keeps the two lists in sync and
  * compares computed styles.
  *
- * Astryx look: a thin track runs beside the whole list, the current entry
+ * Look: a thin track runs beside the whole list, the current entry
  * gets a dark bar on that track, entries are 8 px rounded rows with a muted
  * hover fill, and deeper levels indent inside the row.
  */
@@ -136,7 +136,7 @@ export const outlineStyles = css`
       }
     }
 
-    /* Deeper levels indent inside the row (Astryx: 12, 28, 44, 48 px). */
+    /* Deeper levels indent inside the row (12, 28, 44, 48 px). */
     .list .list .link {
       padding-inline-start: calc(var(--und-space-3, 0.75rem) + var(--und-outline-indent, 1rem));
     }

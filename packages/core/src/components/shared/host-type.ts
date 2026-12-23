@@ -1,7 +1,7 @@
 import { css } from 'lit';
 
 /**
- * Base type for component hosts, like the theme root of the Astryx docs: the body face, the
+ * Base type for component hosts, like a theme root: the body face, the
  * body size and line height (14/20 in the palette themes) and the default text colour. Without
  * it a component inherits whatever the page sets (often 16px and `line-height: normal`).
  *

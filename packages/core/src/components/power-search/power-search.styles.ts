@@ -5,7 +5,7 @@ import { controlBox, listboxStyles } from '../listbox/listbox.styles.js';
 /**
  * Shadow styles for `und-power-search`: the field box shares its look with
  * `und-tokenizer` and `und-combobox`; the popup and options come from the
- * shared listbox styles. Tokens follow the Astryx PowerSearch pill: field
+ * shared listbox styles. Tokens are pills: field
  * and operator in the secondary text colour, the value in bold.
  */
 export const powerSearchStyles = [
@@ -147,7 +147,7 @@ export const powerSearchStyles = [
         color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
       }
 
-      /* The Astryx field has no search glyph; show it with ::part(icon).
+      /* The field has no search glyph by default; show it with ::part(icon).
          (Option icons are svg.icon, from the shared listbox styles.) */
       span.icon {
         display: none;

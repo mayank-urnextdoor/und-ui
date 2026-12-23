@@ -20,7 +20,7 @@ export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
 export type DialogClosedBy = 'any' | 'closerequest' | 'none';
 export type DialogPresentation = 'dialog' | 'adaptive' | 'bottom-sheet';
 
-/** Touch-first screens up to lg, where `presentation="adaptive"` becomes a bottom sheet (Astryx). */
+/** Touch-first screens up to lg, where `presentation="adaptive"` becomes a bottom sheet. */
 const SHEET_QUERY = '(max-width: 1024px) and (pointer: coarse) and (hover: none)';
 export type DialogChangeReason =
   'escape' | 'backdrop' | 'outside' | 'close-button' | 'command' | 'form' | 'select' | 'swipe';
@@ -239,7 +239,7 @@ export class UndDialog extends UndElement {
 
   /**
    * Keeps the title as the accessible name but hides it from view, for
-   * content that brings its own heading (as Astryx BottomSheet's `label`).
+   * content that brings its own heading.
    * Without a close button the header then takes no space.
    * @attr label-hidden
    */
@@ -415,7 +415,7 @@ export class UndDialog extends UndElement {
 
   /**
    * Where focus goes on open without `initial-focus` or `[autofocus]`. A
-   * dialog focuses its title (as Astryx does): screen readers start at the
+   * dialog focuses its title: screen readers start at the
    * name and no field shows a focus ring on open. Subclasses that replace
    * the content (search-like dialogs, lightboxes) focus their first control.
    * @internal

@@ -135,7 +135,7 @@ export const tokenStyles = css`
       white-space: nowrap;
     }
 
-    /* A 16px button (Astryx Token); its ::after widens the target to 24px. */
+    /* A 16px button; its ::after widens the target to 24px. */
     .remove {
       position: relative;
       box-sizing: border-box;

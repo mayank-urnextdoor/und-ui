@@ -13,7 +13,7 @@ import { css } from 'lit';
  * Motion: enter over `duration.medium-max` on the standard (enter) curve with
  * scale 0.95 -> 1 and a 16px rise. `motion.dialog-enter` gates it: when that
  * token is 0ms (reduced motion themes, tests) the entry is instant. The scrim
- * appears at once and the dialog closes at once (Astryx); subclasses such as
+ * appears at once and the dialog closes at once; subclasses such as
  * the drawer set their own exit. `@starting-style` drives the entry. The exit keeps the
  * dialog in the top layer with `overlay` + `allow-discrete`, so it only runs
  * where `overlay` is supported; elsewhere the dialog closes instantly.
@@ -34,7 +34,7 @@ export const dialogStyles = css`
         calc(var(--und-motion-dialog-enter, 310ms) * 100),
         var(--und-duration-medium-max, 550ms)
       );
-      /* Astryx closes a dialog at once; drawers and sheets set their own exit. */
+      /* A dialog closes at once; drawers and sheets set their own exit. */
       --_exit: 0ms;
       --_spatial: var(--und-motion-spatial, 1);
       --_shift: calc(16px * var(--_spatial));
@@ -138,7 +138,7 @@ export const dialogStyles = css`
       border-radius: 0;
     }
 
-    /* Bottom sheet presentation (Astryx BottomSheet): full width up to 40rem at the
+    /* Bottom sheet presentation: full width up to 40rem at the
        bottom edge, container-radius top corners, hairline top and side edges, a 24px
        grab zone with a 36x4px handle, rising from below. */
     .dialog.sheet {
@@ -206,14 +206,14 @@ export const dialogStyles = css`
     .title {
       flex: 1 1 auto;
       min-inline-size: 0;
-      /* Centred on the 32px close button, which bleeds 8px above the row (Astryx). */
+      /* Centred on the 32px close button, which bleeds 8px above the row. */
       margin: 2px 0 0;
       font-size: 1.25rem;
       font-weight: var(--und-font-weight-semibold, 600);
       line-height: 1.75rem;
     }
 
-    /* Without the close button the title row keeps its 32px rhythm (Astryx). */
+    /* Without the close button the title row keeps its 32px rhythm. */
     :host(:not([variant='alert'])) .header:not(:has(.close)) .title {
       margin-block-end: 2px;
     }

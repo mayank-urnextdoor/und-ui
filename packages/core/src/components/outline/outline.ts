@@ -151,7 +151,7 @@ export class UndOutline extends UndElement {
   #scanQueued = false;
 
   /**
-   * Row spacing: `default` or `compact` (half the block padding), as in Astryx.
+   * Row spacing: `default` or `compact` (half the block padding).
    * @attr density
    */
   declare density: 'default' | 'compact' | undefined;

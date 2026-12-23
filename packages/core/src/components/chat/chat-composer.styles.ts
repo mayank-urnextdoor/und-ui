@@ -406,7 +406,7 @@ export const chatComposerLightStyles = css`
       caret-color: var(--und-accent-solid, #4a45d1);
       field-sizing: content;
       font: inherit;
-      /* Astryx sets the composer line at 22px. */
+      /* The composer line is 22px. */
       line-height: 1.375rem;
       outline: none;
       resize: none;
@@ -421,7 +421,7 @@ export const chatComposerLightStyles = css`
       cursor: not-allowed;
     }
 
-    /* 16px text on touch screens, so iOS does not zoom on focus (Astryx's
+    /* 16px text on touch screens, so iOS does not zoom on focus (the
        field is 16px there; und-text-field does the same). */
     @media (pointer: coarse) {
       :where(und-chat-composer) > textarea {

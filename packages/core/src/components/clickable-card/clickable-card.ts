@@ -37,7 +37,7 @@ export class UndClickableCard extends UndCard {
     UndCard.styles ?? [],
     css`
       @layer und.components {
-        /* Astryx ClickableCard examples title the card with a level-4 heading: 14/20 bold. */
+        /* The card title is a level-4 heading: 14/20 bold. */
         .heading {
           font-size: var(--und-card-heading-size, var(--und-type-heading-4-size, 0.875rem));
           font-weight: var(--und-type-heading-4-weight, 700);

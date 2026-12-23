@@ -30,7 +30,7 @@ export interface ComputeOverflowInput {
 }
 
 /**
- * How many items stay visible. Ported from Astryx `computeOverflow`
+ * How many items stay visible. Computed by `computeOverflow`
  * (MIT, (c) Meta Platforms, Inc.).
  */
 export function computeVisibleCount(input: ComputeOverflowInput): number {

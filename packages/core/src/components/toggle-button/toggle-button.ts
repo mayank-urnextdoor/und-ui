@@ -5,7 +5,7 @@ import { buttonStyles } from '../button/button.styles.js';
 
 /**
  * A button that toggles between pressed and unpressed. It is `und-button`
- * with `toggle` always on and the Astryx look: a quiet ghost button that
+ * with `toggle` always on: a quiet ghost button that
  * takes a soft neutral fill and a semibold label when pressed (Highlight in
  * forced colors). Use it for toolbar actions, view modes and formatting
  * controls. For an on/off setting use `und-switch`.

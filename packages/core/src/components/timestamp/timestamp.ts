@@ -20,7 +20,7 @@ export type TimestampRelativeStyle = 'long' | 'short' | 'narrow';
 export type TimestampType = 'supporting' | 'body' | 'code' | 'inherit';
 export type TimestampColor = 'secondary' | 'primary' | 'inherit';
 
-/** Named date shapes (Astryx `date_long`, `date_weekday`): "February 19, 2026", "Thu, Feb 19, 2026". */
+/** Named date shapes (`date_long`, `date_weekday`): "February 19, 2026", "Thu, Feb 19, 2026". */
 const DATE_SHAPES: Partial<Record<TimestampFormat, Intl.DateTimeFormatOptions>> = {
   'date-long': { year: 'numeric', month: 'long', day: 'numeric' },
   'date-weekday': { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' },

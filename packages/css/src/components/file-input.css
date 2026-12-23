@@ -1,8 +1,8 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 
 /*
- * .und-file-input: the CSS-only twin of <und-file-input>. One 32px row (Astryx
- * "input" mode): an upload icon and a prompt. A native <input type="file">
+ * .und-file-input: the CSS-only twin of <und-file-input>. One 32px row ("input"
+ * mode): an upload icon and a prompt. A native <input type="file">
  * covers the row invisibly, so a click opens the picker and the input stays
  * the keyboard and screen reader control. Dropping needs the component (or a
  * few lines of script); without JS the row is simply a styled input.

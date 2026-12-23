@@ -51,7 +51,7 @@ describe('und-collapsible', () => {
     expect(document.adoptedStyleSheets).toContain(collapsibleLightStyles.styleSheet);
     const summary = el.querySelector('summary')!;
     expect(getComputedStyle(summary).display).toBe('flex');
-    // Astryx header: 17px type on a 24px line, trimmed to the 17px chevron.
+    // Header: 17px type on a 24px line, trimmed to the 17px chevron.
     expect(getComputedStyle(summary).fontSize).toBe('17px');
     if (matchMedia('(pointer: coarse)').matches) {
       expect(parseFloat(getComputedStyle(summary).minHeight)).toBeGreaterThanOrEqual(44);

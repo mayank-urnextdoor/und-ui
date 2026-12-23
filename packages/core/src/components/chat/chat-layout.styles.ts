@@ -214,7 +214,7 @@ export const chatLayoutStyles = css`
       padding-block-end: var(--und-space-6, 1.5rem);
     }
 
-    /* As in Astryx, the dock keeps room for the scroll button above the composer. */
+    /* The dock keeps room for the scroll button above the composer. */
     .composer.list-mode {
       padding: 0 var(--und-space-3, 0.75rem) var(--und-space-3, 0.75rem);
       border-block-start: calc(var(--und-size-element-md, 2rem) + var(--und-space-3, 0.75rem)) solid

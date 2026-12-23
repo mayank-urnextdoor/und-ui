@@ -12,7 +12,7 @@ const INFO_GLYPH = svg`<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 
 /**
- * A small "i" button with help text. As in Astryx, the text shows like a
+ * A small "i" button with help text. The text shows like a
  * tooltip (an inverted bubble above the button) while the pointer rests on
  * the button or keyboard focus is on it, and a click or tap pins it open until
  * the next click, Escape or a press outside. Unlike a tooltip its content can

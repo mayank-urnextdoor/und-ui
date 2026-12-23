@@ -3,7 +3,7 @@ import { css, html, nothing, svg, type PropertyValues, type TemplateResult } fro
 import { UndElement } from '../../base/UndElement.js';
 import { CLOSE_GLYPH, TONE_GLYPHS, strokeIcon } from '../shared/status-icons.js';
 
-/** Banner glyphs: the shared tone glyphs, with Astryx's circled cross for danger. */
+/** Banner glyphs: the shared tone glyphs, with a circled cross for danger. */
 const BANNER_GLYPHS = {
   ...TONE_GLYPHS,
   danger: svg`<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>`,
@@ -288,7 +288,7 @@ export class UndBanner extends UndElement {
         margin-inline-start: 0;
       }
 
-      /* Like Astryx's end area, the controls sit flush after the message (no gap). */
+      /* The controls sit flush after the message (no gap). */
       .actions.empty + .dismiss {
         margin-inline-start: calc(-1 * var(--und-space-2, 0.5rem));
       }

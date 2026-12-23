@@ -21,7 +21,7 @@ export const bottomSheetStyles = css`
       border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
     }
 
-    /* Capped (62% of the viewport) is the default height budget (Astryx). */
+    /* Capped (62% of the viewport) is the default height budget. */
     :host([placement='bottom']:not([height])) .dialog,
     :host([height='capped']) .dialog {
       --_size: var(--und-drawer-size, 62dvh);
@@ -66,7 +66,7 @@ export const bottomSheetStyles = css`
     }
 
     /* A hidden label leaves the content under the 24px grab zone, the sheet's
-       block-start inset (Astryx: never less than the grab bar). */
+       block-start inset (never less than the grab bar). */
     :host([label-hidden]) .body {
       padding-block-start: 0;
     }
@@ -78,7 +78,7 @@ export const bottomSheetStyles = css`
       background: var(--und-border-strong, #8b90a0);
     }
 
-    /* With several snap points the grab zone stays 24px tall as in Astryx; a
+    /* With several snap points the grab zone stays 24px tall; a
        taller hit area (the coarse target size) extends over the content edge. */
     .grab[role='slider'] {
       position: relative;

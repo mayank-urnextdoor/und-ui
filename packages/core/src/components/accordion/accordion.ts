@@ -54,7 +54,7 @@ export class UndAccordion extends UndElement {
 
   /**
    * Header spacing of divided rows: `compact` (4px), `balanced` (8px, the
-   * default) or `spacious` (12px), as Astryx CollapsibleGroup density.
+   * default) or `spacious` (12px).
    * @attr density
    */
   declare density: 'compact' | 'balanced' | 'spacious' | undefined;

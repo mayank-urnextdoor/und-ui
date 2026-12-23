@@ -1,5 +1,5 @@
 /**
- * Astryx 0.7.33 parity additions for the data group: table column widths,
+ * Data group additions: table column widths,
  * alignment, sort icons, und-checkbox selection and tree controls, the
  * spinner's visible label, the metadata list heading and accordion density.
  */
@@ -169,9 +169,9 @@ describe('und-table parity additions', () => {
     await userEvent.click(all.querySelector('input')!);
     expect([...rows].every((box) => box.checked)).toBe(true);
     expect(el.selectedValues).toEqual(['1', '2']);
-    // The 20px box keeps the row at the Astryx height (8 + 20 + 8 + 1).
+    // The 20px box keeps the row at the reference height (8 + 20 + 8 + 1).
     expect(Math.round(el.querySelector('tbody tr')!.getBoundingClientRect().height)).toBe(37);
-    // A selection header holds only its (named) checkbox, as in Astryx; axe's
+    // A selection header holds only its (named) checkbox; axe's
     // best-practice rule wants visible header text, which this column has none of.
     const violations = await axeViolations(el);
     expect(violations.filter((v) => v.id !== 'empty-table-header').map((v) => v.id)).toEqual([]);

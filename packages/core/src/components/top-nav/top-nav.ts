@@ -276,7 +276,7 @@ export class UndTopNavMenu extends UndElement {
   }
 
   /**
-   * A mega panel opens under its button (as Astryx): at most 960px and the
+   * A mega panel opens under its button: at most 960px and the
    * viewport less a 16px gutter wide, shifted back toward the start when it
    * would cross the viewport's end edge.
    */

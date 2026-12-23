@@ -46,7 +46,7 @@ export interface PowerSearchField {
   aliases?: string[];
   /**
    * Registered icon shown before the field in the suggestions. Defaults by
-   * `type` (Astryx): `search` for text and number, `menu` for enum,
+   * `type`: `search` for text and number, `menu` for enum,
    * `calendar` for date; nothing shows unless that icon is registered.
    */
   icon?: string;

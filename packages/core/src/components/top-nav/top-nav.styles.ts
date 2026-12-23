@@ -33,7 +33,7 @@ export const topNavStyles = css`
       pointer-events: none;
     }
 
-    /* With a start or end region the bar lays out like Astryx TopNav:
+    /* With a start or end region the bar lays out in three parts:
        heading, links, then the end content pushed to the far edge. */
     .has-regions {
       position: relative;
@@ -236,7 +236,7 @@ export const topNavMenuStyles = css`
       gap: var(--und-space-4, 1rem);
     }
 
-    /* A mega panel (Astryx TopNavMegaMenu) opens under its button, at most
+    /* A mega panel opens under its button, at most
        960px wide and kept inside the viewport (offset and cap set in JS). */
     :host([variant='mega']) .panel {
       inset-inline-start: var(--_mega-offset, 0);
@@ -467,7 +467,7 @@ export const topNavFeaturedStyles = css`
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      /* As Astryx: the image runs to the card's edges and the text sits in a
+      /* The image runs to the card's edges and the text sits in a
          16px inset below it. */
       overflow: hidden;
       border-radius: var(--und-radius-container, 0.75rem);

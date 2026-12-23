@@ -11,7 +11,7 @@
  *
  * .und-grid--cols-1 to --cols-12 give a fixed column count. Gap modifiers take a
  * space step (--gap-0, --gap-0-5, --gap-1, --gap-1-5, --gap-2 ... --gap-32);
- * --row-gap-N and --column-gap-N set one axis. Astryx options: --max-1 to
+ * --row-gap-N and --column-gap-N set one axis. Options: --max-1 to
  * --max-12 cap the responsive column count, --repeat-fill keeps empty tracks,
  * --justify-* aligns items inline, and --und-grid-row-height sizes implicit
  * rows. Items span columns with .und-grid__item--span-1 to --span-12 or
@@ -60,7 +60,7 @@
     --_repeat: auto-fill;
   }
 
-  /* Astryx capped template: each track is at least one max-th of the row,
+  /* Capped template: each track is at least one max-th of the row,
      so no more than max columns fit, and still grows to fill it. */
   .und-grid[class*='und-grid--max-'] {
     grid-template-columns: repeat(
@@ -402,7 +402,7 @@
     --_cgap: var(--und-space-32, 8rem);
   }
 
-  /* Astryx GridSpan: the cell fills its track and stretches its content. */
+  /* Grid span: the cell fills its track and stretches its content. */
   .und-grid__item {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

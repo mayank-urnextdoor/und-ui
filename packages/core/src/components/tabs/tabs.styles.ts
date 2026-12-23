@@ -25,8 +25,8 @@ export const tabsStyles = css`
       display: flex;
       flex: none;
       gap: var(--und-tabs-gap, 0.125rem);
-      /* The horizontal rail is drawn only with the divider attribute (as Astryx
-         hasDivider); the transparent border keeps the geometry the same. */
+      /* The horizontal rail is drawn only with the divider attribute;
+         the transparent border keeps the geometry the same. */
       border-block-end: var(--und-border-width, 1px) solid transparent;
     }
 
@@ -177,7 +177,7 @@ export const tabStyles = css`
       background: var(--_indicator);
       display: var(--_bar-display, block);
       pointer-events: none;
-      /* Astryx crossfades the selection line. */
+      /* The selection line crossfades. */
       transition: background-color var(--und-duration-fast, 125ms) var(--und-ease-standard, ease);
     }
 
@@ -228,7 +228,7 @@ export const tabStyles = css`
       display: inline-flex;
     }
 
-    /* Hover adds only the pill; the label keeps its colour (as Astryx). */
+    /* Hover adds only the pill; the label keeps its colour. */
     :host(:hover) {
       background-color: var(--und-tabs-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
     }
@@ -244,7 +244,7 @@ export const tabStyles = css`
       font-weight: var(--und-tabs-selected-font-weight, 600);
     }
 
-    /* Ring drawn inside the tab, 2px clear of its edge (Astryx tabFocusRing). */
+    /* Ring drawn inside the tab, 2px clear of its edge. */
     :host(:focus-visible) {
       outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
       outline-offset: calc(-1 * var(--und-focus-ring-width, 2px) - 2px);

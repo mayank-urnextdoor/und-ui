@@ -139,7 +139,7 @@ export const radioStyles = css`
       overflow-wrap: anywhere;
     }
 
-    /* With a description the control centres across both lines (Astryx align=center). */
+    /* With a description the control centres across both lines. */
     .und-radio:has(.und-field__description:not([hidden])) {
       align-items: center;
     }

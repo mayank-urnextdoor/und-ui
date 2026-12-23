@@ -138,14 +138,14 @@
     outline-offset: var(--und-focus-ring-offset, 2px);
   }
 
-  /* A 14px chevron with a 2px stroke (Astryx). */
+  /* A 14px chevron with a 2px stroke. */
   .und-side-nav__menu-button svg {
     inline-size: 0.875rem;
     block-size: 0.875rem;
     stroke-width: 2;
   }
 
-  /* A title icon draws at 20px, as Astryx's default Icon. */
+  /* A title icon draws at 20px. */
   .und-side-nav__heading--title > svg:first-child {
     inline-size: var(--und-size-icon-md, 1.25rem);
     block-size: var(--und-size-icon-md, 1.25rem);

@@ -293,7 +293,7 @@ export abstract class UndFieldElement extends UndElement {
 
   /**
    * The status glyph to draw inside the control box: none while a detached
-   * message carries its own icon (Astryx draws the icon once).
+   * message carries its own icon (the icon shows once).
    */
   protected get boxStatus(): FieldStatusType | undefined {
     const status = this.shownStatus;

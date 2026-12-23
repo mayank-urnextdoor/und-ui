@@ -76,7 +76,7 @@ export const codeBlockStyles = css`
         var(--und-code-block-border, var(--und-border-subtle, #05365919));
     }
 
-    /* Only the language in the header: no divider, and the code rises into it (as in Astryx). */
+    /* Only the language in the header: no divider, and the code rises into it. */
     .titled.lang-only .toolbar {
       border-block-end: 0;
     }

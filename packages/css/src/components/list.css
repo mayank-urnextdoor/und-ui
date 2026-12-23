@@ -173,7 +173,7 @@
     font-size: var(--und-text-caption-size, 0.75rem);
     line-height: var(--und-text-caption-lh, 1.6667);
 
-    /* One line, as in Astryx: a long description ends in an ellipsis. */
+    /* One line: a long description ends in an ellipsis. */
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

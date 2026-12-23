@@ -57,7 +57,7 @@ export class UndTextarea extends UndFieldElement {
   };
 
   /**
-   * Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike).
+   * Size: `lg` adds block padding (`sm` and `md` look alike).
    * @attr size
    */
   declare size: 'sm' | 'md' | 'lg';

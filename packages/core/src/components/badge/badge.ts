@@ -299,7 +299,7 @@ export class UndBadge extends UndElement {
 
   /**
    * Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are
-   * solid and every other badge is a soft tint (the Astryx look).
+   * solid and every other badge is a soft tint.
    * @attr variant
    */
   declare variant: BadgeVariant | undefined;

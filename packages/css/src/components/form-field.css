@@ -97,7 +97,7 @@
     white-space: nowrap;
   }
 
-  /* Astryx separates the marker from the label with a middle dot. */
+  /* A middle dot separates the marker from the label. */
   .und-field__indicator::before {
     content: '∙ ' / '';
   }
@@ -120,7 +120,7 @@
     margin-block-start: calc(-1 * var(--und-field-gap, var(--und-space-1, 0.25rem)));
   }
 
-  /* Status message box (Astryx FieldStatus): tinted fill, status text colour. */
+  /* Status message box: tinted fill, status text colour. */
   .und-field__error {
     --_status-bg: var(--und-field-status-error-bg, var(--und-status-danger-bg, #ffc4be));
     --_status-fg: var(--und-status-danger-fg-strong, #5c0d12);

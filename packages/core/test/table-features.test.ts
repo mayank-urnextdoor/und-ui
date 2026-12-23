@@ -541,7 +541,7 @@ describe('und-table feature styles', () => {
 });
 
 describe('und-table column floors', () => {
-  it('keeps the Astryx minimum width in a narrow container and scrolls', async () => {
+  it('keeps the minimum width in a narrow container and scrolls', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="inline-size:340px">
         <und-table label="Team">

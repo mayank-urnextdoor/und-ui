@@ -58,8 +58,8 @@ export class UndNavIcon extends UndElement {
         block-size: var(--und-size-icon-md, 1.25rem);
       }
 
-      /* An icon without its own size draws at 20px with a 2px stroke, as
-         Astryx's mark (an explicit size, such as a 16px logo, is kept). */
+      /* An icon without its own size draws at 20px with a 2px stroke (an
+         explicit size, such as a 16px logo, is kept). */
       ::slotted(und-icon:not([size])) {
         --und-icon-size: var(--und-size-icon-md, 1.25rem);
         --und-icon-stroke-width: 2;

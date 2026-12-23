@@ -33,7 +33,7 @@
       var(--und-duration-medium-max, 550ms)
     );
 
-    /* Astryx closes a dialog at once; drawers and sheets set their own exit. */
+    /* A dialog closes at once; drawers and sheets set their own exit. */
     --_exit: 0ms;
     --_spatial: var(--und-motion-spatial, 1);
     --_shift: calc(16px * var(--_spatial));
@@ -123,7 +123,7 @@
     border-radius: 0;
   }
 
-  /* Bottom sheet presentation (Astryx BottomSheet): full width up to 40rem at the
+  /* Bottom sheet presentation: full width up to 40rem at the
      bottom edge, container-radius top corners, hairline top and side edges, a 24px
      grab zone with a 36x4px handle, rising from below. */
   .und-dialog--sheet {
@@ -175,7 +175,7 @@
     flex: 1 1 auto;
     min-inline-size: 0;
 
-    /* Centred on the 32px close button, which bleeds 8px above the row (Astryx). */
+    /* Centred on the 32px close button, which bleeds 8px above the row. */
     margin: 2px 0 0;
     font-size: 1.25rem;
     font-weight: var(--und-font-weight-semibold, 600);
@@ -193,7 +193,7 @@
     white-space: nowrap;
   }
 
-  /* Without the close button the title row keeps its 32px rhythm (Astryx). */
+  /* Without the close button the title row keeps its 32px rhythm. */
   .und-dialog:not(.und-dialog--alert)
     .und-dialog__header:not(:has(.und-dialog__close))
     .und-dialog__title {

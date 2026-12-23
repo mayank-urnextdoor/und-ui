@@ -272,7 +272,7 @@ export class UndMenu extends UndElement {
     if (!surface || isServer) return;
     const showing = surface.matches(':popover-open');
     if (this.open && !showing) {
-      // A root menu is at least as wide as its trigger (Astryx anchor-size).
+      // A root menu is at least as wide as its trigger.
       const trigger = this.#parentItem ? null : this.#trigger;
       if (trigger)
         surface.style.setProperty('--_trigger-width', `${trigger.getBoundingClientRect().width}px`);

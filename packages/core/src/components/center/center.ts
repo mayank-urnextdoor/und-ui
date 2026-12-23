@@ -4,14 +4,14 @@ import { UndElement } from '../../base/UndElement.js';
 import { paddingRules } from '../shared/layout.js';
 
 export type CenterMax = 'prose' | 'content' | 'wide' | 'none';
-/** Flex centering mode, as in the Astryx Center. */
+/** Flex centering mode. */
 export type CenterAxis = 'both' | 'horizontal' | 'vertical';
 
 /**
  * Centers a column of content horizontally with a readable maximum width
  * and side gutters. Pure layout: no role, no semantics.
  *
- * Set `axis` for the Astryx Center behaviour instead: a full-width flex box
+ * Set `axis` for flex centering instead: a full-width flex box
  * that centers its children on `both` axes, or only `horizontal`ly or
  * `vertical`ly (give it a block size to center vertically). `inline` makes
  * it an inline flex box that centers both ways, for icons and short text.
@@ -133,7 +133,7 @@ export class UndCenter extends UndElement {
   declare text: boolean;
 
   /**
-   * Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the
+   * Flex centering: `both`, `horizontal` or `vertical`. Unset keeps the
    * max-width column.
    * @attr axis
    */

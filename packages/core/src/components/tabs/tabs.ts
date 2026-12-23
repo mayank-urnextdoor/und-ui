@@ -196,7 +196,7 @@ export class UndTab extends UndElement {
       this.setAttribute('aria-selected', String(this.selected));
       this.removeAttribute('aria-current');
     } else {
-      // Astryx's navigation pattern: buttons, the selected one marked current.
+      // Navigation pattern: buttons, the selected one marked current.
       this.removeAttribute('aria-selected');
       if (this.selected) this.setAttribute('aria-current', 'true');
       else this.removeAttribute('aria-current');
@@ -308,7 +308,7 @@ const tabKey = (tab: UndTab, index: number): string => tab.value || String(index
  * tab to panel relationships stay in one tree.
  *
  * Semantics follow `pattern`. A strip without panels is a `<nav>` landmark
- * of buttons, the selected one marked `aria-current` (as Astryx's TabList).
+ * of buttons, the selected one marked `aria-current`.
  * A strip with `und-tab-panel` children, or `pattern="tabs"`, speaks the
  * WAI-ARIA tabs pattern (`tablist`, `tab`, `aria-selected`, `tabpanel`).
  *
@@ -354,7 +354,7 @@ export class UndTabs extends UndElement {
 
   /**
    * `nav`: a navigation landmark of buttons marked with `aria-current`
-   * (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`
+   * (the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`
    * when the element has `und-tab-panel` children, otherwise `nav`.
    * @attr pattern
    */
@@ -536,7 +536,7 @@ export class UndTabs extends UndElement {
       }
     });
     for (const panel of panels) if (!used.has(panel)) panel.hidden = true;
-    // The navigation pattern takes both arrow axes (as Astryx); the tabs
+    // The navigation pattern takes both arrow axes; the tabs
     // pattern keeps to its declared orientation.
     this.#rovingOptions.orientation =
       pattern === 'nav' ? 'both' : this.orientation === 'vertical' ? 'vertical' : 'horizontal';

@@ -22,7 +22,7 @@
   }
 
   /* The header text sits on a line box taller than the chevron; negative
-     margins trim it to the chevron's height, as Astryx trims the label. */
+     margins trim it to the chevron's height, trimming the label the same way. */
   .und-collapsible > details > summary {
     --_size: var(--und-accordion-font-size, var(--und-type-large-size, 1.0625rem));
 
@@ -69,7 +69,7 @@
     display: none;
   }
 
-  /* A chevron drawn at the Astryx icon's size (1em box, 2/24 stroke). */
+  /* A chevron drawn at the icon's size (1em box, 2/24 stroke). */
   .und-collapsible > details > summary::after {
     box-sizing: border-box;
     flex: none;

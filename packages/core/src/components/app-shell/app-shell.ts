@@ -30,8 +30,7 @@ function cloneTitle(heading: Element): HTMLElement {
  * main content (default slot) and a footer (`footer` slot), with a skip link
  * as the first tab stop.
  *
- * Below 768 px (container width) the layout becomes one column. As in
- * Astryx, a top bar shows the header content (or the side nav's `title`
+ * Below 768 px (container width) the layout becomes one column. A top bar shows the header content (or the side nav's `title`
  * heading) and a hamburger button at the end, which opens the panel in a
  * modal drawer from the end edge (320 px, at most 85% of the viewport).
  * Choosing a link closes the drawer. `mobile-nav="inline"` keeps the
@@ -181,7 +180,7 @@ export class UndAppShell extends UndElement {
         outline-offset: var(--und-focus-ring-offset, 2px);
       }
 
-      /* Narrow drawer mode (Astryx's mobile bar): a 48px bar with the title
+      /* Narrow drawer mode (the mobile bar): a 48px bar with the title
          at the start and a 32px hamburger at the end. */
       :host .shell.drawer-mode .header {
         display: flex;
@@ -426,7 +425,7 @@ export class UndAppShell extends UndElement {
   declare toggleLabel: string;
 
   /**
-   * Narrow-layout presentation of the panel: `drawer` (default, as Astryx)
+   * Narrow-layout presentation of the panel: `drawer` (default)
    * opens it in a modal drawer from a hamburger in the top bar; `inline`
    * keeps the earlier text toggle that shows it above the content.
    * @attr mobile-nav

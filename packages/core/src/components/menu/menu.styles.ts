@@ -3,7 +3,7 @@ import { css } from 'lit';
 
 /**
  * Shadow styles for `und-menu` and its parts. The menu surface is a manual
- * popover in the top layer. Motion (Astryx): enter at `motion.menu-enter`
+ * popover in the top layer. Motion: enter at `motion.menu-enter`
  * on the enter curve, rising 4px and scaling 0.95 -> 1 with opacity; it
  * closes at once.
  */
@@ -43,7 +43,7 @@ export const menuStyles = css`
       transform-origin: top center;
     }
 
-    /* A submenu is at least 160px wide (Astryx), never wider than the viewport. */
+    /* A submenu is at least 160px wide, never wider than the viewport. */
     :host([slot='submenu']) .menu {
       min-inline-size: max(var(--und-menu-min-width, 0px), min(10rem, calc(100vw - 1rem)));
     }
@@ -125,7 +125,7 @@ export const menuItemStyles = css`
     }
 
     /* Disabled rows: the disabled ink, faded as a whole (label, icon, meta) to half
-       opacity, as in Astryx (#bfbfbf-ish on a light surface). */
+       opacity (#bfbfbf-ish on a light surface). */
     :host([disabled]) {
       color: var(--und-fg-disabled, #8b90a0);
       background: transparent;
@@ -179,7 +179,7 @@ export const menuItemStyles = css`
       color: var(--und-fg-muted, #4b5060);
     }
 
-    /* Leading icons read as secondary, as Astryx Item start content. */
+    /* Leading icons read as secondary. */
     ::slotted([slot='start']) {
       flex: none;
       color: var(--und-fg-muted, #4b5060);

@@ -32,7 +32,7 @@ export const switchStyles = css`
       grid-column: 2;
     }
 
-    /* The status message spans the whole row, 8px under it (Astryx). */
+    /* The status message spans the whole row, 8px under it. */
     .und-switch > p.und-field__error {
       grid-column: 1 / -1;
       margin-block-start: var(--und-space-2, 0.5rem);
@@ -87,7 +87,7 @@ export const switchStyles = css`
       }
     }
 
-    /* Pressed: the 10% pressed overlay over the track (Astryx --color-overlay-pressed). */
+    /* Pressed: the 10% pressed overlay over the track. */
     @media (forced-colors: none) {
       .und-switch__input:active:not(:disabled) {
         background-image: linear-gradient(
@@ -158,7 +158,7 @@ export const switchStyles = css`
       justify-self: end;
     }
 
-    /* With a description the control centres across both lines (Astryx align=center). */
+    /* With a description the control centres across both lines. */
     .und-switch:has(.und-field__description:not([hidden])) {
       align-items: center;
     }
@@ -171,7 +171,7 @@ export const switchStyles = css`
       padding-block: 0;
     }
 
-    /* Disabled (Astryx Switch): the track fades and the label greys; the description stays readable. */
+    /* Disabled: the track fades and the label greys; the description stays readable. */
     .und-switch:has(.und-switch__input:disabled) > .und-switch__control {
       opacity: var(--und-disabled-opacity, 0.5);
     }

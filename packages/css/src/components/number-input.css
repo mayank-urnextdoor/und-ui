@@ -2,7 +2,7 @@
  * Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md
  *
  * .und-number-input: the CSS-only twin of the box of <und-number-input>. It
- * extends .und-text-field (text-field.css) with an Astryx stepper column at
+ * extends .und-text-field (text-field.css) with a stepper column at
  * the end (increase on top). The input is type="text" inputmode="decimal"
  * with role="spinbutton"; the buttons are out of the tab order (the input
  * handles the arrow keys) and need their own labels. Without JS the buttons do

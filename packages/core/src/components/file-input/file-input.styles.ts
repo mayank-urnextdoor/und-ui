@@ -5,8 +5,8 @@ import { css } from 'lit';
 /** Light-DOM styles, identical to `@und-ui/css` (file-input.css). */
 export const fileInputStyles = css`
   /*
- * .und-file-input: the CSS-only twin of <und-file-input>. One 32px row (Astryx
- * "input" mode): an upload icon and a prompt. A native <input type="file">
+ * .und-file-input: the CSS-only twin of <und-file-input>. One 32px row ("input"
+ * mode): an upload icon and a prompt. A native <input type="file">
  * covers the row invisibly, so a click opens the picker and the input stays
  * the keyboard and screen reader control. Dropping needs the component (or a
  * few lines of script); without JS the row is simply a styled input.

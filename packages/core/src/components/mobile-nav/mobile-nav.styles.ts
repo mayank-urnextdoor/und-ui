@@ -41,7 +41,7 @@ export const mobileNavStyles = css`
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
-    /* The panel, like Astryx's: a 48px header row with a divider, and an 8px
+    /* The panel: a 48px header row with a divider, and an 8px
        inset around the title, close button and navigation. */
     und-drawer::part(header) {
       align-items: center;
@@ -52,7 +52,7 @@ export const mobileNavStyles = css`
     }
 
     /* Never wider than 85% of the viewport: a strip of the page stays
-       visible beside the panel as a target for the closing tap (as Astryx). */
+       visible beside the panel as a target for the closing tap. */
     und-drawer::part(dialog) {
       max-inline-size: 85vw;
     }

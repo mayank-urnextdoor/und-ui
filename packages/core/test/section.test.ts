@@ -60,7 +60,7 @@ describe('und-section', () => {
     expect(getComputedStyle(section).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
   });
 
-  it('paints the surface with 12 px of padding by default (Astryx variant section)', async () => {
+  it('paints the surface with 12 px of padding by default (variant section)', async () => {
     const el = await fixture<UndSection>(html`<und-section>Body</und-section>`);
     const style = getComputedStyle(base(el));
     expect(style.paddingTop).toBe('12px');

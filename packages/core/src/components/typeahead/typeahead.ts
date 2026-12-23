@@ -32,7 +32,7 @@ export interface TypeaheadSearchDetail extends ComboboxSearchDetail {
 export class UndTypeahead extends UndCombobox {
   static override tagName = 'und-typeahead';
 
-  // A search field, not a picker: no chevron, 8px inline padding (Astryx Typeahead).
+  // A search field, not a picker: no chevron, 8px inline padding.
   static override styles = [
     ...comboboxStyles,
     css`

@@ -49,7 +49,7 @@ export const selectableCardStyles = css`
       grid-column: 2;
     }
 
-    /* The indicator sits at the start, across the card's rows (Astryx renderIndicator). */
+    /* The indicator sits at the start, across the card's rows. */
     .und-selectable-card__control {
       position: relative;
       z-index: 1;
@@ -184,7 +184,7 @@ export const selectableCardStyles = css`
       --_elevation: var(--und-shadow-3, 0 4px 6px #0000001a, 0 12px 24px #00000026);
     }
 
-    /* Colour fills (Astryx variant): the tone background, the tone edge as the selection ring. */
+    /* Colour fills: the tone background, the tone edge as the selection ring. */
     :is(.und-selectable-card--blue, und-selectable-card[color='blue'] > .und-selectable-card) {
       --_bg: var(--und-tone-blue-bg);
       --_border: transparent;

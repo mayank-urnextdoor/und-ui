@@ -3,7 +3,7 @@ import { unsafeCSS, type CSSResult } from 'lit';
 
 /**
  * The space steps a `gap` or `padding` attribute accepts (`--und-space-<step>`).
- * `0.5` (2px) and `1.5` (6px) come from the Astryx spacing scale and have no
+ * `0.5` (2px) and `1.5` (6px) are spacing steps with no
  * token, so they resolve to a literal length.
  */
 export const SPACE_STEPS = [
@@ -25,7 +25,7 @@ export const SPACE_STEPS = [
   '32',
 ] as const;
 
-/** Steps without a space token: a literal length (Astryx spacing-0-5 and spacing-1-5). */
+/** Steps without a space token: a literal length. */
 const UNTOKENED = new Set(['0.5', '1.5']);
 
 /** The CSS value of a space step, e.g. `var(--und-space-4, 1rem)` or `0.125rem`. */
@@ -54,7 +54,6 @@ export function spaceRules(
 /**
  * Logical padding attributes, least to most specific: a later rule of the same
  * specificity wins, so an edge beats its axis and an axis beats `padding`
- * (the Astryx resolution order).
  */
 export const PADDING_ATTRIBUTES = [
   ['padding', 'padding'],

@@ -315,7 +315,7 @@ export class UndSelect extends UndElement {
   });
 
   // `offset` is rewritten on every open: the popup lies over the trigger with
-  // the chosen row on the trigger's text (as Astryx does), or sits below it.
+  // the chosen row on the trigger's text, or sits below it.
   readonly #positionerOptions = {
     getAnchor: () => this.#trigger(),
     getFloating: () => this.#listbox(),
@@ -489,7 +489,7 @@ export class UndSelect extends UndElement {
       this.#applyPending();
       this.#resolved = this.#resolveMode();
       // A native select shows its first option when none is marked `selected`.
-      // With a placeholder that is not a choice the user made (Astryx shows the
+      // With a placeholder that is not a choice the user made (shows the
       // placeholder), so the custom trigger starts empty.
       if (
         select &&

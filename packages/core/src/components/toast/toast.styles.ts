@@ -7,7 +7,7 @@ import { css } from 'lit';
  * stripe), container radius, medium elevation, body text. Slotted content
  * reads the colour scheme of the card's own surface (`data-ink`, set by the
  * element), so an und-button or und-link in a dark card takes dark-scheme
- * colours (Astryx inverts the theme inside the toast). Motion (Astryx): enter
+ * colours (the theme inverts inside the toast). Motion: enter
  * and exit fade and drift over `duration-fast` on the enter curve (the toaster
  * sets `--und-toast-drift`); a dismissed card folds its grid row to zero so
  * the stack closes up in step. Reduced motion removes the movement.
@@ -19,7 +19,7 @@ export const toastStyles = css`
       --_tone: currentcolor;
       --_hover: color-mix(in srgb, currentcolor 12%, transparent);
 
-      /* duration-fast (Astryx), gated by motion.toast-enter: 0ms there (reduced-motion themes, tests) is instant. */
+      /* duration-fast, gated by motion.toast-enter: 0ms there (reduced-motion themes, tests) is instant. */
       --_dur: min(
         var(--und-duration-fast, 175ms),
         calc(var(--und-motion-toast-enter, 310ms) * 100)
@@ -78,7 +78,7 @@ export const toastStyles = css`
     }
 
     /* Exit: fade and drift back to the edge while the row folds, so the cards
-       behind close up in step (Astryx grid-template-rows 1fr -> 0fr). The toaster
+       behind close up in step (grid-template-rows 1fr -> 0fr). The toaster
        gap is taken back with a negative end margin. */
     :host([data-closing]) {
       grid-template-rows: 0fr;
@@ -138,7 +138,7 @@ export const toastStyles = css`
       color: var(--und-status-warning-fg, #753f07);
     }
 
-    /* Danger paints the card in the solid danger colour (Astryx error-inverted). */
+    /* Danger paints the card in the solid danger colour. */
     :host([tone='danger']:not([variant='surface'])) {
       --_tone: var(--und-status-danger-on-solid, #fff);
       --und-button-tone-text: var(--und-status-danger-on-solid, #fff);
@@ -194,7 +194,7 @@ export const toastStyles = css`
       overflow-wrap: anywhere;
     }
 
-    /* A lone message reads as body text (Astryx body); a title over a description is bold. */
+    /* A lone message reads as body text; a title over a description is bold. */
     .described .title {
       font-weight: var(--und-font-weight-semibold, 600);
     }

@@ -509,8 +509,8 @@ $und-duration-slow: 0.7s;
 $und-duration-slow-max: 0.935s;
 $und-duration-slow-min: 0.525s;
 $und-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1); // M3 emphasized-decelerate: hero entrances.
-$und-ease-enter: cubic-bezier(0.24, 1, 0.4, 1); // Astryx entrance: fast start, long soft landing.
-$und-ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6); // Astryx exit: accelerates away, ends moving.
+$und-ease-enter: cubic-bezier(0.24, 1, 0.4, 1); // Entrance: fast start, long soft landing.
+$und-ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6); // Exit: accelerates away, ends moving.
 $und-ease-linear: cubic-bezier(0, 0, 1, 1); // Progress, spinners, scrubbed cross-fades.
 $und-ease-move: cubic-bezier(0.2, 0, 0, 1); // M3 standard: on-screen to on-screen.
 $und-ease-standard: cubic-bezier(0.24, 1, 0.4, 1); // Decelerating standard curve.

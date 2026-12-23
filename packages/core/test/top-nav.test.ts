@@ -169,7 +169,7 @@ describe('und-top-nav', () => {
     const layout = mega.shadowRoot!.querySelector('.layout')!;
     expect(layout.classList.contains('has-featured')).toBe(true);
     const featured = mega.shadowRoot!.querySelector('.featured')!;
-    // As Astryx: items and the featured card share one wrapping flex row.
+    // Items and the featured card share one wrapping flex row.
     expect(getComputedStyle(layout).display).toBe('flex');
     expect(getComputedStyle(featured).display).toBe('flex');
     expect(getComputedStyle(mega.shadowRoot!.querySelector('.body')!).display).toBe('flex');

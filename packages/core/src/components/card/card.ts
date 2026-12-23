@@ -180,8 +180,8 @@ export class UndCard extends UndElement {
           inline-size: 100%;
         }
 
-        /* A table runs to the card's edges, under the hairline border, as Astryx
-         tables bleed through the card padding (block edges only when it is the
+        /* A table runs to the card's edges, under the hairline border, bleeding
+         through the card padding (block edges only when it is the
          first or last child). */
         ::slotted(und-table) {
           max-inline-size: calc(100% + 2 * var(--_pad));

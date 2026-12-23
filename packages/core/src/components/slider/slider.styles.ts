@@ -189,7 +189,7 @@ export const sliderStyles = css`
       outline-offset: var(--und-focus-offset, 2px);
     }
 
-    /* An invalid slider keeps a neutral thumb: the status message carries the error (Astryx). */
+    /* An invalid slider keeps a neutral thumb: the status message carries the error. */
 
     .und-slider--range .und-slider__input {
       pointer-events: none;

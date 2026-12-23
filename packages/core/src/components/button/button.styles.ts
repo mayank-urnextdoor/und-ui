@@ -52,7 +52,7 @@ export const buttonStyles = css`
       --_ghost: var(--und-button-tone-text, var(--und-fg-default, #000));
       --_ghost-hover: var(--und-bg-hover, #0000000d);
       --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
-      /* Icon size by button size (Astryx): 16px for sm and md, 20px for lg. */
+      /* Icon size by button size: 16px for sm and md, 20px for lg. */
       --_icon: var(--und-button-icon-size, 1rem);
 
       position: relative;
@@ -99,7 +99,7 @@ export const buttonStyles = css`
       background-color: var(--_bg-hover);
     }
 
-    /* Press layer (Astryx): the pressed overlay paints on a mouse :active (fine pointer) and on the
+    /* Press layer: the pressed overlay paints on a mouse :active (fine pointer) and on the
        touch controller's data-und-press (coarse pointer, where :active also fires on scroll). */
     .button::after {
       content: '';
@@ -191,7 +191,7 @@ export const buttonStyles = css`
       --_ghost-hover: var(--_subtle-hover);
     }
 
-    /* Disabled (native or disabled-focusable): the variant at half opacity (Astryx);
+    /* Disabled (native or disabled-focusable): the variant at half opacity;
        loading keeps full strength. */
     .button:disabled,
     .button[aria-disabled='true']:not([aria-busy='true']) {
@@ -218,7 +218,7 @@ export const buttonStyles = css`
       --_border: var(--_tone-border);
     }
 
-    /* Astryx secondary is the default above; solid/primary and destructive fill with the tone. */
+    /* Secondary is the default above; solid/primary and destructive fill with the tone. */
     :host([variant='solid']) .button,
     :host([variant='primary']) .button {
       --_bg: var(--_solid);
@@ -228,7 +228,7 @@ export const buttonStyles = css`
       --_border: transparent;
     }
 
-    /* Astryx destructive: soft danger fill with strong danger text, whatever the tone attribute. */
+    /* Destructive: soft danger fill with strong danger text, whatever the tone attribute. */
     :host([variant='destructive']) .button {
       --_bg: var(--und-button-tone-subtle, var(--und-status-danger-bg, #ffc4be));
       --_bg-hover: var(--und-button-tone-subtle-hover, var(--und-status-danger-bg-hover, #f2bab4));
@@ -311,12 +311,12 @@ export const buttonStyles = css`
       pointer-events: none;
     }
 
-    /* A trigger whose menu or popover is open keeps the pressed fill (Astryx darkens it). */
+    /* A trigger whose menu or popover is open keeps the pressed fill. */
     .button[aria-expanded='true']::after {
       opacity: 1;
     }
 
-    /* Icon-only (Astryx isIconOnly): square, no inline padding. */
+    /* Icon-only: square, no inline padding. */
     :host([icon-only]) .button {
       inline-size: var(--_height);
       padding-inline: 0;
@@ -327,7 +327,7 @@ export const buttonStyles = css`
       cursor: default;
     }
 
-    /* Loading (Astryx): the content keeps its space and its accessible name but is not
+    /* Loading: the content keeps its space and its accessible name but is not
        painted; a small ring spinner in the button's text color sits over the middle. */
     .content {
       display: contents;

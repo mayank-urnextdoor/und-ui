@@ -7,7 +7,7 @@ import { installPressFeedback } from '../../utils/press-feedback.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { buttonStyles } from './button.styles.js';
 
-/** `secondary` is the default (Astryx); `primary` is an alias of `solid`. */
+/** `secondary` is the default; `primary` is an alias of `solid`. */
 export type ButtonVariant =
   'solid' | 'primary' | 'secondary' | 'destructive' | 'soft' | 'outline' | 'ghost' | 'link';
 export type ButtonTone = 'neutral' | 'primary' | 'danger' | 'success' | 'warning';

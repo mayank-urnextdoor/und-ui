@@ -102,7 +102,7 @@
     white-space: nowrap;
   }
 
-  /* Clickable token: the label is a button (Astryx clickable Token). */
+  /* Clickable token: the label is a button. */
   .und-token__action {
     display: inline-flex;
     gap: inherit;
@@ -133,7 +133,7 @@
     );
   }
 
-  /* A 16px button (Astryx Token); its ::after widens the target to 24px. The
+  /* A 16px button; its ::after widens the target to 24px. The
      cross is drawn by ::before (or put an SVG inside). */
   .und-token__remove {
     position: relative;

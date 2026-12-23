@@ -6,7 +6,7 @@ import { indicLineHeight } from '../shared/indic.js';
  * Shadow styles for `und-heading`. `@und-ui/css` (`.und-heading`) reads the
  * same custom properties; a parity test keeps the two lists in sync.
  *
- * The scale follows the Astryx heading levels (24/20/17/14/12/10 px at the
+ * The scale has six heading levels (24/20/17/14/12/10 px at the
  * literal fallbacks) and its display types (42/35/29 px, regular weight).
  */
 export const headingStyles = css`

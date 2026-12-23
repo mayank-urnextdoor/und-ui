@@ -22,9 +22,9 @@
     "$description": "Easing curves (report 4.3).",
     "enter": {
       "$value": [0.24, 1, 0.4, 1],
-      "$description": "Astryx entrance: fast start, long soft landing."
+      "$description": "Entrance: fast start, long soft landing."
     },
-    "exit": { "$value": [0.3, 0, 0.6, 0.6], "$description": "Astryx exit: accelerates away, ends moving." },
+    "exit": { "$value": [0.3, 0, 0.6, 0.6], "$description": "Exit: accelerates away, ends moving." },
     "move": { "$value": [0.2, 0, 0, 1], "$description": "M3 standard: on-screen to on-screen." },
     "emphasized": { "$value": [0.05, 0.7, 0.1, 1], "$description": "M3 emphasized-decelerate: hero entrances." },
     "linear": { "$value": [0, 0, 1, 1], "$description": "Progress, spinners, scrubbed cross-fades." }

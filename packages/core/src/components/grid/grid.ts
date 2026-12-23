@@ -16,7 +16,7 @@ const PIXELS = /^\d+(?:\.\d+)?$/;
  * can, down to one column at 320 px. Set `columns` for a fixed count
  * instead. Pure layout: no role, no semantics.
  *
- * As in the Astryx Grid, `max-columns` caps the responsive column count
+ * `max-columns` caps the responsive column count
  * (the columns present still fill the row), `repeat="fill"` keeps empty
  * tracks, `row-gap` and `column-gap` set one axis, `justify-items` aligns
  * on the inline axis and `row-height` sizes implicit rows for masonry-like
@@ -98,7 +98,7 @@ export class UndGrid extends UndElement {
         --_repeat: auto-fill;
       }
 
-      /* Astryx capped template: each track is at least one max-th of the row,
+      /* Capped template: each track is at least one max-th of the row,
          so no more than max columns fit, and still grows to fill it. */
       :host([max-columns]) {
         grid-template-columns: repeat(
@@ -176,7 +176,7 @@ export class UndGrid extends UndElement {
 
   /**
    * Minimum column width of the responsive grid: `xs`, `sm`, `md` (default),
-   * `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`).
+   * `lg`, `xl`, or a number of pixels such as `240`.
    * @attr min
    */
   declare min: GridMin | `${number}` | undefined;
@@ -206,7 +206,7 @@ export class UndGrid extends UndElement {
   declare alignItems: GridAlign | undefined;
 
   /**
-   * Inline-axis alignment of the items in their cells (the Astryx `justify`).
+   * Inline-axis alignment of the items in their cells.
    * @attr justify-items
    */
   declare justifyItems: GridAlign | undefined;

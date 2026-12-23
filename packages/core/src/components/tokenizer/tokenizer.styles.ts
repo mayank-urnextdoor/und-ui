@@ -36,7 +36,7 @@ export const tokenizerStyles = [
         padding-inline-end: 25px;
         cursor: text;
 
-        /* 24px tokens with the nested radius, as in the Astryx field. */
+        /* 24px tokens with the nested radius. */
         --und-token-height: 1.5rem;
         --und-token-radius: var(--und-radius-inner, 0.375rem);
       }

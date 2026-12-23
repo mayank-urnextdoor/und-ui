@@ -101,7 +101,7 @@ describe('SSR (@lit-labs/ssr): chat kit and companions', () => {
     );
     expect(output).toContain('href="https://example.com/a"');
     expect(output).toContain('rel="noopener noreferrer"');
-    // The number renders bare (no brackets), as in Astryx.
+    // The number renders bare (no brackets).
     expect(output).not.toContain('[2]');
     expect(output).toMatch(/>(?:<!--[^>]*-->)*2(?:<!--[^>]*-->)*</);
     expect(output).toMatch(/>(?:<!--[^>]*-->)*3(?:<!--[^>]*-->)*</);

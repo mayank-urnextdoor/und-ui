@@ -36,7 +36,7 @@ export const checkboxStyles = css`
       grid-column: 2;
     }
 
-    /* The status message spans the whole row, under the box too (Astryx). */
+    /* The status message spans the whole row, under the box too. */
     .und-checkbox > .und-field__error {
       grid-column: 1 / -1;
     }
@@ -89,7 +89,7 @@ export const checkboxStyles = css`
       }
     }
 
-    /* Pressed: the 10% pressed overlay over the box (Astryx --color-overlay-pressed). */
+    /* Pressed: the 10% pressed overlay over the box. */
     @media (forced-colors: none) {
       .und-checkbox__input:active:not(:disabled) {
         background-image: linear-gradient(
@@ -118,7 +118,7 @@ export const checkboxStyles = css`
       background: var(--und-bg-muted, #f1f2f6);
     }
 
-    /* Astryx draws the mark at 14/24 of the box. */
+    /* The mark is 14/24 of the box. */
     .und-checkbox__icon {
       grid-area: 1 / 1;
       box-sizing: border-box;
@@ -133,7 +133,7 @@ export const checkboxStyles = css`
       pointer-events: none;
     }
 
-    /* An unchecked box draws no mark (Astryx renders none either). */
+    /* An unchecked box draws no mark. */
     .und-checkbox__input:not(:checked, :indeterminate) + .und-checkbox__icon {
       display: none;
     }
@@ -143,7 +143,7 @@ export const checkboxStyles = css`
       display: none;
     }
 
-    /* Astryx indeterminate bar: half the box wide, 2px thick, fully rounded. */
+    /* Indeterminate bar: half the box wide, 2px thick, fully rounded. */
     .und-checkbox__dash {
       stroke-width: 2px;
       vector-effect: non-scaling-stroke;
@@ -162,7 +162,7 @@ export const checkboxStyles = css`
       overflow-wrap: anywhere;
     }
 
-    /* With a description the control centres across both lines (Astryx align=center). */
+    /* With a description the control centres across both lines. */
     .und-checkbox:has(.und-field__description:not([hidden])) {
       align-items: center;
     }
@@ -175,7 +175,7 @@ export const checkboxStyles = css`
       padding-block: 0;
     }
 
-    /* Disabled (Astryx CheckboxInput): the box fades and the label greys; the description stays readable. */
+    /* Disabled: the box fades and the label greys; the description stays readable. */
     .und-checkbox:has(.und-checkbox__input:disabled) > .und-checkbox__control {
       opacity: var(--und-disabled-opacity, 0.5);
     }

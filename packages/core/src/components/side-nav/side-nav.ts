@@ -216,7 +216,7 @@ export class UndSideNav extends UndElement {
  *
  * @slot - The item label. It stays the accessible name in the collapsed rail.
  * @slot icon - An icon before the label (shown alone in the rail).
- * @slot selected-icon - Replaces `icon` while the item is `current` (a filled variant, as Astryx).
+ * @slot selected-icon - Replaces `icon` while the item is `current` (a filled variant).
  * @slot end - A badge or counter after the label.
  *
  * @csspart link - The `<a>` or `<button>`.

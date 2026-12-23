@@ -331,7 +331,7 @@ export class UndDateRangeInput extends UndFieldElement {
 
   /**
    * An empty range that is not being edited reads as one prompt, "Select date
-   * range" (Astryx DateRangeInput): the end input and the dash step aside and
+   * range": the end input and the dash step aside and
    * the start input carries the prompt as its placeholder.
    */
   #syncCompact(): void {

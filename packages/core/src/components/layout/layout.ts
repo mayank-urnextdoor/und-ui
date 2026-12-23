@@ -190,7 +190,7 @@ export class UndLayout extends UndElement {
         padding: var(--_pad);
       }
 
-      /* Side panels hug their content unless a width is set (as in Astryx). */
+      /* Side panels hug their content unless a width is set. */
       .start {
         inline-size: var(--und-layout-start-width, auto);
       }

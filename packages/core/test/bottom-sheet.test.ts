@@ -114,7 +114,7 @@ describe('und-bottom-sheet', () => {
     ).toBe(0);
     const top = native(el).getBoundingClientRect().top;
     const heading = wrapper.querySelector<HTMLElement>('#heading')!.getBoundingClientRect().top;
-    // 1px top hairline + the 24px grab zone (Astryx: content 25px under the sheet edge).
+    // 1px top hairline + the 24px grab zone (content 25px under the sheet edge).
     expect(Math.round(heading - top)).toBe(25);
     expectNoBrokenIdRefs(el);
     await expectNoAxeViolations(el);
@@ -141,7 +141,7 @@ describe('und-bottom-sheet', () => {
     expect(handle.getAttribute('role')).toBe('slider');
     expect(handle.getAttribute('aria-valuenow')).toBe('0');
     expect(handle.getAttribute('aria-valuetext')).toBe('40%');
-    // A 24px grab zone (Astryx) with a 44px hit area over the content edge.
+    // A 24px grab zone with a 44px hit area over the content edge.
     expect(Math.round(handle.getBoundingClientRect().height)).toBe(24);
     expect(getComputedStyle(handle, '::before').blockSize).toBe('44px');
     const changes: number[] = [];

@@ -336,7 +336,7 @@ describe('und-tabs parity features', () => {
   });
 });
 
-describe('und-tabs navigation pattern (Astryx default)', () => {
+describe('und-tabs navigation pattern (default)', () => {
   const strip = (): TemplateResult =>
     html`<und-tabs value="home">
       <und-tab value="home">Home</und-tab>

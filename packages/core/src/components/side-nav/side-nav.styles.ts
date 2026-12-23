@@ -174,7 +174,7 @@ export const sideNavItemStyles = css`
       color: var(--und-fg-default, #1a1d21);
     }
 
-    /* Pressed is a step darker than hover (Astryx overlay-pressed). */
+    /* Pressed is a step darker than hover. */
     .link:active {
       background: var(--und-side-nav-pressed-bg, var(--und-bg-pressed, rgb(0 0 0 / 10%)));
     }
@@ -543,14 +543,14 @@ export const sideNavHeadingStyles = css`
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
-    /* A 14px chevron with a 2px stroke in the 28px button (Astryx). */
+    /* A 14px chevron with a 2px stroke in the 28px button. */
     .menu-button svg {
       inline-size: 0.875rem;
       block-size: 0.875rem;
       stroke-width: 2;
     }
 
-    /* An unsized title icon draws at 20px, as Astryx's default Icon. */
+    /* An unsized title icon draws at 20px. */
     :host([variant='title']) ::slotted(und-icon[slot='icon']:not([size])) {
       --und-icon-size: var(--und-size-icon-md, 1.25rem);
     }

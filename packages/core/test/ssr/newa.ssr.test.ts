@@ -1,5 +1,5 @@
 /**
- * SSR smoke test for the wave 3 components ported from Astryx (indicator,
+ * SSR smoke test for the wave 3 components (indicator,
  * item, layout, nav, toggle button, snap paging, swipe): they render to
  * Declarative Shadow DOM with @lit-labs/ssr in plain Node, and no UND UI code
  * touches browser globals at import or render time.
@@ -34,7 +34,7 @@ async function renderToString(template: unknown): Promise<string> {
   return collectResult(render(template as never));
 }
 
-describe('SSR of the wave 3 Astryx ports (@lit-labs/ssr)', () => {
+describe('SSR of the wave 3 components (@lit-labs/ssr)', () => {
   it('renders the indicator', async () => {
     const { html } = await import('lit');
     await import('../../src/indicator.js');

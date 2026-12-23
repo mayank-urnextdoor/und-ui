@@ -87,9 +87,9 @@ export interface ChatDictationDetail {
  * @slot input - The `<textarea>`. Created for you; provide your own `<textarea slot="input">` to take control.
  * @slot attachments - Attachment chips or tokens shown above the input.
  * @slot leading - Controls at the start of the toolbar (attach, a model picker).
- * @slot footer-actions - Same as `leading` (the Astryx name).
+ * @slot footer-actions - Same as `leading`.
  * @slot trailing - Controls at the end of the toolbar, before the send button.
- * @slot send-actions - Same as `trailing` (the Astryx name).
+ * @slot send-actions - Same as `trailing`.
  * @slot header-actions - Buttons in a header row above the input (mention, attach).
  * @slot header-context - Context at the end of the header row (a context-window meter).
  * @slot drawer - A panel tucked behind the top edge (attachments, suggestions).

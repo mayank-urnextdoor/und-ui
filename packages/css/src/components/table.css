@@ -207,7 +207,7 @@
     outline-offset: var(--und-focus-ring-offset, 2px);
   }
 
-  /* Alignment per cell (numbers at the end), as the Astryx column align. */
+  /* Alignment per cell (numbers at the end). */
   .und-table > :is(thead, tbody, tfoot) > tr > [data-align='end'] {
     text-align: end;
   }

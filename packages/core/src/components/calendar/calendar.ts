@@ -359,7 +359,7 @@ export class UndCalendar extends UndElement {
         (node): node is HTMLElement =>
           node instanceof HTMLElement && node.dataset.date !== undefined,
       );
-    // Adjacent-month copies are inactive (Astryx): they never pick or preview.
+    // Adjacent-month copies are inactive: they never pick or preview.
     if (!button || button.dataset.outside !== undefined) return null;
     return parseIso(button.dataset.date);
   }
@@ -536,7 +536,7 @@ export class UndCalendar extends UndElement {
   }
 
   #renderDay(day: YMD, outside: boolean, context: RenderContext): TemplateResult {
-    // An adjacent-month day is an inactive copy (Astryx): never selected, in range or today.
+    // An adjacent-month day is an inactive copy: never selected, in range or today.
     if (outside) {
       return html`<td role="gridcell" aria-selected="false">
         <button

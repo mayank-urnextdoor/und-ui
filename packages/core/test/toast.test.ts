@@ -238,7 +238,7 @@ describe('und-toaster and und-toast', () => {
         const bg = surface(style);
         seen.add(bg);
         expect(contrast(style.color, bg), tone).toBeGreaterThanOrEqual(4.5);
-        // Danger paints a solid card (Astryx error-inverted); the other status tones are tinted and bordered.
+        // Danger paints a solid card; the other status tones are tinted and bordered.
         if (tone !== 'neutral' && tone !== 'danger') {
           expect(style.borderTopWidth, tone).toBe('1px');
           expect(style.borderTopColor, tone).toBe(style.color);

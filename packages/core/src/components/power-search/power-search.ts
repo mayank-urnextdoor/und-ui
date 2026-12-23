@@ -81,7 +81,7 @@ type Suggestion =
   | { kind: 'operator'; operator: string }
   | { kind: 'filter'; filter: PowerSearchFilter };
 
-/** Field icon by value type in the suggestions (Astryx PowerSearch). */
+/** Field icon by value type in the suggestions. */
 const FIELD_ICONS: Readonly<Record<PowerSearchValueType, string>> = {
   text: 'search',
   number: 'search',

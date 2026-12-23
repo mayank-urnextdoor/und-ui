@@ -171,7 +171,7 @@ export class UndChatMessage extends UndElement {
   declare variant: ChatMessageVariant;
 
   /**
-   * Alias of `variant` (the Astryx name): who the message is from.
+   * Alias of `variant`: who the message is from.
    * @attr sender
    */
   declare sender: ChatMessageVariant | undefined;
@@ -530,7 +530,7 @@ export class UndChatMessage extends UndElement {
       ? html`<span class="status" part="status" data-status="streaming">${strings.streaming}</span>`
       : nothing;
     const status = this.#renderStatus(strings);
-    // The author sits in the metadata row after the time, as in Astryx.
+    // The author sits in the metadata row after the time.
     const author = this.author
       ? html`<span class="author" part="author" dir="auto">${this.author}</span>`
       : nothing;
@@ -549,7 +549,7 @@ export class UndChatMessage extends UndElement {
 
   protected override render(): TemplateResult {
     const strings = this.#t();
-    // Astryx composition: `sender` (or a bubble child) means the message only lays out its parts.
+    // Composed model: `sender` (or a bubble child) means the message only lays out its parts.
     if (this.composed || this.sender) return this.#renderComposed(strings);
     const empty = this.text === '' && !this.streaming && !this.hasSlotted;
     const classes = ['base', this.hasAvatar ? '' : 'no-avatar'].join(' ');

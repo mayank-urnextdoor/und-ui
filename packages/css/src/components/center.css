@@ -7,7 +7,7 @@
  *   <div class="und-center und-center--axis-both" style="block-size: 12rem">...</div>
  *
  * Modifiers: --prose, --wide, --none (no maximum), --intrinsic, --text.
- * Astryx Center: --axis-both, --axis-horizontal, --axis-vertical (a full-width
+ * Flex centering: --axis-both, --axis-horizontal, --axis-vertical (a full-width
  * flex box that centers its children) and --inline (an inline flex box).
  * Padding: --padding-N, --padding-inline-N, --padding-block-N for N in 0,
  * 0-5, 1, 1-5, 2, 3, 4, 5, 6, 8, 10, 12.

@@ -305,7 +305,7 @@ export class UndDateInput extends UndFieldElement {
     const box = createPart('div', 'und-text-field', 'box');
     this.#box = box;
     const { button, popover } = this.#picker.build();
-    // The calendar button leads the field (Astryx DateInput), before the input.
+    // The calendar button leads the field, before the input.
     const adornment = createPart('span', 'und-text-field__adornment', 'end');
     adornment.append(button);
     box.append(adornment, input);

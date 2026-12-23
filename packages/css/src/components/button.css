@@ -48,7 +48,7 @@
     --_ghost-hover: var(--und-bg-hover, #0000000d);
     --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
 
-    /* Icon size by button size (Astryx): 16px for sm and md, 20px for lg. */
+    /* Icon size by button size: 16px for sm and md, 20px for lg. */
     --_icon: var(--und-button-icon-size, 1rem);
 
     position: relative;
@@ -99,7 +99,7 @@
     transform: scale(var(--und-motion-press-scale, 0.98));
   }
 
-  /* Press layer (Astryx): the pressed overlay paints while :active. */
+  /* Press layer: the pressed overlay paints while :active. */
   .und-button::after {
     content: '';
     position: absolute;
@@ -182,7 +182,7 @@
     --_ghost-hover: var(--_subtle-hover);
   }
 
-  /* Disabled (native or disabled-focusable): the variant at half opacity (Astryx);
+  /* Disabled (native or disabled-focusable): the variant at half opacity;
      loading keeps full strength. */
   .und-button:disabled,
   .und-button[aria-disabled='true']:not([aria-busy='true']) {
@@ -209,7 +209,7 @@
     --_border: var(--_tone-border);
   }
 
-  /* Astryx secondary is the default above; solid/primary and destructive fill with the tone. */
+  /* Secondary is the default above; solid/primary and destructive fill with the tone. */
   .und-button--solid,
   .und-button--primary {
     --_bg: var(--_solid);
@@ -219,7 +219,7 @@
     --_border: transparent;
   }
 
-  /* Astryx destructive: soft danger fill with strong danger text, whatever the tone. */
+  /* Destructive: soft danger fill with strong danger text, whatever the tone. */
   .und-button--destructive {
     --_bg: var(--und-button-tone-subtle, var(--und-status-danger-bg, #ffc4be));
     --_bg-hover: var(--und-button-tone-subtle-hover, var(--und-status-danger-bg-hover, #f2bab4));
@@ -298,7 +298,7 @@
     pointer-events: none;
   }
 
-  /* A trigger whose menu or popover is open keeps the pressed fill (Astryx darkens it). */
+  /* A trigger whose menu or popover is open keeps the pressed fill. */
   .und-button[aria-expanded='true']::after {
     opacity: 1;
   }
@@ -307,7 +307,7 @@
     cursor: default;
   }
 
-  /* Loading (Astryx): the label keeps its space and accessible name but is not
+  /* Loading: the label keeps its space and accessible name but is not
      painted (wrap it in .und-button__content); a small ring spinner sits over the middle. */
   .und-button[aria-busy='true'] > .und-button__content {
     opacity: 0;

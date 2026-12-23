@@ -36,7 +36,7 @@ const ROW_SLOT = 'row-';
  * @slot heading - Rich title content; replaces the `heading` text.
  * @cssprop [--und-metadata-list-gap] - Space between rows.
  * @cssprop [--und-metadata-list-column-min] - Narrowest a column gets with `columns="multi"`.
- * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout; unset: its longest label, as Astryx).
+ * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout; unset: its longest label).
  * @cssprop [--und-metadata-list-label-color] - Label color.
  * @cssprop [--und-metadata-list-label-weight] - Label font weight (default 500).
  * @cssprop [--und-metadata-list-divider] - Color of the rules (with `divided`).
@@ -106,7 +106,7 @@ export class UndMetadataList extends UndElement {
         min-block-size: var(--und-space-6, 1.5rem);
       }
 
-      /* As Astryx: the label centres its line in the 24px box, so on the
+      /* The label centres its line in the 24px box, so on the
          shared baseline the value sits 2px lower and a row is 26px. */
       :host([layout='inline']) .label {
         display: flex;
@@ -228,7 +228,7 @@ export class UndMetadataList extends UndElement {
   declare showLessLabel: string;
 
   /**
-   * A title above the list (Astryx `title`); it also names the list.
+   * A title above the list; it also names the list.
    * @attr heading
    */
   declare heading: string | undefined;

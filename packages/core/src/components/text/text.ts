@@ -74,7 +74,7 @@ export class UndText extends UndElement {
   declare size: TextSize;
 
   /**
-   * Type role from the Astryx scale; wins over `size`. `body` 14/20,
+   * Type role from the type scale; wins over `size`. `body` 14/20,
    * `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code`
    * 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular.
    * @attr type

@@ -154,7 +154,7 @@ describe('reduced motion loops', () => {
     await vi.waitFor(() =>
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true),
     );
-    // As in Astryx (and <und-spinner>): a slow 3 s turn keeps the arc at full contrast.
+    // As in <und-spinner>: a slow 3 s turn keeps the arc at full contrast.
     const spinner = wrapper.querySelector('.und-spinner')!;
     await vi.waitFor(() =>
       expect(getComputedStyle(spinner, '::before').animationDuration).toBe('3s'),

@@ -188,7 +188,7 @@ describe('und-app-shell', () => {
   });
 });
 
-describe('und-app-shell narrow drawer (Astryx mobile bar)', () => {
+describe('und-app-shell narrow drawer (mobile bar)', () => {
   const drawerOf = (el: UndAppShell) =>
     el.shadowRoot!.querySelector<HTMLElement & { open: boolean }>('und-drawer');
 

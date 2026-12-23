@@ -55,7 +55,7 @@ export const selectStyles = [
           color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
       }
 
-      /* Pressed and open: the strong border at once, as focus lands (Astryx). */
+      /* Pressed and open: the strong border at once, as focus lands. */
       .trigger:active:not([aria-disabled='true']),
       .trigger[aria-expanded='true'] {
         border-color: var(--und-fg-default, #1b1b1b);
@@ -113,7 +113,7 @@ export const selectStyles = [
         align-items: stretch;
       }
 
-      /* A stacked value pads the trigger, not the text (Astryx 5px block, 52px tall). */
+      /* A stacked value pads the trigger, not the text (5px block, 52px tall). */
       .trigger:has([data-stacked]) {
         padding-block: calc(var(--und-space-1-5, 0.375rem) - var(--und-border-width, 1px));
       }
@@ -138,7 +138,7 @@ export const selectStyles = [
       /* The sheet hugs its options, inset like the popup (8px plus the edge). */
       .sheet::part(body) {
         /* The list starts 12px under the 24px title line and ends 4px above
-           the sheet edge (Astryx Selector sheet). */
+           the sheet edge. */
         padding-block: calc(var(--und-space-2, 0.5rem) + 2px) var(--und-space-1, 0.25rem);
         padding-inline: 0;
       }

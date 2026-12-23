@@ -5,7 +5,7 @@ import { css } from 'lit';
  * Shadow styles for `und-alert`. `@und-ui/css` (`.und-alert`) reads the same
  * custom properties; a parity test keeps the two lists in sync.
  *
- * Astryx has no Alert: this is its Banner in the `card` container (a rounded,
+ * The look is the banner in the `card` container (a rounded,
  * borderless status surface in the muted status colour, text in the matching
  * dark status colour, a 20px icon, a 28px ghost dismiss button).
  */

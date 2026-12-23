@@ -141,7 +141,7 @@ function readTrigger(el: HTMLElement): TriggerConfig {
   };
 }
 
-/** The trigger whose query the caret is in (port of Astryx `findActiveTrigger`). */
+/** The trigger whose query the caret is in. */
 function findActive(
   before: string,
   triggers: readonly TriggerConfig[],
@@ -1223,7 +1223,7 @@ export const chatComposerEditorStyles = css`
       color: inherit;
       caret-color: var(--und-accent-solid, #4a45d1);
       font: inherit;
-      /* Astryx sets the composer line at 22px. */
+      /* The composer line is 22px. */
       line-height: 1.375rem;
       overflow-wrap: anywhere;
       white-space: pre-wrap;

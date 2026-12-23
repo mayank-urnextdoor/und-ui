@@ -82,7 +82,7 @@ export class UndAvatarGroup extends UndElement {
 
         display: inline-flex;
         align-items: center;
-        /* The 2px rings sit inside the group's box, as in Astryx. */
+        /* The 2px rings sit inside the group's box. */
         padding: 2px;
       }
 

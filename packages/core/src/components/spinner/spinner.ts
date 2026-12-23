@@ -148,7 +148,7 @@ export class UndSpinner extends UndElement {
       }
 
       @media (prefers-reduced-motion: reduce) {
-        /* As in Astryx: a slow turn (3 s) instead of a fade, so the arc keeps full contrast. */
+        /* A slow turn (3 s) instead of a fade, so the arc keeps full contrast. */
         .spinner::before {
           animation-duration: 3s;
         }

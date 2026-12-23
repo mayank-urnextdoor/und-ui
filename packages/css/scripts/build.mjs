@@ -11,7 +11,7 @@
  *
  * Every CSS file in dist/ is then minified with the same conservative pass
  * @und-ui/core uses for its `css` templates (comments and whitespace go;
- * strings stay). The Astryx attribution header survives once per file.
+ * strings stay). The third-party attribution header survives once per file.
  */
 import {
   cpSync,

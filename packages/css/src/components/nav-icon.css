@@ -28,8 +28,8 @@
     block-size: var(--und-size-icon-md, 1.25rem);
   }
 
-  /* An icon without its own size draws at 20px with a 2px stroke, as
-     Astryx's mark (an explicit size, such as a 16px logo, is kept). */
+  /* An icon without its own size draws at 20px with a 2px stroke (an
+     explicit size, such as a 16px logo, is kept). */
   .und-nav-icon > und-icon:not([size]),
   .und-nav-icon > .und-icon:not([class*='und-icon--']) {
     --und-icon-size: var(--und-size-icon-md, 1.25rem);

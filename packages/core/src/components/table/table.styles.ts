@@ -10,7 +10,7 @@ export const tableStyles = css`
   @layer und.components {
     :host {
       display: block;
-      /* Fills its container even in a centring flex parent, as Astryx's wrapper does. */
+      /* Fills its container even in a centring flex parent. */
       min-inline-size: 100%;
       max-inline-size: 100%;
     }
@@ -113,7 +113,7 @@ export const tableLightStyles = css`
       text-align: start;
       vertical-align: middle;
       /* A long token (an email) breaks inside its cell instead of running
-         into the next one (Astryx --_table-cell-word-break). */
+         into the next one. */
       overflow-wrap: break-word;
     }
 
@@ -233,7 +233,7 @@ export const tableLightStyles = css`
 
     /* Inactive header controls (an unsorted column's arrows, a filter or
        menu button without data-active) recede to 35% until the header is
-       hovered or the control has focus, as Astryx. */
+       hovered or the control has focus. */
     :where(und-table) > table > thead > tr > th[aria-sort='none'] > button > [data-und-sort-icon],
     :where(und-table) > table > thead > tr > th und-icon-button[size='sm']:not([data-active]) {
       opacity: 0.35;
@@ -258,7 +258,7 @@ export const tableLightStyles = css`
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
-    /* Alignment per cell (numbers at the end), as the Astryx column align. */
+    /* Alignment per cell (numbers at the end). */
     :where(und-table) > table > :is(thead, tbody, tfoot) > tr > [data-align='end'] {
       text-align: end;
     }

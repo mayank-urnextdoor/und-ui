@@ -5,7 +5,7 @@ import { paddingRules, spaceRules } from '../shared/layout.js';
 
 /** Legacy background: `default` (none) or `subtle`. */
 export type SectionTone = 'default' | 'subtle';
-/** Astryx background variant. */
+/** Background variant. */
 export type SectionVariant = 'section' | 'transparent' | 'muted';
 
 /**
@@ -17,8 +17,8 @@ export type SectionVariant = 'section' | 'transparent' | 'muted';
  * Name only the sections that matter for navigation: too many regions make
  * the landmark list noisy.
  *
- * As in the Astryx Section it paints a surface background (`variant`) with
- * 20 px of padding by default (the Astryx docs theme), takes the spacing scale per axis or side, and
+ * It paints a surface background (`variant`) with
+ * 20 px of padding by default, takes the spacing scale per axis or side, and
  * can draw `dividers` on any side.
  *
  * @summary A page section that becomes a named region landmark when labelled.

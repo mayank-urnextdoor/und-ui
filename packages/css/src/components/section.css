@@ -2,7 +2,7 @@
 
 /*
  * .und-section: the CSS-only twin of <und-section>. A surface background and
- * 20 px of padding by default (the Astryx docs theme).
+ * 20 px of padding by default.
  *
  *   <section class="und-section und-section--padding-6" aria-labelledby="news-title">
  *     <h2 id="news-title">News</h2>

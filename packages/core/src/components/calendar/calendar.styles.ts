@@ -225,7 +225,7 @@ export const calendarStyles = css`
       box-shadow: none;
     }
 
-    /* Astryx: a disabled day keeps its ink at 30%; an adjacent-month copy is muted ink at 30%. */
+    /* A disabled day keeps its ink at 30%; an adjacent-month copy is muted ink at 30%. */
     .disabled,
     .disabled:hover {
       background: transparent;

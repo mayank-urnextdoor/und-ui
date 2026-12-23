@@ -157,7 +157,7 @@ describe('und-accordion', () => {
     if (matchMedia('(pointer: coarse)').matches) {
       expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(44);
     }
-    // Hairlines between items (Astryx divided group): none above the first.
+    // Hairlines between items (divided group): none above the first.
     expect(getComputedStyle(items(el)[0]!).borderTopStyle).toBe('none');
     expect(getComputedStyle(items(el)[1]!).borderTopStyle).toBe('solid');
     // Native disclosure marker hidden; our chevron is drawn by ::after.

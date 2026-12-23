@@ -79,7 +79,7 @@ export class UndMobileNav extends UndElement {
 
   /**
    * The edge the panel slides from; follows the text direction. Defaults to
-   * `end` (the side of the toggle in a top bar, as Astryx).
+   * `end` (the side of the toggle in a top bar).
    * @attr placement
    */
   declare placement: MobileNavPlacement;

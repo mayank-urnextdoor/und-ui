@@ -172,7 +172,7 @@ export const textFieldStyles = css`
       outline-offset: 1px;
     }
 
-    /* Astryx input clear: a 16px X in a 20px button. */
+    /* Input clear: a 16px X in a 20px button. */
     .und-text-field__clear svg {
       inline-size: 1rem;
       block-size: 1rem;

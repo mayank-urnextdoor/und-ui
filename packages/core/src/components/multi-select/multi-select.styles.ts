@@ -72,7 +72,7 @@ export const multiSelectStyles = [
     }
   `,
   // Unlayered, like the shared listbox rules it overrides: each option leads
-  // with a 24px checkbox (Astryx MultiSelector) instead of the trailing mark.
+  // with a 24px checkbox instead of the trailing mark.
   css`
     .popup {
       display: flex;

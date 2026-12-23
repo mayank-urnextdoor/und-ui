@@ -24,7 +24,7 @@ const BOTTOM_THRESHOLD = 24;
  * text, through the shared live announcer). Messages that are not streamed
  * are announced by the log itself (`polite`).
  *
- * With an `und-chat-message-list` inside (the Astryx composition), the
+ * With an `und-chat-message-list` inside (the composed model), the
  * list is the log and sets the spacing: the layout adds no padding or
  * background of its own, and the composer dock pads by `density`.
  *
