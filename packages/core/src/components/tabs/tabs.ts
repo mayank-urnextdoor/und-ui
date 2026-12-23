@@ -29,6 +29,8 @@ let menuLoad: Promise<unknown> | undefined;
 
 export type TabsOrientation = 'horizontal' | 'vertical';
 export type TabsActivation = 'automatic' | 'manual';
+/** `nav`: a navigation landmark of buttons; `tabs`: the WAI-ARIA tabs pattern. */
+export type TabsPattern = 'nav' | 'tabs';
 
 export interface TabsChangeDetail {
   value: string;
@@ -58,7 +60,15 @@ export class UndTab extends UndElement {
     menu: { type: Boolean, reflect: true },
     label: {},
     selectedLabel: { state: true },
+    pattern: { state: true },
+    boldText: { state: true },
   };
+
+  /** @internal Set by `und-tabs`. */
+  declare pattern: TabsPattern;
+
+  /** @internal Label text, rendered hidden in bold to reserve the selected width. */
+  declare boldText: string;
 
   /**
    * Makes the tab a menu button: `und-menu-item` children with `slot="menu"`
@@ -116,6 +126,8 @@ export class UndTab extends UndElement {
     this.menu = false;
     this.label = '';
     this.selectedLabel = '';
+    this.pattern = 'nav';
+    this.boldText = '';
   }
 
   override connectedCallback(): void {
@@ -123,7 +135,11 @@ export class UndTab extends UndElement {
     if (!this.slot) this.slot = 'tab';
     // Roles and states are set as attributes (not only through
     // ElementInternals) so every engine, axe and test tooling read them.
-    this.setAttribute('role', 'tab');
+    this.#applyRole();
+  }
+
+  #applyRole(): void {
+    this.setAttribute('role', this.pattern === 'tabs' ? 'tab' : 'button');
   }
 
   protected override firstUpdated(): void {
@@ -175,7 +191,18 @@ export class UndTab extends UndElement {
       menuLoad ??= import('../../menu.js');
       void menuLoad.then(() => (this.parentElement as UndElement | null)?.requestUpdate?.());
     }
-    this.setAttribute('aria-selected', String(this.selected));
+    this.#applyRole();
+    if (this.pattern === 'tabs') {
+      this.setAttribute('aria-selected', String(this.selected));
+      this.removeAttribute('aria-current');
+    } else {
+      // Astryx's navigation pattern: buttons, the selected one marked current.
+      this.removeAttribute('aria-selected');
+      if (this.selected) this.setAttribute('aria-current', 'true');
+      else this.removeAttribute('aria-current');
+    }
+    if (this.menu) this.setAttribute('aria-haspopup', 'menu');
+    else this.removeAttribute('aria-haspopup');
     if (this.disabled) this.setAttribute('aria-disabled', 'true');
     else this.removeAttribute('aria-disabled');
     this.setCustomState('selected', this.selected);
@@ -208,9 +235,23 @@ export class UndTab extends UndElement {
           ></button></und-menu
         ><span class="indicator" aria-hidden="true"></span>`;
     }
-    return html`${slots}<slot></slot><slot name="end"></slot
-      ><span class="indicator" aria-hidden="true"></span>`;
+    // The hidden bold twin keeps the tab as wide as its selected (semibold)
+    // label, so selecting a tab does not shift its neighbours.
+    return html`${slots}<span class="label"
+        ><slot @slotchange=${this.#onLabelSlot}></slot
+        ><span class="sizer" aria-hidden="true">${this.boldText}</span></span
+      ><slot name="end"></slot><span class="indicator" aria-hidden="true"></span>`;
   }
+
+  #onLabelSlot = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    this.boldText = slot
+      .assignedNodes({ flatten: true })
+      .map((node) => node.textContent ?? '')
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim();
+  };
 
   #onMenuSelect = (event: Event): void => {
     const value = (event as CustomEvent<{ value: string }>).detail.value;
@@ -263,12 +304,19 @@ export class UndTabPanel extends UndElement {
 const tabKey = (tab: UndTab, index: number): string => tab.value || String(index);
 
 /**
- * Tabs following the APG tabs pattern. `und-tab` and `und-tab-panel` are
- * light-DOM children, so the tab to panel relationships stay in one tree.
- * Arrow keys move between tabs (mirrored in right-to-left text), Home and End
- * jump to the ends, and disabled tabs are skipped. With
- * `activation="automatic"` a tab is selected when it receives focus; with
- * `manual`, Enter or Space selects it.
+ * A tab strip. `und-tab` and `und-tab-panel` are light-DOM children, so the
+ * tab to panel relationships stay in one tree.
+ *
+ * Semantics follow `pattern`. A strip without panels is a `<nav>` landmark
+ * of buttons, the selected one marked `aria-current` (as Astryx's TabList).
+ * A strip with `und-tab-panel` children, or `pattern="tabs"`, speaks the
+ * WAI-ARIA tabs pattern (`tablist`, `tab`, `aria-selected`, `tabpanel`).
+ *
+ * The strip is one tab stop (roving tabindex). Arrow keys move focus between
+ * tabs (mirrored in right-to-left text), Home and End jump to the ends, and
+ * disabled tabs are skipped. Activation is manual by default: arrows only
+ * move focus; Enter, Space or a click selects. `activation="automatic"`
+ * keeps the earlier behaviour of selecting a tab when it receives focus.
  *
  * @summary Switches between panels of related content.
  * @tag und-tabs
@@ -301,7 +349,16 @@ export class UndTabs extends UndElement {
     divider: { type: Boolean, reflect: true },
     layout: { reflect: true },
     size: { reflect: true },
+    pattern: { reflect: true },
   };
+
+  /**
+   * `nav`: a navigation landmark of buttons marked with `aria-current`
+   * (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`
+   * when the element has `und-tab-panel` children, otherwise `nav`.
+   * @attr pattern
+   */
+  declare pattern: TabsPattern | undefined;
 
   /**
    * `hug` (default) sizes tabs to their content; `fill` shares the width
@@ -330,14 +387,14 @@ export class UndTabs extends UndElement {
   declare orientation: TabsOrientation;
 
   /**
-   * `automatic` selects a tab when it receives focus; `manual` waits for
-   * Enter or Space.
+   * `manual` (default) waits for Enter, Space or a click; `automatic` selects
+   * a tab as soon as it receives focus (the behaviour before 0.5).
    * @attr activation
    */
   declare activation: TabsActivation;
 
   /**
-   * Accessible name of the tab list.
+   * Accessible name of the tab list. The `nav` pattern defaults to "Tabs".
    * @attr label
    */
   declare label: string | undefined;
@@ -355,7 +412,7 @@ export class UndTabs extends UndElement {
     getItems: () => (this.#foreignKey ? [] : this.#tabs()),
     getDirection: () => this.#dir.dir,
     onActiveChange: (item) => {
-      if (this.activation !== 'manual') this.#select(item as UndTab);
+      if (this.activation === 'automatic') this.#select(item as UndTab);
     },
   };
 
@@ -363,7 +420,7 @@ export class UndTabs extends UndElement {
     super();
     this.value = '';
     this.orientation = 'horizontal';
-    this.activation = 'automatic';
+    this.activation = 'manual';
     this.divider = false;
     this.layout = 'hug';
     this.size = 'md';
@@ -377,6 +434,12 @@ export class UndTabs extends UndElement {
 
   #tabs(): UndTab[] {
     return [...this.children].filter((el): el is UndTab => el.localName === 'und-tab');
+  }
+
+  /** The pattern in effect: the attribute, else `tabs` when there are panels. */
+  get #effectivePattern(): TabsPattern {
+    if (this.pattern === 'nav' || this.pattern === 'tabs') return this.pattern;
+    return !isServer && this.#panels().length > 0 ? 'tabs' : 'nav';
   }
 
   #panels(): UndTabPanel[] {
@@ -447,11 +510,13 @@ export class UndTabs extends UndElement {
   protected override updated(): void {
     const tabs = this.#tabs();
     const panels = this.#panels();
+    const pattern = this.#effectivePattern;
     const used = new Set<UndTabPanel>();
     tabs.forEach((tab, index) => {
       const key = tabKey(tab, index);
       const selected = tab.menu ? tab.menuValues.includes(this.value) : key === this.value;
       tab.selected = selected;
+      tab.pattern = pattern;
       if (tab.menu) tab.syncMenuLabel(this.value);
       tab.id ||= createId('und-tab');
       const panel =
@@ -460,7 +525,10 @@ export class UndTabs extends UndElement {
       if (panel) {
         used.add(panel);
         panel.id ||= createId('und-tab-panel');
-        tab.setAttribute('aria-controls', panel.id);
+        // Outside the tabs pattern a panel is a region labelled by its tab.
+        panel.setAttribute('role', pattern === 'tabs' ? 'tabpanel' : 'region');
+        if (pattern === 'tabs') tab.setAttribute('aria-controls', panel.id);
+        else tab.removeAttribute('aria-controls');
         panel.setAttribute('aria-labelledby', tab.id);
         panel.hidden = !selected;
       } else {
@@ -468,7 +536,10 @@ export class UndTabs extends UndElement {
       }
     });
     for (const panel of panels) if (!used.has(panel)) panel.hidden = true;
-    this.#rovingOptions.orientation = this.orientation === 'vertical' ? 'vertical' : 'horizontal';
+    // The navigation pattern takes both arrow axes (as Astryx); the tabs
+    // pattern keeps to its declared orientation.
+    this.#rovingOptions.orientation =
+      pattern === 'nav' ? 'both' : this.orientation === 'vertical' ? 'vertical' : 'horizontal';
     this.#applyTabStops();
   }
 
@@ -479,17 +550,31 @@ export class UndTabs extends UndElement {
   }
 
   protected override render(): TemplateResult {
-    return html`<div
-        part="tablist"
-        class="tablist"
-        role="tablist"
-        aria-orientation=${this.orientation === 'vertical' ? 'vertical' : 'horizontal'}
-        aria-label=${this.label || nothing}
-      >
-        <slot name="tab" @slotchange=${this.#onSlotChange}></slot>
-        <div class="actions"><slot name="actions"></slot></div>
+    const actions = html`<div class="actions"><slot name="actions"></slot></div>`;
+    const panels = html`<div part="panels" class="panels">
+      <slot @slotchange=${this.#onSlotChange}></slot>
+    </div>`;
+    if (this.#effectivePattern === 'nav') {
+      // aria-orientation is not allowed on the navigation role.
+      return html`<nav part="tablist" class="tablist" aria-label=${this.label || 'Tabs'}>
+          <div class="strip"><slot name="tab" @slotchange=${this.#onSlotChange}></slot></div>
+          ${actions}
+        </nav>
+        ${panels}`;
+    }
+    // A tablist owns only tabs, so the actions sit beside it.
+    return html`<div part="tablist" class="tablist">
+        <div
+          class="strip"
+          role="tablist"
+          aria-orientation=${this.orientation === 'vertical' ? 'vertical' : 'horizontal'}
+          aria-label=${this.label || nothing}
+        >
+          <slot name="tab" @slotchange=${this.#onSlotChange}></slot>
+        </div>
+        ${actions}
       </div>
-      <div part="panels" class="panels"><slot @slotchange=${this.#onSlotChange}></slot></div>`;
+      ${panels}`;
   }
 }
 
