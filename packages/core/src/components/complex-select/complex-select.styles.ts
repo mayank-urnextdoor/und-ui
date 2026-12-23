@@ -12,7 +12,7 @@ export const complexSelectStyles = [
   css`
     .popup {
       box-sizing: border-box;
-      padding: var(--und-complex-select-popup-padding, var(--und-space-2, 0.5rem));
+      padding: var(--und-complex-select-popup-padding, var(--und-space-3, 0.75rem));
       max-block-size: calc(100dvh - 1rem);
       overflow: auto;
     }

@@ -59,7 +59,7 @@
   }
 
   .und-complex-select__popup {
-    padding: var(--und-space-2, 0.5rem);
+    padding: var(--und-space-3, 0.75rem);
     border-radius: var(--und-radius-container, 0.75rem);
     background: var(--und-bg-raised, #fff);
     box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);

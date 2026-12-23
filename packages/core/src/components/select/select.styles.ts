@@ -137,6 +137,9 @@ export const selectStyles = [
 
       /* The sheet hugs its options, inset like the popup (8px plus the edge). */
       .sheet::part(body) {
+        /* The list starts 12px under the 24px title line and ends 4px above
+           the sheet edge (Astryx Selector sheet). */
+        padding-block: calc(var(--und-space-2, 0.5rem) + 2px) var(--und-space-1, 0.25rem);
         padding-inline: 0;
       }
 

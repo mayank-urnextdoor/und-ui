@@ -1026,6 +1026,8 @@ export class UndMultiSelect extends UndElement {
         this.#sheet
           ? html`<und-bottom-sheet
               class="sheet"
+              height="hug"
+              no-close-button
               label=${name}
               .open=${this.open}
               @und-open-change=${this.#onSheetOpenChange}

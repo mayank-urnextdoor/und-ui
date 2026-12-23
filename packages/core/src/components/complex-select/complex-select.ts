@@ -57,7 +57,7 @@ const FOCUSABLE =
  * @csspart popup - The popup that holds the content.
  * @csspart status-icon - The status icon.
  *
- * @cssprop [--und-complex-select-popup-padding] - Padding of the popup (8px).
+ * @cssprop [--und-complex-select-popup-padding] - Padding of the popup (12px).
  *
  * @fires {CustomEvent<ComplexSelectOpenChangeDetail>} und-open-change - The popup opened or closed.
  *

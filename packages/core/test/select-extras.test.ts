@@ -220,6 +220,20 @@ describe('und-complex-select', () => {
     expect(el.open).toBe(false);
     expect(el.shadowRoot!.activeElement).toBe(trigger);
   });
+
+  it('pads the popup by 12px, as Astryx ComplexSelector', async () => {
+    const el = await fixture<UndComplexSelect>(
+      html`<und-complex-select label="Blend" trigger-label="Apple"
+        ><button>Pick</button></und-complex-select
+      >`,
+    );
+    await el.updateComplete;
+    el.shadowRoot!.querySelector<HTMLElement>('#trigger')!.click();
+    await el.updateComplete;
+    const popup = el.shadowRoot!.querySelector<HTMLElement>('.popup')!;
+    expect(getComputedStyle(popup).paddingTop).toBe('12px');
+    expect(getComputedStyle(popup).paddingInlineStart).toBe('12px');
+  });
 });
 
 describe('und-typeahead open-on-focus', () => {
@@ -323,6 +337,10 @@ describe('bottom-sheet presentation', () => {
     await userEvent.keyboard('{Enter}');
     await el.updateComplete;
     expect(el.value).toEqual(['A']);
+    // Like und-select's sheet (Astryx MultiSelector): hugs its options, no close button.
+    const sheet = el.shadowRoot!.querySelector('und-bottom-sheet')!;
+    expect(sheet.getAttribute('height')).toBe('hug');
+    expect(sheet.shadowRoot!.querySelector('.close')).toBeNull();
     await userEvent.keyboard('{Escape}');
     await vi.waitFor(() => expect(el.open).toBe(false));
   });
