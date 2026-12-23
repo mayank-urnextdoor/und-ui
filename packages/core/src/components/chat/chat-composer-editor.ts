@@ -345,6 +345,18 @@ export class ChatComposerEditor {
     }
     this.#insertNode(this.#doc.createTextNode(room));
     this.#afterEdit();
+    // Re-set the caret at the end of the text before it, after #tidy() adds
+    // the trailing <br>: WebKit otherwise types the next character before
+    // an inserted line break instead of after it.
+    const caret = this.#range();
+    if (!caret?.collapsed) return;
+    const { startContainer: node, startOffset: offset } = caret;
+    const last = node instanceof Text ? node : node.childNodes[offset - 1];
+    if (!(last instanceof Text) || (last === node && offset !== last.length)) return;
+    const end = this.#doc.createRange();
+    end.setStart(last, last.length);
+    end.collapse(true);
+    this.#select(end);
   }
 
   /** Replaces a token with its value as text (a pasted block becomes editable again). */

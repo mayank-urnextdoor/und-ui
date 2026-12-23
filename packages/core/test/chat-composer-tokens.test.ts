@@ -57,6 +57,16 @@ const options = (el: UndChatComposer): HTMLElement[] => [
   ...listbox(el).querySelectorAll<HTMLElement>('[role="option"]'),
 ];
 
+/**
+ * A synthetic paste event. Firefox drops `clipboardData` from the
+ * ClipboardEvent constructor, so the data is set on the event itself.
+ */
+function pasteEvent(clipboardData: DataTransfer, bubbles = false): ClipboardEvent {
+  const event = new ClipboardEvent('paste', { clipboardData, bubbles, cancelable: true });
+  Object.defineProperty(event, 'clipboardData', { value: clipboardData });
+  return event;
+}
+
 async function type(el: UndChatComposer, text: string): Promise<void> {
   el.focus();
   await userEvent.keyboard(text);
@@ -263,9 +273,7 @@ describe('und-chat-composer token editor', () => {
       const data = new DataTransfer();
       data.setData('text/plain', text);
       if (htmlText) data.setData('text/html', htmlText);
-      editable(el).dispatchEvent(
-        new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
-      );
+      editable(el).dispatchEvent(pasteEvent(data, true));
     };
     paste('short <b>bold</b>', '<img src=x onerror=alert(1)><b>bold</b>');
     expect(editable(el).querySelector('img, b')).toBeNull();
@@ -293,15 +301,11 @@ describe('und-chat-composer token editor', () => {
     el.focus();
     const data = new DataTransfer();
     data.setData('text/plain', 'a long enough paste');
-    editable(el).dispatchEvent(
-      new ClipboardEvent('paste', { clipboardData: data, cancelable: true }),
-    );
+    editable(el).dispatchEvent(pasteEvent(data));
     expect(el.tokens[0]?.label).toBe('Pasted note');
     const withFile = new DataTransfer();
     withFile.items.add(new File(['x'], 'a.txt', { type: 'text/plain' }));
-    editable(el).dispatchEvent(
-      new ClipboardEvent('paste', { clipboardData: withFile, cancelable: true }),
-    );
+    editable(el).dispatchEvent(pasteEvent(withFile));
     expect(files.map((file) => file.name)).toEqual(['a.txt']);
   });
 
