@@ -35,7 +35,7 @@ props:
     type: enum
     values: [both, horizontal, vertical]
     attribute: axis
-    description: 'Astryx flex centering: a full-width flex box that centers its children on both axes or one. Unset keeps the max-width column.'
+    description: 'Flex centering: a full-width flex box that centers its children on both axes or one. Unset keeps the max-width column.'
   inline:
     type: boolean
     default: false

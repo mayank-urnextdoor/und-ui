@@ -87,7 +87,7 @@ props:
   initialFocus:
     type: string
     attribute: initial-focus
-    description: Selector of the element to focus on open (default an autofocus element, then the title, as Astryx).
+    description: Selector of the element to focus on open (default an autofocus element, then the title).
     platforms: [web]
   closeLabel:
     type: string

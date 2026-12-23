@@ -20,7 +20,7 @@ props:
     values: [column, row, vertical, horizontal]
     default: column
     attribute: direction
-    description: 'Main axis. column (or vertical) is a vertical stack, row (or horizontal) a horizontal stack: the Astryx VStack and HStack (there are no separate hstack and vstack elements).'
+    description: 'Main axis. column (or vertical) is a vertical stack, row (or horizontal) a horizontal stack (there are no separate hstack and vstack elements).'
   gap:
     type: string
     attribute: gap
@@ -49,12 +49,12 @@ props:
     type: enum
     values: [start, center, end, between, around, evenly, stretch]
     attribute: h-align
-    description: 'Horizontal alignment whatever the direction (Astryx hAlign): main axis of a row, cross axis of a column. Wins over align-items and justify-content.'
+    description: 'Horizontal alignment whatever the direction: main axis of a row, cross axis of a column. Wins over align-items and justify-content.'
   vAlign:
     type: enum
     values: [start, center, end, between, around, evenly, stretch]
     attribute: v-align
-    description: 'Vertical alignment whatever the direction (Astryx vAlign): cross axis of a row, main axis of a column.'
+    description: 'Vertical alignment whatever the direction: cross axis of a row, main axis of a column.'
   scrollable:
     type: boolean
     default: false

@@ -36,7 +36,7 @@ a11y:
 platforms:
   web:
     element: und-chat-system-message
-    notes: Ported from the Astryx Chat system message (composition API, light-DOM children).
+    notes: Part of the chat composition API (light-DOM children).
   flutter:
     mapping: 'A centred caption row.'
   swiftui:

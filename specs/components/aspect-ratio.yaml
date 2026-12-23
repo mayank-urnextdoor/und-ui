@@ -31,7 +31,7 @@ props:
     values: [rectangle, ellipse]
     default: rectangle
     attribute: shape
-    description: 'Shape of the box: ellipse clips it (a circle at 1/1), as in Astryx.'
+    description: 'Shape of the box: ellipse clips it (a circle at 1/1).'
 
 slots:
   default: The media or content to fit.

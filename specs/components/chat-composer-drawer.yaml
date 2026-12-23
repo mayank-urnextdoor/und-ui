@@ -50,7 +50,7 @@ a11y:
 platforms:
   web:
     element: und-chat-composer-drawer
-    notes: Ported from the Astryx Chat composer drawer (composition API, light-DOM children).
+    notes: Part of the chat composition API (light-DOM children).
   flutter:
     mapping: 'A panel above the composer with a drag-handle toggle.'
   swiftui:

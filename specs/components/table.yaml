@@ -109,7 +109,7 @@ props:
     type: boolean
     default: false
     attribute: framed
-    description: 'Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container.'
+    description: 'Draws a rounded card (border, radius, surface) around the table. Off by default: the table sits on its container.'
 
 events:
   - name: und-sort

@@ -23,7 +23,7 @@ props:
     type: string
     default: md
     attribute: min
-    description: 'Minimum column width of the responsive grid (8, 12, 16, 24 or 32 rem), or a number of pixels such as 240 (Astryx minWidth). --und-grid-min sets any width.'
+    description: 'Minimum column width of the responsive grid (8, 12, 16, 24 or 32 rem), or a number of pixels such as 240. --und-grid-min sets any width.'
   gap:
     type: string
     attribute: gap
@@ -50,7 +50,7 @@ props:
     type: enum
     values: [start, center, end, stretch]
     attribute: justify-items
-    description: Inline-axis alignment of the items in their cells (Astryx justify).
+    description: Inline-axis alignment of the items in their cells.
   maxColumns:
     type: number
     attribute: max-columns

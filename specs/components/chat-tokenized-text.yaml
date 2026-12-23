@@ -33,7 +33,7 @@ a11y:
 platforms:
   web:
     element: und-chat-tokenized-text
-    notes: Ported from the Astryx Chat tokenized text (composition API, light-DOM children).
+    notes: Part of the chat composition API (light-DOM children).
   flutter:
     mapping: 'Text spans with inline chips.'
   swiftui:

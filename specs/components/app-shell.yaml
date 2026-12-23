@@ -20,7 +20,7 @@ props:
     values: [drawer, inline]
     default: drawer
     attribute: mobile-nav
-    description: 'Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier inline panel.'
+    description: 'Narrow-layout presentation of the panel: `drawer` (default) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier inline panel.'
   open:
     type: boolean
     default: false

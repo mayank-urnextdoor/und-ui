@@ -20,7 +20,7 @@ props:
     type: enum
     values: [nav, tabs]
     attribute: pattern
-    description: '`nav`: a navigation landmark of buttons marked with aria-current (Astryx default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has panels, otherwise `nav`.'
+    description: '`nav`: a navigation landmark of buttons marked with aria-current (the default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has panels, otherwise `nav`.'
   value:
     type: string
     attribute: value

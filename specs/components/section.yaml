@@ -29,7 +29,7 @@ props:
     values: [section, transparent, muted]
     default: section
     attribute: variant
-    description: 'Background (Astryx Section): the surface colour, transparent or muted.'
+    description: 'Background: the surface colour, transparent or muted.'
   dividers:
     type: string
     attribute: dividers

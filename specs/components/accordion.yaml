@@ -27,12 +27,12 @@ props:
     values: [divided, card]
     default: divided
     attribute: variant
-    description: divided separates items with hairlines; card draws every item as its own card, 8px apart (Astryx CollapsibleGroup in cards).
+    description: divided separates items with hairlines; card draws every item as its own card, 8px apart.
   density:
     type: enum
     values: [compact, balanced, spacious]
     attribute: density
-    description: 'Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px), as Astryx CollapsibleGroup density.'
+    description: 'Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px).'
 
 slots:
   default: Native details elements, each starting with a summary.

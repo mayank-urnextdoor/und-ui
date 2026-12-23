@@ -48,7 +48,7 @@ a11y:
 platforms:
   web:
     element: und-chat-layout-scroll-button
-    notes: Ported from the Astryx Chat layout scroll button (composition API, light-DOM children).
+    notes: Part of the chat composition API (light-DOM children).
   flutter:
     mapping: 'A floating pill button.'
   swiftui:

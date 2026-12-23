@@ -83,7 +83,7 @@ props:
     type: enum
     values: [user, assistant, system]
     attribute: sender
-    description: 'Alias of variant (the Astryx name); selects the composed model where the message only lays out its parts.'
+    description: 'Alias of variant; selects the composed model where the message only lays out its parts.'
   name:
     type: string
     attribute: name

@@ -101,7 +101,7 @@ props:
     type: enum
     values: [sm, md, lg]
     attribute: size
-    description: 'Size: lg adds block padding (sm and md match Astryx and look alike).'
+    description: 'Size: lg adds block padding (sm and md look alike).'
     platforms: [web, css]
   showCount:
     type: boolean

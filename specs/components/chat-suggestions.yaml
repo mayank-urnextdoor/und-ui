@@ -97,7 +97,7 @@ a11y:
 platforms:
   web:
     element: und-chat-suggestions
-    notes: 'Ported from Astryx ChatComposerInput triggers and useTriggerMenu. Data element (renders nothing); the composer lazy-loads its token editor when a suggestions child is present.'
+    notes: 'Data element (renders nothing); the composer lazy-loads its token editor when a suggestions child is present.'
   flutter:
     mapping: 'TextField with an overlay of suggestions driven by the text before the cursor; WidgetSpan chips.'
   swiftui:

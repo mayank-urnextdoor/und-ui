@@ -70,7 +70,7 @@ a11y:
 platforms:
   web:
     element: und-chat-dictation-button
-    notes: Ported from the Astryx Chat dictation button (composition API, light-DOM children).
+    notes: Part of the chat composition API (light-DOM children).
   flutter:
     mapping: 'A microphone toggle button using the platform speech recogniser.'
   swiftui:

@@ -47,7 +47,7 @@ props:
     values: [default, compact]
     default: default
     attribute: density
-    description: Row spacing; compact halves the block padding (Astryx density).
+    description: Row spacing; compact halves the block padding.
   items:
     type: string
     attribute: null

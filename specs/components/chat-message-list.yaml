@@ -57,7 +57,7 @@ a11y:
 platforms:
   web:
     element: und-chat-message-list
-    notes: Ported from the Astryx Chat message list (composition API, light-DOM children).
+    notes: Part of the chat composition API (light-DOM children).
   flutter:
     mapping: 'A lazy column of messages.'
   swiftui:

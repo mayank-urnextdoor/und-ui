@@ -47,7 +47,7 @@ a11y:
 platforms:
   web:
     element: und-chat-message-metadata
-    notes: Ported from the Astryx Chat message metadata (composition API, light-DOM children).
+    notes: Part of the chat composition API (light-DOM children).
   flutter:
     mapping: 'A caption row of text and icons.'
   swiftui:

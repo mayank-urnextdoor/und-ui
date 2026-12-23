@@ -48,7 +48,7 @@ props:
     type: boolean
     default: false
     attribute: dividers
-    description: 'Draws a hairline between rows (Astryx hasDividers); without it rows are rounded and 2px apart.'
+    description: 'Draws a hairline between rows; without it rows are rounded and 2px apart.'
 events:
   - name: change
     description: 'Native change event from the checkbox the user toggled.'
