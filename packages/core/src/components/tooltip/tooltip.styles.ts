@@ -5,7 +5,7 @@ import { css } from 'lit';
  * Shadow styles for `und-tooltip`. The host is the bubble (a manual popover in
  * the top layer). `@und-ui/css` (`.und-tooltip`) reads the same custom
  * properties. Surface: the inverted surface the toast also paints, container
- * radius, body text, no shadow. Motion: fade in at `motion.tooltip-enter`,
+ * radius, body text, no shadow. Motion: fade in at `motion.menu-enter` (as popovers),
  * sliding one small step from the trigger side while scaling 0.95 -> 1; exit
  * is instant. The entrance is a keyframe animation rather than a
  * `@starting-style` transition: Firefox does not start that transition after
@@ -58,7 +58,7 @@ export const tooltipStyles = css`
     }
 
     :host([open]) {
-      animation: und-tooltip-in var(--und-motion-tooltip-enter, 175ms)
+      animation: und-tooltip-in var(--und-motion-menu-enter, 165ms)
         var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 

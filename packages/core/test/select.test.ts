@@ -416,6 +416,40 @@ describe('und-select placeholder option', () => {
   });
 });
 
+describe('und-select placeholder without a selected option', () => {
+  it('shows the placeholder instead of the first option and only highlights it on open', async () => {
+    const el = await fixture<UndSelect>(
+      html`<und-select mode="custom" label="Fruit" placeholder="Select a fruit...">
+        <select>
+          <option>Apple</option>
+          <option>Banana</option>
+        </select>
+      </und-select>`,
+    );
+    await el.updateComplete;
+    expect(el.value).toBe('');
+    expect(el.selectedIndex).toBe(-1);
+    expect(el.shadowRoot!.querySelector('.value')!.textContent!.trim()).toBe('Select a fruit...');
+    trigger(el).focus();
+    await press(el, '{ArrowDown}');
+    expect(activeText(el)).toBe('Apple');
+    expect(listbox(el).querySelector('[aria-selected="true"]')).toBeNull();
+  });
+
+  it('keeps an option marked selected', async () => {
+    const el = await fixture<UndSelect>(
+      html`<und-select mode="custom" label="Fruit" placeholder="Select a fruit...">
+        <select>
+          <option>Apple</option>
+          <option selected>Banana</option>
+        </select>
+      </und-select>`,
+    );
+    await el.updateComplete;
+    expect(el.value).toBe('Banana');
+  });
+});
+
 describe('und-select (native mode)', () => {
   it('keeps the native select as the control and styles it', async () => {
     const { form, el } = await mount('native');

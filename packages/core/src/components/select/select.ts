@@ -296,6 +296,8 @@ export class UndSelect extends UndElement {
   #describedText = '';
   #nativeError = '';
   #pendingValue: string | null = null;
+  /** A value was picked or set, so a `placeholder` no longer stands in for "no explicit choice". */
+  #touched = false;
   #parts: HostFieldParts | undefined;
   #ownDescribedBy = '';
   #ownInvalid = false;
@@ -365,6 +367,7 @@ export class UndSelect extends UndElement {
     // Set before the <select> child exists (a framework writing a form
     // control's initial value): keep it and apply it once the option arrives.
     this.#pendingValue = value;
+    this.#touched = true;
     if (this.#select && this.#applyPending()) this.#sync();
   }
 
@@ -444,6 +447,7 @@ export class UndSelect extends UndElement {
     // The inner select is reset by the same form reset.
     this.#nativeError = '';
     this.#pendingValue = null;
+    this.#touched = false;
     queueMicrotask(() => this.#sync());
   }
 
@@ -484,6 +488,19 @@ export class UndSelect extends UndElement {
       }
       this.#applyPending();
       this.#resolved = this.#resolveMode();
+      // A native select shows its first option when none is marked `selected`.
+      // With a placeholder that is not a choice the user made (Astryx shows the
+      // placeholder), so the custom trigger starts empty.
+      if (
+        select &&
+        this.#resolved === 'custom' &&
+        this.placeholder &&
+        !this.#touched &&
+        select.selectedIndex >= 0 &&
+        ![...select.options].some((option) => option.defaultSelected)
+      ) {
+        select.selectedIndex = -1;
+      }
       if (select) {
         const custom = this.#resolved === 'custom';
         const disabled = custom || this.disabled || this.#original.disabled;
@@ -752,6 +769,7 @@ export class UndSelect extends UndElement {
     if (!select || !option || option.disabled) return;
     if (select.selectedIndex === index) return;
     select.selectedIndex = index;
+    this.#touched = true;
     this.#pendingValue = null;
     this.#sync();
     // Fire on the inner <select> (as native mode does) so both modes reach
@@ -948,6 +966,8 @@ export class UndSelect extends UndElement {
         this.#sheet
           ? html`<und-bottom-sheet
               class="sheet"
+              height="hug"
+              no-close-button
               label=${name}
               .open=${this.open}
               @und-open-change=${this.#onSheetOpenChange}

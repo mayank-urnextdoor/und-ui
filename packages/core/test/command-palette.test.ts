@@ -18,6 +18,7 @@ import {
   matchesCombo,
   type UndCommandPalette,
 } from '../src/components/command-palette/command-palette.js';
+import { commandPaletteStyles } from '../src/components/command-palette/command-palette.styles.js';
 import { toast, type UndToaster } from '../src/toast.js';
 
 beforeEach(instantMotion);
@@ -289,5 +290,52 @@ describe('und-command-palette', () => {
     await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(false));
     el.open = false;
     await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(true));
+  });
+});
+
+describe('und-command-palette inline', () => {
+  const mount = (attrs: { highlightFirst: boolean }) =>
+    fixture<UndCommandPalette>(
+      html`<und-command-palette inline label="Jobs" ?highlight-first=${attrs.highlightFirst}>
+        <option value="status:overdue" data-code data-description="Status is Overdue">
+          status:overdue
+        </option>
+        <option value="sj-1" data-submenu>No cooling</option>
+      </und-command-palette>`,
+    );
+
+  const input = (el: UndCommandPalette) => el.shadowRoot!.querySelector<HTMLInputElement>('input')!;
+
+  it('starts with nothing active, or the first command with highlight-first', async () => {
+    const plain = await mount({ highlightFirst: false });
+    expect(input(plain).hasAttribute('aria-activedescendant')).toBe(false);
+    cleanupFixtures();
+    const first = await mount({ highlightFirst: true });
+    const id = input(first).getAttribute('aria-activedescendant');
+    expect(id).toBeTruthy();
+    const active = first.shadowRoot!.getElementById(id!)!;
+    expect(active.getAttribute('aria-selected')).toBe('true');
+    expect(active.textContent).toContain('status:overdue');
+  });
+
+  it('shows a code label as a monospace chip in a supporting-size row', async () => {
+    const el = await mount({ highlightFirst: false });
+    const code = el.shadowRoot!.querySelector<HTMLElement>('.cmd-code')!;
+    expect(code.tagName).toBe('CODE');
+    expect(getComputedStyle(code).fontFamily).toMatch(/mono|consolas|menlo/i);
+    const label = code.closest<HTMLElement>('.label')!;
+    expect(getComputedStyle(label).fontSize).toBe('12px');
+  });
+
+  it('shows the drill-in chevron on the active row only', async () => {
+    const el = await mount({ highlightFirst: true });
+    const chevron = el.shadowRoot!.querySelector<HTMLElement>('.submenu')!;
+    expect(getComputedStyle(chevron).visibility).toBe('hidden');
+  });
+
+  it('uses 16px text in the field and rows on a coarse pointer', () => {
+    const text = commandPaletteStyles.cssText;
+    const coarse = text.slice(text.indexOf('@media (pointer: coarse)'));
+    expect(coarse).toMatch(/\.input,\s*\.option\s*\{\s*font-size: max\(1rem/);
   });
 });

@@ -13,7 +13,8 @@ import { css } from 'lit';
  * Motion: enter over `duration.medium-max` on the standard (enter) curve with
  * scale 0.95 -> 1 and a 16px rise. `motion.dialog-enter` gates it: when that
  * token is 0ms (reduced motion themes, tests) the entry is instant. The scrim
- * fades at `motion.scrim`; exit at `motion.dialog-exit`. `@starting-style` drives the entry. The exit keeps the
+ * appears at once and the dialog closes at once (Astryx); subclasses such as
+ * the drawer set their own exit. `@starting-style` drives the entry. The exit keeps the
  * dialog in the top layer with `overlay` + `allow-discrete`, so it only runs
  * where `overlay` is supported; elsewhere the dialog closes instantly.
  * Reduced motion removes the movement and keeps at most a short cross-fade.
@@ -33,7 +34,8 @@ export const dialogStyles = css`
         calc(var(--und-motion-dialog-enter, 310ms) * 100),
         var(--und-duration-medium-max, 550ms)
       );
-      --_exit: var(--und-motion-dialog-exit, 217ms);
+      /* Astryx closes a dialog at once; drawers and sheets set their own exit. */
+      --_exit: 0ms;
       --_spatial: var(--und-motion-spatial, 1);
       --_shift: calc(16px * var(--_spatial));
       --_scale: calc(1 - 0.05 * var(--_spatial));
@@ -80,12 +82,6 @@ export const dialogStyles = css`
       background: var(--und-bg-overlay, #0b0d1673);
       opacity: 1;
       transition: opacity var(--und-motion-scrim, 175ms) linear;
-    }
-
-    @starting-style {
-      .dialog[open]::backdrop {
-        opacity: 0;
-      }
     }
 
     @supports (overlay: auto) {
@@ -142,16 +138,61 @@ export const dialogStyles = css`
       border-radius: 0;
     }
 
+    /* Bottom sheet presentation (Astryx BottomSheet): full width up to 40rem at the
+       bottom edge, container-radius top corners, hairline top and side edges, a 24px
+       grab zone with a 36x4px handle, rising from below. */
+    .dialog.sheet {
+      --_shift: calc(100% * var(--_spatial));
+      --_scale: 1;
+
+      inline-size: 100%;
+      max-inline-size: min(100%, var(--und-bottom-sheet-max-width, 40rem));
+      block-size: var(--und-dialog-sheet-height, auto);
+      max-block-size: min(92dvh, 100dvh);
+      margin-block: auto 0;
+      margin-inline: auto;
+      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+      border-block-end: 0;
+      border-start-start-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
+      border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      padding-block-end: env(safe-area-inset-bottom, 0);
+    }
+
+    .grab {
+      display: grid;
+      flex: none;
+      place-items: center;
+      min-block-size: var(--und-space-6, 1.5rem);
+    }
+
+    .handle {
+      inline-size: 2.25rem;
+      block-size: var(--und-space-1, 0.25rem);
+      border-radius: var(--und-radius-full, 9999px);
+      background: var(--und-border-strong, #8b90a0);
+    }
+
+    .sheet .header {
+      padding-block-start: 0;
+    }
+
+    /* The actions follow the content, as in a sheet's stack. */
+    .sheet .body {
+      flex: 0 1 auto;
+    }
+
     .header {
       display: flex;
       gap: var(--und-space-3, 0.75rem);
       align-items: start;
-      padding-block: var(--und-space-3, 0.75rem) 0;
+      padding-block: var(--und-space-2, 0.5rem) 0;
       padding-inline: var(--und-space-4, 1rem);
     }
 
     :host([variant='alert']) .header {
-      padding-block-start: var(--und-space-4, 1rem);
+      padding-block-start: calc(var(--und-space-4, 1rem) - 2px);
     }
 
     .header-end {
@@ -165,10 +206,16 @@ export const dialogStyles = css`
     .title {
       flex: 1 1 auto;
       min-inline-size: 0;
-      margin: 0;
+      /* Centred on the 32px close button, which bleeds 8px above the row (Astryx). */
+      margin: 2px 0 0;
       font-size: 1.25rem;
       font-weight: var(--und-font-weight-semibold, 600);
       line-height: 1.75rem;
+    }
+
+    /* Without the close button the title row keeps its 32px rhythm (Astryx). */
+    :host(:not([variant='alert'])) .header:not(:has(.close)) .title {
+      margin-block-end: 2px;
     }
 
     /* Programmatic fallback target (tabindex -1), not an interactive control. */
@@ -224,7 +271,7 @@ export const dialogStyles = css`
       place-items: center;
       inline-size: 2rem;
       block-size: var(--und-size-element-md, 2rem);
-      margin-block: -2px;
+      margin-block: 0;
       margin-inline-end: calc(-1 * var(--und-space-2, 0.5rem));
       padding: 0;
       border: 0;
@@ -256,7 +303,7 @@ export const dialogStyles = css`
       .close {
         inline-size: var(--und-target-min-coarse, 44px);
         block-size: var(--und-target-min-coarse, 44px);
-        margin-block: -8px;
+        margin-block: -6px;
       }
     }
 
@@ -287,6 +334,10 @@ export const dialogStyles = css`
 
       .close:focus-visible {
         outline-color: Highlight;
+      }
+
+      .handle {
+        background: CanvasText;
       }
     }
   }

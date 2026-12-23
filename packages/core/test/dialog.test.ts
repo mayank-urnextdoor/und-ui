@@ -389,6 +389,34 @@ describe('und-dialog', () => {
   });
 });
 
+describe('und-dialog presentation', () => {
+  it('shows as a bottom sheet with a grab handle and no close button', async () => {
+    const el = await fixture<UndDialog>(
+      html`<und-dialog label="Edit profile" presentation="bottom-sheet"><p>Body</p></und-dialog>`,
+    );
+    el.open = true;
+    await el.updateComplete;
+    const dialog = el.shadowRoot!.querySelector('dialog')!;
+    expect(dialog.classList.contains('sheet')).toBe(true);
+    expect(el.shadowRoot!.querySelector('[part="handle"]')).not.toBeNull();
+    expect(el.shadowRoot!.querySelector('.close')).toBeNull();
+    const rect = dialog.getBoundingClientRect();
+    expect(Math.round(rect.bottom)).toBe(window.innerHeight);
+    expect(getComputedStyle(dialog).borderBottomLeftRadius).toBe('0px');
+  });
+
+  it('stays a centred dialog for adaptive on a fine pointer', async () => {
+    const el = await fixture<UndDialog>(
+      html`<und-dialog label="Edit profile" presentation="adaptive"><p>Body</p></und-dialog>`,
+    );
+    el.open = true;
+    await el.updateComplete;
+    const sheet = matchMedia('(max-width: 1024px) and (pointer: coarse) and (hover: none)').matches;
+    expect(el.shadowRoot!.querySelector('dialog')!.classList.contains('sheet')).toBe(sheet);
+    expect(Boolean(el.shadowRoot!.querySelector('.close'))).toBe(!sheet);
+  });
+});
+
 describe('und-drawer', () => {
   it('slides from the inline end, which is the left edge in RTL', async () => {
     const wrapper = await fixture<HTMLDivElement>(

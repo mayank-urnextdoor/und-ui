@@ -112,11 +112,24 @@ props:
     default: mod+k
     attribute: hotkey-combo
     description: The shortcut used when hotkey is set; mod is Ctrl or Cmd.
+  presentation:
+    type: enum
+    values: [dialog, adaptive, bottom-sheet]
+    default: dialog
+    attribute: presentation
+    description: 'dialog is a centred window; bottom-sheet rises from the bottom edge with a grab handle and no close button; adaptive is a bottom sheet on touch-first screens up to 1024px (coarse pointer, no hover) and a dialog elsewhere.'
+    platforms: [web]
   inline:
     type: boolean
     default: false
     attribute: inline
     description: 'Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open.'
+  highlightFirst:
+    type: boolean
+    default: false
+    attribute: highlight-first
+    description: Inline, starts with the first command active so Enter runs it straight away (a modal palette always does).
+    platforms: [web]
   value:
     type: string
     attribute: value

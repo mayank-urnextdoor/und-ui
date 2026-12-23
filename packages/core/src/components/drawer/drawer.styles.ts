@@ -55,6 +55,12 @@ export const drawerStyles = css`
       transition: opacity var(--_enter) var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
+    @starting-style {
+      .dialog[open]::backdrop {
+        opacity: 0;
+      }
+    }
+
     :host([placement='start']) .dialog {
       --_dir: -1;
 

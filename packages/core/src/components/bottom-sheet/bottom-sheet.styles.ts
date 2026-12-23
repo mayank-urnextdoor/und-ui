@@ -21,6 +21,8 @@ export const bottomSheetStyles = css`
       border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
     }
 
+    /* Capped (62% of the viewport) is the default height budget (Astryx). */
+    :host([placement='bottom']:not([height])) .dialog,
     :host([height='capped']) .dialog {
       --_size: var(--und-drawer-size, 62dvh);
     }
@@ -59,7 +61,7 @@ export const bottomSheetStyles = css`
     }
 
     .header {
-      padding-block-start: var(--und-space-4, 1rem);
+      padding-block-start: calc(var(--und-space-4, 1rem) - 2px);
       touch-action: none;
     }
 

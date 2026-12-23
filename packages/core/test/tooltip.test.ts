@@ -168,13 +168,13 @@ describe('und-tooltip', () => {
     expect(isOpen(tooltip)).toBe(false);
   });
 
-  it('fades in at the tooltip duration, instantly under reduced motion', async () => {
+  it('fades in at the popover (menu-enter) duration, instantly under reduced motion', async () => {
     defaultMotion();
     const wrapper = await scene();
     const tooltip = wrapper.querySelector<UndTooltip>('und-tooltip')!;
     tooltip.open = true;
     await tooltip.updateComplete;
-    await vi.waitFor(() => expect(getComputedStyle(tooltip).animationDuration).toBe('0.175s'));
+    await vi.waitFor(() => expect(getComputedStyle(tooltip).animationDuration).toBe('0.165s'));
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     await vi.waitFor(() => expect(getComputedStyle(tooltip).animationDuration).toBe('0s'));
   });
